@@ -1,0 +1,494 @@
+{
+  "meta": {
+    "script": "experiments/run_mindchan_forensic_audit.py",
+    "mode": "CPU-only deterministic forensic verification against mindchan-core (read-only)",
+    "evidence_boundary": "Verified hardware/firmware source-code parsing & deterministic offline dynamical ablations. ZERO human-subject ratings."
+  },
+  "atlas_and_rules": {
+    "n_presets": 71,
+    "n_float_fields": 22,
+    "n_active_fields": 20,
+    "unused_fields": [
+      "grille",
+      "mshift"
+    ],
+    "nz_counts": {
+      "hw": 71,
+      "hu": 71,
+      "hd": 71,
+      "lid": 16,
+      "tilt": 26,
+      "arc": 14,
+      "arcc": 14,
+      "arct": 71,
+      "eyeDx": 71,
+      "eyeY": 22,
+      "asym": 20,
+      "grille": 0,
+      "mw": 68,
+      "mcurve": 34,
+      "mopen": 20,
+      "mshift": 0,
+      "masym": 14,
+      "mpress": 8,
+      "blush": 10,
+      "sweat": 10,
+      "tear": 2,
+      "pale": 12
+    },
+    "glyph_counts": {
+      "GL_NONE": 68,
+      "GL_ZZ": 1,
+      "GL_X": 2
+    },
+    "taxonomy_breakdown": {
+      "lens_only": 35,
+      "lens_plus_physio": 19,
+      "smile_arc": 11,
+      "droop_arc": 3,
+      "glyph": 3,
+      "sum_check": 71
+    },
+    "masym_forensic_audit": {
+      "total_masym_gt_0": 14,
+      "masym_min_nz": 0.35,
+      "masym_max_nz": 0.75,
+      "straight_mouth_masym_count": 7,
+      "straight_mouth_masym_names": [
+        "contemptuous",
+        "disgusted",
+        "bewildered",
+        "skeptical",
+        "awkward",
+        "sarcastic",
+        "in_pain"
+      ],
+      "firmware_comment_claimed_count": 6,
+      "discrepancy_note": "sarcastic (masym=0.70, mcurve=0.0) was omitted from the 6-item firmware comment; exact atlas count is 7/14.",
+      "straight_tilt_deg_before_range": [
+        6.52,
+        9.35
+      ],
+      "straight_tilt_deg_before_mean": 7.96,
+      "straight_tilt_deg_after_max": 0.0,
+      "curved_smirk_count": 7,
+      "curved_tilt_deg_before_mean": 5.77,
+      "curved_tilt_deg_after_mean": 3.22
+    },
+    "n_families": 24,
+    "n_hard_families": 4,
+    "n_soft_families": 20,
+    "total_intensity_slots": 80,
+    "n_l2_acts": 10
+  },
+  "morphological_honesty_and_cmdmap": {
+    "mindos_body_actions": {
+      "total_upstream_actions": 33,
+      "silently_dropped": 0,
+      "missing_list": [],
+      "direct_body_count": 15,
+      "direct_body_pct": 45.45,
+      "degraded_body_count": 6,
+      "degraded_body_pct": 18.18,
+      "degraded_body_list": [
+        "gaze_dart",
+        "hand_fidget",
+        "head_tilt",
+        "shoulders_drop",
+        "slow_exhale",
+        "weight_shift"
+      ],
+      "facial_au_redirect_count": 7,
+      "facial_au_redirect_pct": 21.21,
+      "explicitly_unexpressible_count": 5,
+      "explicitly_unexpressible_pct": 15.15,
+      "explicitly_unexpressible_list": [
+        "chin_touch",
+        "hand_gesture_open",
+        "hand_gesture_stop",
+        "hand_gesture_wave",
+        "open_gesture"
+      ],
+      "body_self_check_failures": 0
+    },
+    "facs_au_mapping": {
+      "total_aus": 17,
+      "direct_au_count": 9,
+      "direct_au_pct": 52.94,
+      "degraded_or_delegated_au_count": 8,
+      "degraded_or_delegated_au_pct": 47.06,
+      "degraded_au_list": [
+        "AU1",
+        "AU14",
+        "AU17",
+        "AU2",
+        "AU4",
+        "AU45",
+        "AU6",
+        "AU9"
+      ],
+      "send_order_dims": 20,
+      "fw_clamp_dims": 22,
+      "facs_self_check_fails": 0
+    },
+    "cmdmap_stratification": {
+      "total_stems": 61,
+      "run": 36,
+      "inject": 8,
+      "probe": 17
+    }
+  },
+  "dominance_and_nem_ablation": {
+    "n_monte_carlo_states": 20000,
+    "d_theoretical_range": [
+      -0.73,
+      0.7
+    ],
+    "total_nem_classes": 11,
+    "d_zero_reachable_classes": 6,
+    "d_zero_unreachable_classes": [
+      "anger",
+      "anxiety",
+      "contempt",
+      "disgust",
+      "fear"
+    ],
+    "d_zero_distribution_pct": {
+      "joy": 23.01,
+      "content": 9.56,
+      "surprise": 17.13,
+      "fear": 0.0,
+      "anger": 0.0,
+      "sadness": 4.54,
+      "disgust": 0.0,
+      "contempt": 0.0,
+      "anxiety": 0.0,
+      "thinking": 4.58,
+      "neutral": 41.19
+    },
+    "d_reconstructed_reachable_classes": 11,
+    "d_reconstructed_unreachable_classes": [],
+    "d_reconstructed_distribution_pct": {
+      "joy": 23.01,
+      "content": 9.56,
+      "surprise": 17.13,
+      "fear": 3.88,
+      "anger": 8.87,
+      "sadness": 4.54,
+      "disgust": 2.15,
+      "contempt": 0.14,
+      "anxiety": 9.47,
+      "thinking": 4.58,
+      "neutral": 16.68
+    },
+    "discrepancy_note": "Previous drafts listed 4 unreachable categories under d=0; exact NEM code (nonverbal_expression.py:95-124) proves 5/11 classes are unreachable (fear, anger, disgust, contempt, AND anxiety).",
+    "canonical_11_verification": {
+      "joy": {
+        "pad": [
+          0.55,
+          0.92,
+          0.53
+        ],
+        "detected": "joy",
+        "mcurve": 9.161,
+        "hu": 46.0,
+        "lid": 0.0,
+        "arc": 0.714,
+        "pale": 0.0,
+        "sweat": 0.273,
+        "blush": 0.057
+      },
+      "content": {
+        "pad": [
+          0.4,
+          0.05,
+          0.2
+        ],
+        "detected": "content",
+        "mcurve": 2.977,
+        "hu": 46.0,
+        "lid": 0.0,
+        "arc": 0.3,
+        "pale": 0.0,
+        "sweat": 0.0,
+        "blush": 0.1
+      },
+      "surprise": {
+        "pad": [
+          0.05,
+          0.8,
+          0.0
+        ],
+        "detected": "surprise",
+        "mcurve": -1.012,
+        "hu": 61.487,
+        "lid": 0.0,
+        "arc": 0.0,
+        "pale": 0.0,
+        "sweat": 0.231,
+        "blush": 0.0
+      },
+      "fear": {
+        "pad": [
+          -0.55,
+          0.72,
+          -0.21
+        ],
+        "detected": "fear",
+        "mcurve": -1.736,
+        "hu": 59.038,
+        "lid": 0.064,
+        "arc": 0.0,
+        "pale": 0.33,
+        "sweat": 0.0,
+        "blush": 0.0
+      },
+      "anger": {
+        "pad": [
+          -0.55,
+          0.65,
+          0.35
+        ],
+        "detected": "anger",
+        "mcurve": 0.0,
+        "hu": 47.094,
+        "lid": 0.171,
+        "arc": 0.0,
+        "pale": 0.33,
+        "sweat": 0.0,
+        "blush": 0.0
+      },
+      "sadness": {
+        "pad": [
+          -0.45,
+          -0.06,
+          -0.1
+        ],
+        "detected": "sadness",
+        "mcurve": -3.897,
+        "hu": 44.789,
+        "lid": 0.165,
+        "arc": 0.0,
+        "pale": 0.27,
+        "sweat": 0.0,
+        "blush": 0.0
+      },
+      "disgust": {
+        "pad": [
+          -0.55,
+          0.15,
+          0.25
+        ],
+        "detected": "disgust",
+        "mcurve": -4.143,
+        "hu": 46.0,
+        "lid": 0.0,
+        "arc": 0.0,
+        "pale": 0.33,
+        "sweat": 0.0,
+        "blush": 0.0
+      },
+      "contempt": {
+        "pad": [
+          -0.35,
+          0.1,
+          0.55
+        ],
+        "detected": "contempt",
+        "mcurve": 4.5,
+        "hu": 46.0,
+        "lid": 0.0,
+        "arc": 0.0,
+        "pale": 0.21,
+        "sweat": 0.0,
+        "blush": 0.0
+      },
+      "anxiety": {
+        "pad": [
+          -0.4,
+          0.52,
+          -0.15
+        ],
+        "detected": "anxiety",
+        "mcurve": -0.609,
+        "hu": 46.099,
+        "lid": 0.058,
+        "arc": 0.0,
+        "pale": 0.24,
+        "sweat": 0.0,
+        "blush": 0.0
+      },
+      "thinking": {
+        "pad": [
+          0.0,
+          -0.05,
+          0.0
+        ],
+        "detected": "thinking",
+        "mcurve": 0.0,
+        "hu": 46.0,
+        "lid": 0.0,
+        "arc": 0.0,
+        "pale": 0.0,
+        "sweat": 0.0,
+        "blush": 0.0
+      },
+      "neutral": {
+        "pad": [
+          0.0,
+          0.15,
+          0.0
+        ],
+        "detected": "neutral",
+        "mcurve": 0.0,
+        "hu": 46.0,
+        "lid": 0.0,
+        "arc": 0.0,
+        "pale": 0.0,
+        "sweat": 0.0,
+        "blush": 0.0
+      }
+    },
+    "fw_clamp_violations_with_intersection": 0,
+    "fw_clamp_violations_without_intersection_gain1": 3,
+    "fw_clamp_violations_without_intersection_gain125": 3
+  },
+  "geometry_memory_and_dithering": {
+    "dirty_band_memory": {
+      "full_screen_px": 76800,
+      "full_screen_bytes": 153600,
+      "full_screen_kB_dec": 153.6,
+      "full_screen_KiB_bin": 150.0,
+      "band_total_px": 35408,
+      "band_total_bytes": 70816,
+      "band_total_kB_dec": 70.82,
+      "band_total_KiB_bin": 69.156,
+      "screen_area_pct": 46.1,
+      "pixel_traffic_reduction_pct": 53.9,
+      "boot_free_sram_bytes": 203416,
+      "boot_free_sram_kB_dec": 203.42,
+      "boot_free_sram_KiB_bin": 198.65,
+      "boot_free_psram_bytes": 8381300
+    },
+    "lens_to_arc_collapse": {
+      "squared_peak_overlap": 0.2148,
+      "linear_peak_overlap": 0.3625,
+      "squared_mean_overlap_arc03_08": 0.1495,
+      "linear_mean_overlap_arc03_08": 0.323,
+      "overlap_reduction_pct": 53.74
+    },
+    "three_tier_easing": {
+      "t90_eye_s": 0.299,
+      "t90_mouth_s": 0.437,
+      "t90_physio_s": 1.957,
+      "physio_to_eye_ratio": 6.54
+    },
+    "breathing_phase_integration": {
+      "naive_phase_jump_rad_at_50min": 6597.34,
+      "naive_wave_discontinuity_typical": 0.1092,
+      "integrated_max_step_rad_at_6ms": 0.0207,
+      "integrated_wave_step_max": 0.0207
+    },
+    "rgb565_bayer_blush": {
+      "distinct_red_levels_in_ellipse": 9,
+      "block4_rmse_legacy_alpha_shift3": 0.711,
+      "block4_rmse_nodither_8bit": 0.729,
+      "block4_rmse_mindchan_prop_bayer": 0.678,
+      "outer_margin_rmse_fixed_bayer": 2.491,
+      "outer_margin_rmse_prop_bayer": 2.234,
+      "outer_margin_nonzero_px_fixed_bayer": 145,
+      "outer_margin_nonzero_px_prop_bayer": 113
+    }
+  },
+  "expectation_loop_ablation": {
+    "scenario_duration_s": 120.0,
+    "variants": {
+      "full_mindchan": {
+        "hits": 2,
+        "misses": 5,
+        "sighs_emitted": 3,
+        "sighs_throttled": 2,
+        "peak_loneliness": 0.4176,
+        "mean_loneliness": 0.1511,
+        "lon_after_miss1_hold_release_t14_5s": 0.1586,
+        "final_bond": 0.264,
+        "min_moodBiasP": -0.1928,
+        "peak_visible_blush": 0.1683,
+        "alone_threshold_s_at_peak_lon": 28.48,
+        "seek_span_s_at_peak_lon": 29.74,
+        "seek_span_reduction_pct": 12.53
+      },
+      "reactive_no_expect": {
+        "hits": 0,
+        "misses": 0,
+        "sighs_emitted": 0,
+        "sighs_throttled": 0,
+        "peak_loneliness": 0.0,
+        "mean_loneliness": 0.0,
+        "lon_after_miss1_hold_release_t14_5s": 0.0,
+        "final_bond": 0.224,
+        "min_moodBiasP": 0.0,
+        "peak_visible_blush": 0.1493,
+        "alone_threshold_s_at_peak_lon": 36.0,
+        "seek_span_s_at_peak_lon": 34.0,
+        "seek_span_reduction_pct": 0.0
+      },
+      "backlog_hold_bug": {
+        "hits": 2,
+        "misses": 5,
+        "sighs_emitted": 3,
+        "sighs_throttled": 2,
+        "peak_loneliness": 0.3864,
+        "mean_loneliness": 0.1384,
+        "lon_after_miss1_hold_release_t14_5s": 0.143,
+        "final_bond": 0.264,
+        "min_moodBiasP": -0.1928,
+        "peak_visible_blush": 0.1683,
+        "alone_threshold_s_at_peak_lon": 29.04,
+        "seek_span_s_at_peak_lon": 30.06,
+        "seek_span_reduction_pct": 11.59
+      },
+      "unthrottled_4s_bug": {
+        "hits": 2,
+        "misses": 5,
+        "sighs_emitted": 5,
+        "sighs_throttled": 0,
+        "peak_loneliness": 0.4176,
+        "mean_loneliness": 0.1511,
+        "lon_after_miss1_hold_release_t14_5s": 0.1586,
+        "final_bond": 0.264,
+        "min_moodBiasP": -0.1928,
+        "peak_visible_blush": 0.1683,
+        "alone_threshold_s_at_peak_lon": 28.48,
+        "seek_span_s_at_peak_lon": 29.74,
+        "seek_span_reduction_pct": 12.53
+      }
+    },
+    "attended_miss_backlog_ablation": {
+      "buggy_unadvanced_lastLonMs": {
+        "lon_during_hold_t13_8s": 0.16,
+        "lon_post_release_t14_2s": 0.0,
+        "instant_wipe_pct": 100.0
+      },
+      "fixed_advance_lastLonMs": {
+        "lon_during_hold_t13_8s": 0.16,
+        "lon_post_release_t14_2s": 0.1435,
+        "instant_wipe_pct": 10.31
+      }
+    },
+    "alone_3min_pacing_ablation": {
+      "fixed_4s_override_bug": {
+        "window_s": 180,
+        "seeks_in_3min": 18,
+        "sighs_in_3min": 18,
+        "mean_period_s": 10.0
+      },
+      "mindchan_unified_seekSpanSec": {
+        "window_s": 180,
+        "seeks_in_3min": 6,
+        "sighs_in_3min": 6,
+        "mean_period_s": 30.0
+      }
+    }
+  }
+}

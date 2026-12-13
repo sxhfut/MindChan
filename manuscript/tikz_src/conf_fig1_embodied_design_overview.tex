@@ -1,0 +1,184 @@
+\documentclass[tikz,border=3pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{helvet}
+\renewcommand{\familydefault}{\sfdefault}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc}
+
+% MAC-Lab Unified Editorial Restraint Palette (Max 3 Muted Hues)
+\definecolor{navy}{HTML}{1F4E79}
+\definecolor{tintnavy}{HTML}{F3F6FA}
+\definecolor{teal}{HTML}{1B7F79}
+\definecolor{tintteal}{HTML}{EEF7F5}
+\definecolor{brick}{HTML}{B84A2E}
+\definecolor{tintbrick}{HTML}{FCF3F0}
+\definecolor{ink}{HTML}{1E293B}
+\definecolor{slate}{HTML}{475569}
+\definecolor{rulecol}{HTML}{CBD5E1}
+\definecolor{softbg}{HTML}{F8FAFC}
+\definecolor{cyanband}{HTML}{6EC6CA}
+
+\begin{document}
+\begin{tikzpicture}[
+  x=1cm, y=1cm,
+  >=Stealth,
+  font=\sffamily,
+  card/.style={
+    draw=rulecol, line width=0.75pt, rounded corners=3.2pt,
+    fill=white
+  },
+  arr/.style={
+    ->, line width=0.95pt, >={Stealth[length=4.5pt,width=3.5pt]}
+  },
+  arrbi/.style={
+    <->, line width=0.95pt, >={Stealth[length=4.5pt,width=3.5pt]}
+  }
+]
+
+% =========================================================================
+% LEFT SECTION (a): 2x3 Authentic 320x240 Analytic Face Gallery
+% =========================================================================
+\node[anchor=west, font=\fontsize{8.0}{9.0}\selectfont\bfseries, color=navy] at (0.0, 7.38)
+  {(a) Authentic Three-Colour Analytic Face Grammar \;\normalfont\fontsize{6.6}{7.5}\selectfont\color{slate}(Zero Spritesheets, 320$\times$240 IPS)};
+
+% Tile geometry: width=3.36cm, height=2.52cm (exact 4:3 = 320:240 aspect!)
+% Columns: x = 0.00, 3.68, 7.36
+% Row 1 image y: 4.10 .. 6.62 (title above at y=6.88)
+% Row 2 image y: 0.42 .. 2.94 (title above at y=3.20)
+
+% --- Row 1, Col 1: neutral + exact vector dirty bands ---
+\node[align=center, font=\fontsize{6.6}{7.6}\selectfont\bfseries, color=ink] at (1.68, 6.92)
+  {\texttt{neutral}\\[-0.5pt]\normalfont\fontsize{5.8}{6.6}\selectfont\color{slate}(lens baseline + 3 SRAM bands)};
+\node[anchor=south west, inner sep=0pt] at (0.0, 4.10)
+  {\includegraphics[width=3.36cm,height=2.52cm]{assets/face_neutral.png}};
+\draw[ink!80, line width=0.9pt, rounded corners=1.2pt] (0.0, 4.10) rectangle (3.36, 6.62);
+% Exact scaled dirty-band overlays: (x,y,w,h) from 320x240 -> 3.36x2.52 (scale=0.0105 cm/px)
+% L-Eye: x=40..136, y_top=16..182 (y_from_bot = 240-182=58 .. 240-16=224)
+\draw[cyanband, densely dashed, line width=0.75pt] (0.420, 4.709) rectangle (1.428, 6.452);
+\draw[cyanband, densely dashed, line width=0.75pt] (1.932, 4.709) rectangle (2.940, 6.452);
+% Mouth: x=126..194, y_top=142..194 (y_from_bot = 46..98)
+\draw[brick!75!white, densely dashed, line width=0.75pt] (1.323, 4.583) rectangle (2.037, 5.129);
+\node[font=\fontsize{5.3}{6.0}\selectfont\bfseries, color=cyanband] at (1.68, 4.27)
+  {3 static bands: 69.16\,KiB (46.1\%\,px)};
+
+% --- Row 1, Col 2: arc=0.50 mid-transition (highlighted in brick) ---
+\node[align=center, font=\fontsize{6.6}{7.6}\selectfont\bfseries, color=brick] at (5.36, 6.92)
+  {\texttt{arc = 0.50} mid-transition\\[-0.5pt]\normalfont\fontsize{5.8}{6.6}\selectfont\color{brick!85!black}($(1{-}\mathrm{arc})^2$ collapse, 0 ghosting)};
+\node[anchor=south west, inner sep=0pt] at (3.68, 4.10)
+  {\includegraphics[width=3.36cm,height=2.52cm]{assets/face_mid50.png}};
+\draw[brick, line width=1.35pt, rounded corners=1.2pt] (3.68, 4.10) rectangle (7.04, 6.62);
+\node[fill=brick, text=white, font=\fontsize{5.0}{5.6}\selectfont\bfseries, inner sep=1.6pt, rounded corners=1pt] at (5.36, 4.27)
+  {$-$53.7\% lens$\times$arc overlap};
+
+% --- Row 1, Col 3: delighted ---
+\node[align=center, font=\fontsize{6.6}{7.6}\selectfont\bfseries, color=ink] at (9.04, 6.92)
+  {\texttt{delighted}\\[-0.5pt]\normalfont\fontsize{5.8}{6.6}\selectfont\color{slate}(2$\times$ sag smile arc + blush)};
+\node[anchor=south west, inner sep=0pt] at (7.36, 4.10)
+  {\includegraphics[width=3.36cm,height=2.52cm]{assets/face_delighted.png}};
+\draw[ink!80, line width=0.9pt, rounded corners=1.2pt] (7.36, 4.10) rectangle (10.72, 6.62);
+
+% --- Row 2, Col 1: thinking ---
+\node[align=center, font=\fontsize{6.6}{7.6}\selectfont\bfseries, color=ink] at (1.68, 3.24)
+  {\texttt{thinking}\\[-0.5pt]\normalfont\fontsize{5.8}{6.6}\selectfont\color{slate}(curved asymmetric smirk)};
+\node[anchor=south west, inner sep=0pt] at (0.0, 0.42)
+  {\includegraphics[width=3.36cm,height=2.52cm]{assets/face_thinking.png}};
+\draw[ink!80, line width=0.9pt, rounded corners=1.2pt] (0.0, 0.42) rectangle (3.36, 2.94);
+
+% --- Row 2, Col 2: shy ---
+\node[align=center, font=\fontsize{6.6}{7.6}\selectfont\bfseries, color=ink] at (5.36, 3.24)
+  {\texttt{shy}\\[-0.5pt]\normalfont\fontsize{5.8}{6.6}\selectfont\color{slate}(prop.\ 4$\times$4 Bayer RGB565 blush)};
+\node[anchor=south west, inner sep=0pt] at (3.68, 0.42)
+  {\includegraphics[width=3.36cm,height=2.52cm]{assets/face_shy.png}};
+\draw[ink!80, line width=0.9pt, rounded corners=1.2pt] (3.68, 0.42) rectangle (7.04, 2.94);
+
+% --- Row 2, Col 3: grieving ---
+\node[align=center, font=\fontsize{6.6}{7.6}\selectfont\bfseries, color=ink] at (9.04, 3.24)
+  {\texttt{grieving}\\[-0.5pt]\normalfont\fontsize{5.8}{6.6}\selectfont\color{slate}(lid + tear + pale attenuation)};
+\node[anchor=south west, inner sep=0pt] at (7.36, 0.42)
+  {\includegraphics[width=3.36cm,height=2.52cm]{assets/face_grieving.png}};
+\draw[ink!80, line width=0.9pt, rounded corners=1.2pt] (7.36, 0.42) rectangle (10.72, 2.94);
+
+% Bottom palette key under gallery
+\node[anchor=west, font=\fontsize{5.7}{6.5}\selectfont, color=slate] at (0.0, 0.14)
+  {\textbf{Strict 3-colour grammar:}\quad
+   \tikz[baseline=-0.5ex]\fill[black,draw=slate,line width=0.4pt] (0,0) rectangle (0.20,0.20);\;\texttt{(0,0,0)} void\quad
+   \tikz[baseline=-0.5ex]\fill[white,draw=slate,line width=0.4pt] (0,0) rectangle (0.20,0.20);\;\texttt{(255,255,255)} geometry\quad
+   \tikz[baseline=-0.5ex]\fill[brick,draw=brick!80!black,line width=0.4pt] (0,0) rectangle (0.20,0.20);\;\texttt{(216,92,62)} event blush (off at idle)};
+
+% =========================================================================
+% VERTICAL SUBTLE SEPARATOR
+% =========================================================================
+\draw[rulecol, line width=0.65pt] (11.08, 0.30) -- (11.08, 7.45);
+
+% =========================================================================
+% RIGHT SECTION (b): Restrained Two-Speed Embodied Interaction Stack
+% =========================================================================
+\node[anchor=west, font=\fontsize{8.0}{9.0}\selectfont\bfseries, color=navy] at (11.42, 7.38)
+  {(b) Two-Speed Embodied Interaction Stack};
+
+% --- Tier 1: Host Mind Layer (Async 200-820 ms) ---
+\draw[card, fill=tintnavy, draw=navy!80] (11.42, 5.20) rectangle (19.05, 7.00);
+\fill[navy] (11.42, 6.92) rectangle (19.05, 7.00);
+\node[anchor=west, font=\fontsize{7.1}{8.0}\selectfont\bfseries, color=navy] at (11.62, 6.66)
+  {HOST COGNITIVE LAYER};
+\node[anchor=east, fill=navy, text=white, font=\fontsize{5.6}{6.4}\selectfont\bfseries, inner sep=2.2pt, rounded corners=1.5pt] at (18.88, 6.66)
+  {200--820\,ms async};
+\draw[navy!25, line width=0.45pt] (11.58, 6.42) -- (18.90, 6.42);
+\node[anchor=north west, align=left, font=\fontsize{6.15}{7.7}\selectfont, color=ink, inner sep=0pt] at (11.62, 6.28) {%
+  $\cdot$ Local 4B dialogue (200--300\,ms) \& appraisal (501\,ms med)\\
+  $\cdot$ Audited MindOS bridge: \textbf{33/33} body + \textbf{17/17} FACS AUs\\
+  $\cdot$ Morphological honesty: \textbf{5} impossible hand/chin gestures logged%
+};
+
+% --- Tier 2: Asymmetric UDP Timing Boundary ---
+\draw[card, fill=tintbrick, draw=brick!75, densely dashed] (11.78, 3.68) rectangle (18.69, 4.64);
+\node[anchor=west, font=\fontsize{6.7}{7.5}\selectfont\bfseries, text=brick] at (11.96, 4.37)
+  {Asymmetric \texttt{m2.4} UDP Boundary};
+\node[anchor=east, fill=brick!14, text=brick, font=\fontsize{5.4}{6.2}\selectfont\bfseries, inner sep=1.8pt, rounded corners=1.2pt] at (18.52, 4.37)
+  {61 stratified stems};
+\node[anchor=west, font=\fontsize{5.85}{6.9}\selectfont, text=ink] at (11.96, 3.94)
+  {10\,Hz state poll \texttt{q} \;$\cdot$\; 25\,Hz unACKed lip env \texttt{v:} \;$\cdot$\; 3-sink LRU events};
+
+% --- Tier 3: ESP32-S3 Reflex Body (<20 ms Render, 6 ms Loop) ---
+\draw[card, fill=tintteal, draw=teal!80] (11.42, 1.54) rectangle (19.05, 3.10);
+\fill[teal] (11.42, 3.02) rectangle (19.05, 3.10);
+\node[anchor=west, font=\fontsize{7.1}{8.0}\selectfont\bfseries, color=teal] at (11.62, 2.76)
+  {ESP32-S3 REFLEX BODY};
+\node[anchor=east, fill=teal, text=white, font=\fontsize{5.6}{6.4}\selectfont\bfseries, inner sep=2.2pt, rounded corners=1.5pt] at (18.88, 2.76)
+  {$<20$\,ms render $\cdot$ 6\,ms loop};
+\draw[teal!25, line width=0.45pt] (11.58, 2.52) -- (18.90, 2.52);
+\node[anchor=north west, align=left, font=\fontsize{6.15}{7.7}\selectfont, color=ink, inner sep=0pt] at (11.62, 2.38) {%
+  $\cdot$ Zero-spritesheet analytic face (16--18\,ms, 3-tier easing)\\
+  $\cdot$ 6.0\,s Expectation Loop: reciprocates (nod/blush) or sighs\\
+  $\cdot$ 24\,kHz full-duplex hearing + 42\,ms LUT non-verbal cues%
+};
+
+% --- Tier 4: Physical Substrate ---
+\draw[card, fill=softbg, draw=slate!75] (11.42, 0.38) rectangle (19.05, 1.12);
+\node[anchor=west, font=\fontsize{6.6}{7.4}\selectfont\bfseries, color=ink] at (11.62, 0.88)
+  {Physical Substrate \;\normalfont\color{slate}(M5Stack StackChan CoreS3, 2-DOF Neck)};
+\node[anchor=west, font=\fontsize{5.85}{6.8}\selectfont, color=slate] at (11.62, 0.56)
+  {320$\times$240 IPS \;$\cdot$\; $\mathrm{pitch}\in[50,850]$ clamp \;$\cdot$\; 3-zone touch \;$\cdot$\; 12 LEDs};
+
+% --- Bidirectional Timing-Decoupled Arrows ---
+% Host -> UDP -> Body (Downlink commands, left lane x=13.55)
+\draw[arr, color=navy] (13.55, 5.20) -- (13.55, 4.62);
+\node[anchor=east, font=\fontsize{5.5}{6.2}\selectfont, color=navy] at (13.42, 4.91) {\texttt{face:} / \texttt{body:} / \texttt{int:}};
+\draw[arr, color=brick] (13.55, 3.68) -- (13.55, 3.10);
+\node[anchor=east, font=\fontsize{5.5}{6.2}\selectfont, color=brick] at (13.42, 3.39) {batch drain ($\sim$300\,pkt/s)};
+
+% Body -> UDP -> Host (Uplink telemetry & events, right lane x=16.85)
+\draw[arr, color=teal] (16.85, 3.10) -- (16.85, 3.68);
+\node[anchor=west, font=\fontsize{5.5}{6.2}\selectfont, color=teal] at (16.98, 3.39) {\texttt{q} (10\,Hz) + \texttt{expect\_*}};
+\draw[arr, color=brick] (16.85, 4.62) -- (16.85, 5.20);
+\node[anchor=west, font=\fontsize{5.5}{6.2}\selectfont, color=brick] at (16.98, 4.91) {state + social events};
+
+% Body <-> Hardware
+\draw[arrbi, color=teal] (15.24, 1.54) -- (15.24, 1.12);
+\node[anchor=west, font=\fontsize{5.4}{6.1}\selectfont, color=slate] at (15.38, 1.33) {SPI DMA / UART1 1\,Mbps / I2S};
+
+\end{tikzpicture}
+\end{document}

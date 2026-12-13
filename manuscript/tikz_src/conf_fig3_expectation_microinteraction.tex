@@ -1,0 +1,145 @@
+\documentclass[tikz,border=3pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{helvet}
+\renewcommand{\familydefault}{\sfdefault}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc}
+
+% MAC-Lab Unified Editorial Restraint Palette (Max 3 Muted Hues)
+\definecolor{navy}{HTML}{1F4E79}
+\definecolor{tintnavy}{HTML}{F3F6FA}
+\definecolor{teal}{HTML}{1B7F79}
+\definecolor{tintteal}{HTML}{EEF7F5}
+\definecolor{brick}{HTML}{B84A2E}
+\definecolor{tintbrick}{HTML}{FCF3F0}
+\definecolor{ink}{HTML}{1E293B}
+\definecolor{slate}{HTML}{475569}
+\definecolor{rulecol}{HTML}{CBD5E1}
+\definecolor{softbg}{HTML}{F8FAFC}
+
+\begin{document}
+\begin{tikzpicture}[
+  x=1cm, y=1cm,
+  >=Stealth,
+  font=\sffamily,
+  card/.style={
+    draw=rulecol, line width=0.75pt, rounded corners=3pt,
+    fill=white
+  },
+  arr/.style={
+    ->, line width=1.0pt, >={Stealth[length=4.8pt,width=3.6pt]}
+  },
+  elbl/.style={
+    font=\fontsize{5.8}{6.8}\selectfont\bfseries, fill=white, inner sep=1.6pt, rounded corners=1.5pt
+  }
+]
+
+% =========================================================================
+% PANEL (a): Prospective Turn-Taking & Attention Micro-Interaction (Pure TikZ)
+% =========================================================================
+\node[anchor=west, font=\fontsize{8.0}{9.0}\selectfont\bfseries, color=navy] at (0.0, 7.62)
+  {(a) Prospective Turn-Taking \& Attention Micro-Interaction};
+
+% --- Trigger 1a: Turn Handover ---
+\draw[card, fill=tintnavy, draw=navy!80] (0.0, 5.75) rectangle (4.35, 7.22);
+\fill[navy] (0.0, 7.14) rectangle (4.35, 7.22);
+\node[anchor=west, font=\fontsize{5.6}{6.4}\selectfont\bfseries, fill=navy, text=white, inner sep=1.7pt, rounded corners=1.2pt] at (0.16, 6.86) {1a};
+\node[anchor=west, font=\fontsize{6.8}{7.6}\selectfont\bfseries, color=ink] at (0.64, 6.86) {Turn Handover (\texttt{end})};
+\draw[navy!20, line width=0.45pt] (0.14, 6.62) -- (4.20, 6.62);
+\node[anchor=north west, align=left, font=\fontsize{6.0}{7.4}\selectfont, color=ink, inner sep=0pt] at (0.16, 6.50) {%
+  Robot relinquishes floor (\texttt{Speaking} $\to$ \texttt{Idle})\\
+  \color{slate}Arms \texttt{await\_reply} window ($W = 6.0\,\mathrm{s}$)%
+};
+
+% --- Trigger 1b: Alone Attention Seek ---
+\draw[card, fill=softbg, draw=slate!75] (4.85, 5.75) rectangle (9.30, 7.22);
+\fill[slate] (4.85, 7.14) rectangle (9.30, 7.22);
+\node[anchor=west, font=\fontsize{5.6}{6.4}\selectfont\bfseries, fill=slate, text=white, inner sep=1.7pt, rounded corners=1.2pt] at (5.01, 6.86) {1b};
+\node[anchor=west, font=\fontsize{6.8}{7.6}\selectfont\bfseries, color=ink] at (5.49, 6.86) {Alone Attention Seek};
+\draw[rulecol, line width=0.45pt] (4.99, 6.62) -- (9.15, 6.62);
+\node[anchor=north west, align=left, font=\fontsize{6.0}{7.4}\selectfont, color=ink, inner sep=0pt] at (5.01, 6.50) {%
+  Idle $> \theta_{\mathrm{alone}} = 36 - 18\,\mathrm{lon}\;\mathrm{s}$\\
+  \color{slate}Emits \texttt{HUH}/\texttt{SIGH}; arms \texttt{seek\_attn} (85\%)%
+};
+
+% --- Stage 2: Active Anticipation Window (6.0 s) ---
+\draw[card, fill=white, draw=navy, line width=0.95pt] (0.75, 3.10) rectangle (8.55, 4.92);
+\fill[navy!12] (0.75, 4.54) rectangle (8.55, 4.92);
+\draw[navy!35, line width=0.45pt] (0.75, 4.54) -- (8.55, 4.54);
+\node[anchor=west, font=\fontsize{5.6}{6.4}\selectfont\bfseries, fill=navy, text=white, inner sep=1.7pt, rounded corners=1.2pt] at (0.92, 4.73) {02};
+\node[anchor=west, font=\fontsize{6.9}{7.7}\selectfont\bfseries, color=navy] at (1.38, 4.73) {Active Anticipation Window};
+\node[anchor=east, font=\fontsize{6.2}{7.0}\selectfont\bfseries, color=brick] at (8.38, 4.73) {$W = 6.0\,\mathrm{s}$};
+
+\node[anchor=north west, align=left, font=\fontsize{6.05}{7.5}\selectfont, color=ink, inner sep=0pt] at (0.94, 4.42) {%
+  Visible expectant posture: $\mathrm{msv}[\mathrm{resolve}] = 0.80\,\exp(-\mathrm{age}/6\,\mathrm{s})$\\
+  \color{slate}Monitors touch (\texttt{Si12T}), face arrival (\texttt{GC0308}), or reply%
+};
+
+% Concrete miniature 6.0 s decay bar inside Stage 2
+\begin{scope}[shift={(0.96, 3.24)}]
+  \draw[fill=softbg, draw=rulecol, rounded corners=1.5pt, line width=0.45pt] (0.0, 0.0) rectangle (7.38, 0.44);
+  \fill[teal!22] (0.04, 0.04) rectangle (4.90, 0.40);
+  \fill[brick!20] (4.90, 0.04) rectangle (7.34, 0.40);
+  \draw[teal, line width=0.8pt] (0.06, 0.35) .. controls (2.2, 0.24) and (4.4, 0.16) .. (7.30, 0.10);
+  \node[anchor=west, font=\fontsize{5.2}{5.8}\selectfont\bfseries, color=teal] at (0.14, 0.22) {$t=0\,\mathrm{s}$ (arm)};
+  \node[anchor=center, font=\fontsize{5.2}{5.8}\selectfont, color=slate] at (3.65, 0.22) {expectant resolve decay};
+  \node[anchor=east, font=\fontsize{5.2}{5.8}\selectfont\bfseries, color=brick] at (7.28, 0.22) {$t=6.0\,\mathrm{s}$ (expire)};
+\end{scope}
+
+% --- Outcome 3a: Reciprocated (expect_hit) ---
+\draw[card, fill=tintteal, draw=teal!85] (0.0, 0.10) rectangle (4.42, 2.22);
+\fill[teal] (0.0, 2.14) rectangle (4.42, 2.22);
+\node[anchor=west, font=\fontsize{5.6}{6.4}\selectfont\bfseries, fill=teal, text=white, inner sep=1.7pt, rounded corners=1.2pt] at (0.16, 1.88) {3a};
+\node[anchor=west, font=\fontsize{6.8}{7.6}\selectfont\bfseries, color=teal] at (0.64, 1.88) {Reciprocated (\texttt{expect\_hit})};
+\draw[teal!25, line width=0.45pt] (0.14, 1.64) -- (4.28, 1.64);
+\node[anchor=north west, align=left, font=\fontsize{5.95}{7.5}\selectfont, color=ink, inner sep=0pt] at (0.16, 1.52) {%
+  $\cdot$ Loneliness drops 65\% ($\mathrm{lon}\leftarrow 0.35\,\mathrm{lon}$)\\
+  $\cdot$ NVS $\mathrm{bond}\mathrel{+}=0.020$ (20\,s wear-leveled)\\
+  $\cdot$ 650\,ms nod + $k_W{=}0.80$ eye-brighten\\
+  $\cdot$ Bayer blush pulse + \texttt{relieved}/\texttt{delighted}%
+};
+
+% --- Outcome 3b: Unanswered (expect_miss) ---
+\draw[card, fill=tintbrick, draw=brick!85] (4.82, 0.10) rectangle (9.30, 2.22);
+\fill[brick] (4.82, 2.14) rectangle (9.30, 2.22);
+\node[anchor=west, font=\fontsize{5.6}{6.4}\selectfont\bfseries, fill=brick, text=white, inner sep=1.7pt, rounded corners=1.2pt] at (4.98, 1.88) {3b};
+\node[anchor=west, font=\fontsize{6.8}{7.6}\selectfont\bfseries, color=brick] at (5.46, 1.88) {Unanswered (\texttt{expect\_miss})};
+\draw[brick!25, line width=0.45pt] (4.96, 1.64) -- (9.16, 1.64);
+\node[anchor=north west, align=left, font=\fontsize{5.85}{7.4}\selectfont, text=ink, inner sep=0pt] at (4.98, 1.52) {%
+  $\cdot$ $\mathrm{lon}\mathrel{+}=0.16$ + 6.0\,s freeze (\texttt{lonHold})\\
+  $\cdot$ Mood bias $\mu_p\mathrel{-}=0.05$ ($\tau_P{=}150\,\mathrm{s}$)\\
+  $\cdot$ Throttled \texttt{SIGH} ($\ge 20\,\mathrm{s}$ min gap;\\
+  \quad gain $104{-}46\,\mathrm{lon}$, pitch $-0.13\,\mathrm{lon}$)%
+};
+
+% --- Orthogonal / Crisp Branching Arrows ---
+\draw[arr, draw=navy] (2.18, 5.75) -- (2.18, 5.34) -- (3.30, 5.34) -- (3.30, 4.92);
+\node[elbl, text=navy] at (1.85, 5.34) {\texttt{expectArm(2)}};
+
+\draw[arr, draw=slate] (7.08, 5.75) -- (7.08, 5.34) -- (6.00, 5.34) -- (6.00, 4.92);
+\node[elbl, text=slate] at (7.45, 5.34) {\texttt{expectArm(1)}};
+
+\draw[arr, draw=teal] (3.30, 3.10) -- (3.30, 2.66) -- (2.20, 2.66) -- (2.20, 2.22);
+\node[elbl, text=teal] at (1.58, 2.66) {user replies ($t < 6\,\mathrm{s}$)};
+
+\draw[arr, draw=brick] (6.00, 3.10) -- (6.00, 2.66) -- (7.08, 2.66) -- (7.08, 2.22);
+\node[elbl, text=brick] at (7.74, 2.66) {silence ($t \ge 6\,\mathrm{s}$)};
+
+% =========================================================================
+% VERTICAL SUBTLE SEPARATOR
+% =========================================================================
+\draw[rulecol, line width=0.65pt] (9.65, 0.15) -- (9.65, 7.75);
+
+% =========================================================================
+% PANEL (b): 3-Tier Biological Timing & Mid-Smile Interruption (Vector PDF)
+% =========================================================================
+\node[anchor=west, font=\fontsize{8.0}{9.0}\selectfont\bfseries, color=navy] at (9.95, 7.62)
+  {(b) 3-Tier Biological Timing \& Mid-Smile Interruption};
+\node[anchor=south west, inner sep=0pt] at (9.85, 0.05)
+  {\includegraphics[width=9.65cm]{assets/conf_fig3_panel_b.pdf}};
+
+\end{tikzpicture}
+\end{document}

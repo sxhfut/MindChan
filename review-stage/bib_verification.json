@@ -1,0 +1,268 @@
+{
+  "bib": "/Users/sxhfut/Documents/MAC-Lab-Research-Hub/papers/MindChan/manuscript/conference_chi_uist_hri/references.bib",
+  "checked": 37,
+  "counts": {
+    "API_ERR": 37
+  },
+  "flagged": [
+    {
+      "key": "breazeal2003emotion",
+      "title": "Emotion and sociable humanoid robots",
+      "year": "2003",
+      "status": "API_ERR",
+      "error": "HTTP Error 429: Too Many Requests"
+    },
+    {
+      "key": "breazeal2002designing",
+      "title": "Designing Sociable Robots",
+      "year": "2002",
+      "status": "API_ERR",
+      "error": "HTTP Error 429: Too Many Requests"
+    },
+    {
+      "key": "fong2003survey",
+      "title": "A survey of socially interactive robots",
+      "year": "2003",
+      "status": "API_ERR",
+      "error": "HTTP Error 429: Too Many Requests"
+    },
+    {
+      "key": "dautenhahn2007socially",
+      "title": "Socially intelligent robots: dimensions of human--robot interaction",
+      "year": "2007",
+      "status": "API_ERR",
+      "error": "HTTP Error 429: Too Many Requests"
+    },
+    {
+      "key": "leite2013social",
+      "title": "Social Robots for Long-Term Interaction: A Survey",
+      "year": "2013",
+      "status": "API_ERR",
+      "error": "HTTP Error 429: Too Many Requests"
+    },
+    {
+      "key": "belpaeme2018social",
+      "title": "Social robots for education: A review",
+      "year": "2018",
+      "status": "API_ERR",
+      "error": "HTTP Error 429: Too Many Requests"
+    },
+    {
+      "key": "hoffman2014designing",
+      "title": "Designing Robots With Movement in Mind",
+      "year": "2014",
+      "status": "API_ERR",
+      "error": "HTTP Error 429: Too Many Requests"
+    },
+    {
+      "key": "hoffman2019evaluating",
+      "title": "Evaluating Fluency in Human--Robot Collaboration",
+      "year": "2019",
+      "status": "API_ERR",
+      "error": "HTTP Error 429: Too Many Requests"
+    },
+    {
+      "key": "ribeiro2012illusion",
+      "title": "The illusion of robotic life: principles and practices of animation for robots",
+      "year": "2012",
+      "status": "API_ERR",
+      "error": "HTTP Error 429: Too Many Requests"
+    },
+    {
+      "key": "mutlu2009footing",
+      "title": "Footing in human-robot conversations: how robots might shape participant roles using gaze cues",
+      "year": "2009",
+      "status": "API_ERR",
+      "error": "HTTP Error 429: Too Many Requests"
+    },
+    {
+      "key": "admoni2017social",
+      "title": "Social Eye Gaze in Human-Robot Interaction: A Review",
+      "year": "2017",
+      "status": "API_ERR",
+      "error": "HTTP Error 429: Too Many Requests"
+    },
+    {
+      "key": "kidd2008robots",
+      "title": "Robots at home: Understanding long-term human-robot interaction",
+      "year": "2008",
+      "status": "API_ERR",
+      "error": "HTTP Error 429: Too Many Requests"
+    },
+    {
+      "key": "picard1997affective",
+      "title": "Affective Computing",
+      "year": "1997",
+      "status": "API_ERR",
+      "error": "HTTP Error 429: Too Many Requests"
+    },
+    {
+      "key": "ekman1978facs",
+      "title": "Facial Action Coding System: A Technique for the Measurement of Facial Movement",
+      "year": "1978",
+      "status": "API_ERR",
+      "error": "HTTP Error 429: Too Many Requests"
+    },
+    {
+      "key": "russell1980circumplex",
+      "title": "A circumplex model of affect",
+      "year": "1980",
+      "status": "API_ERR",
+      "error": "HTTP Error 429: Too Many Requests"
+    },
+    {
+      "key": "mehrabian1996pleasure",
+      "title": "Pleasure-arousal-dominance: A general framework for describing and measuring individual differences in Temperament",
+      "year": "1996",
+      "status": "API_ERR",
+      "error": "HTTP Error 429: Too Many Requests"
+    },
+    {
+      "key": "scherer2009dynamic",
+      "title": "The dynamic architecture of emotion: Evidence for the component process model",
+      "year": "2009",
+      "status": "API_ERR",
+      "error": "HTTP Error 429: Too Many Requests"
+    },
+    {
+      "key": "posner2005circumplex",
+      "title": "The circumplex model of affect: An integrative approach to affective neuroscience, cognitive development, and psychopathology",
+      "year": "2005",
+      "status": "API_ERR",
+      "error": "HTTP Error 429: Too Many Requests"
+    },
+    {
+      "key": "lasseter1987principles",
+      "title": "Principles of traditional animation applied to 3D computer animation",
+      "year": "1987",
+      "status": "API_ERR",
+      "error": "HTTP Error 429: Too Many Requests"
+    },
+    {
+      "key": "thomas1981illusion",
+      "title": "The Illusion of Life: Disney Animation",
+      "year": "1981",
+      "status": "API_ERR",
+      "error": "HTTP Error 429: Too Many Requests"
+    },
+    {
+      "key": "vanbreemen2004bringing",
+      "title": "Bringing robots to life: Applying principles of animation to robots",
+      "year": "2004",
+      "status": "API_ERR",
+      "error": "HTTP Error 429: Too Many Requests"
+    },
+    {
+      "key": "kalegina2018characterizing",
+      "title": "Characterizing the Design Space of Rendered Robot Faces",
+      "year": "2018",
+      "status": "API_ERR",
+      "error": "HTTP Error 429: Too Many Requests"
+    },
+    {
+      "key": "bennett2014deriving",
+      "title": "Deriving Minimal Features for Human-Like Facial Expressions in Robotic Faces",
+      "year": "2014",
+      "status": "API_ERR",
+      "error": "HTTP Error 429: Too Many Requests"
+    },
+    {
+      "key": "song2017expressing",
+      "title": "Expressing Emotions through Color, Sound, and Vibration with an Appearance-Constrained Social Robot",
+      "year": "2017",
+      "status": "API_ERR",
+      "error": "HTTP Error 429: Too Many Requests"
+    },
+    {
+      "key": "friston2010free",
+      "title": "The free-energy principle: a unified brain theory?",
+      "year": "2010",
+      "status": "API_ERR",
+      "error": "HTTP Error 429: Too Many Requests"
+    },
+    {
+      "key": "clark2013whatever",
+      "title": "Whatever next? Predictive brains, situated agents, and the future of cognitive science",
+      "year": "2013",
+      "status": "API_ERR",
+      "error": "HTTP Error 429: Too Many Requests"
+    },
+    {
+      "key": "pezzulo2015active",
+      "title": "Active Inference, homeostatic regulation and adaptive behavioural control",
+      "year": "2015",
+      "status": "API_ERR",
+      "error": "HTTP Error 429: Too Many Requests"
+    },
+    {
+      "key": "burgoon1993interpersonal",
+      "title": "Interpersonal Expectations, Expectancy Violations, and Emotional Communication",
+      "year": "1993",
+      "status": "API_ERR",
+      "error": "HTTP Error 429: Too Many Requests"
+    },
+    {
+      "key": "sciutti2018humanizing",
+      "title": "Humanizing Human-Robot Interaction: On the Importance of Mutual Understanding",
+      "year": "2018",
+      "status": "API_ERR",
+      "error": "HTTP Error 429: Too Many Requests"
+    },
+    {
+      "key": "skantze2021turn",
+      "title": "Turn-taking in Conversational Systems and Human-Robot Interaction: A Review",
+      "year": "2021",
+      "status": "API_ERR",
+      "error": "HTTP Error 429: Too Many Requests"
+    },
+    {
+      "key": "levinson2016turn",
+      "title": "Turn-taking in Human Communication -- Origins and Implications for Language Processing",
+      "year": "2016",
+      "status": "API_ERR",
+      "error": "HTTP Error 429: Too Many Requests"
+    },
+    {
+      "key": "stivers2009universals",
+      "title": "Universals and cultural variation in turn-taking in conversation",
+      "year": "2009",
+      "status": "API_ERR",
+      "error": "HTTP Error 429: Too Many Requests"
+    },
+    {
+      "key": "sharkey2012granny",
+      "title": "Granny and the robots: ethical issues in robot care for the elderly",
+      "year": "2012",
+      "status": "API_ERR",
+      "error": "HTTP Error 429: Too Many Requests"
+    },
+    {
+      "key": "turkle2007authenticity",
+      "title": "Authenticity in the age of digital companions",
+      "year": "2007",
+      "status": "API_ERR",
+      "error": "HTTP Error 429: Too Many Requests"
+    },
+    {
+      "key": "miller1968response",
+      "title": "Response time in man-computer conversational transactions",
+      "year": "1968",
+      "status": "API_ERR",
+      "error": "HTTP Error 429: Too Many Requests"
+    },
+    {
+      "key": "paiva2017empathy",
+      "title": "Empathy in Virtual Agents and Robots: A Survey",
+      "year": "2017",
+      "status": "API_ERR",
+      "error": "HTTP Error 429: Too Many Requests"
+    },
+    {
+      "key": "bayer1973optimum",
+      "title": "An optimum method for two-level rendition of continuous-tone pictures",
+      "year": "1973",
+      "status": "API_ERR",
+      "error": "HTTP Error 429: Too Many Requests"
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "journal": "/Users/sxhfut/Documents/MAC-Lab-Research-Hub/papers/MindChan/manuscript/journal_thms/main.tex",
+  "conference": "/Users/sxhfut/Documents/MAC-Lab-Research-Hub/papers/MindChan/manuscript/conference_chi_uist_hri/main.tex",
+  "journal_words": 5623,
+  "conf_words": 3608,
+  "shared_7grams": 48,
+  "conf_containment_in_journal_pct": 1.33,
+  "journal_containment_in_conf_pct": 0.86,
+  "jaccard_7gram_pct": 0.52,
+  "journal_figs": [
+    "jour_fig1_kinematics_architecture",
+    "jour_fig2_nem_dominance_ablation",
+    "jour_fig3_rendering_determinism_dither",
+    "jour_fig4_expectation_ablation_dynamics"
+  ],
+  "conf_figs": [
+    "conf_fig1_embodied_design_overview",
+    "conf_fig2_morphological_honesty",
+    "conf_fig3_expectation_microinteraction",
+    "conf_fig4_edge_host_latency_profile"
+  ],
+  "shared_fig_stems": [],
+  "verdict": "CLEAN_DISTINCT"
+}

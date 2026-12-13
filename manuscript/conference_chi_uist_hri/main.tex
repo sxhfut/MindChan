@@ -1,0 +1,279 @@
+\documentclass[10pt,twocolumn]{article}
+
+\usepackage[margin=0.66in,columnsep=0.22in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{xcolor}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage{hyperref}
+\usepackage{titlesec}
+\usepackage{caption}
+\usepackage{enumitem}
+\usepackage{placeins}
+
+\definecolor{navy}{HTML}{1B365D}
+\definecolor{blueaccent}{HTML}{0072B2}
+\definecolor{blush}{HTML}{D85C3E}
+\definecolor{slate}{HTML}{4D4D4D}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=navy,
+  citecolor=blueaccent,
+  urlcolor=navy,
+  pdftitle={Designing Honest, Continuous Micro-Interactions on Minimal Desktop Companion Robots},
+  pdfauthor={Xiao Sun}
+}
+
+\captionsetup{font=small,labelfont=bf,skip=4pt}
+\titleformat{\section}{\large\bfseries\color{navy}}{\thesection}{0.6em}{}
+\titleformat{\subsection}{\normalsize\bfseries\color{navy}}{\thesubsection}{0.5em}{}
+\titlespacing*{\section}{0pt}{8pt plus 2pt minus 2pt}{4pt}
+\titlespacing*{\subsection}{0pt}{6pt plus 1pt minus 1pt}{3pt}
+\setlist{nosep,leftmargin=1.2em}
+
+\setlength{\textfloatsep}{6pt plus 2pt minus 2pt}
+\setlength{\dbltextfloatsep}{7pt plus 2pt minus 2pt}
+\setlength{\intextsep}{6pt plus 2pt minus 2pt}
+\renewcommand{\topfraction}{0.92}
+\renewcommand{\dbltopfraction}{0.92}
+\renewcommand{\textfraction}{0.07}
+\renewcommand{\floatpagefraction}{0.85}
+\renewcommand{\dblfloatpagefraction}{0.85}
+\emergencystretch=2.0em
+
+\title{\vspace{-1.2em}\textbf{\Large Designing Honest, Continuous Micro-Interactions on Minimal Desktop Companion Robots}}
+\author{%
+  \textbf{Xiao Sun}\\
+  \small MAC-Lab (Affective Computing and Intelligent Interaction Lab), Hefei University of Technology, Hefei, China\\
+  \small \texttt{sxhfut@hfut.edu.cn}
+}
+\date{\vspace{-1.4em}}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Why do charming desktop robots lose their spark after a few minutes on a user's desk? Most consumer companions rely on static bitmap folders paired with reactive voice pipelines, creating an abrupt perceptual drop once people notice repeated sprite frames, mechanical blink timers, and emotionally blank silences after dialogue. We introduce \textbf{MindChan}, an open-body embodied interaction architecture built for a two-degree-of-freedom ESP32-S3 desk robot using zero spritesheets and a minimal three-colour visual grammar. By combining analytic continuous face geometry rendered within 16\,ms, an explicit morphological-honesty contract that logs five anatomically impossible humanoid gestures rather than faking or silently dropping them, and a prospective six-second anticipation window following conversational handovers, MindChan decouples sub-hundred-millisecond embodied reflexes from slower local language-model cognition. Across verified physical-hardware traces and reproducible offline dynamics ablations, we distill eleven cross-subsystem failure lessons where engineering faults impersonated social traits, and present a ready-to-run Phase-2 IRB study protocol strictly separated from our hardware telemetry.
+\end{abstract}
+
+\section{Introduction: Crossing the Ninety-Second Cliff}
+\label{sec:intro}
+
+Interactive tabletop companions sit inside an unusually demanding social envelope. Unlike floor-roving service robots seen occasionally in corridors, a palm-sized companion rests beside a laptop keyboard for entire workdays. Its physical affordances are stark—a two-inch screen, a pan--tilt neck, a modest microcontroller, and no hands, brows, or torso—yet human coworkers instinctively read its gaze shifts, blink timing, and pauses through everyday interpersonal heuristics~\citep{breazeal2003emotion,fong2003survey,dautenhahn2007socially,leite2013social}.
+
+The prevailing shortcut in consumer tabletop robotics is an asset deck of twenty to fifty hand-drawn PNG faces triggered by discrete emotion tags and stitched together with alpha cross-fades. In short launch videos, these bitmap faces look crisp. On a real desk, however, they hit what we call the \emph{ninety-second cliff}: observers quickly recognize the finite artwork cycle, periodic blink timers interrupt attentive listening, and startling the robot mid-smile produces a murky double-exposure overlay instead of a dynamically interrupted expression. Adding more bitmaps cannot repair a representation that lacks continuous underlying geometry.
+
+A parallel weakness shapes how tabletop robots handle silence. Reactive voice assistants treat the end of an utterance as an immediate reset back to neutral. In natural conversation, by contrast, relinquishing the floor opens a brief social anticipation window~\citep{stivers2009universals,levinson2016turn,skantze2021turn}: speakers visibly await acknowledgment, and mutual understanding depends on legible reactions when expectations are satisfied or left hanging~\citep{burgoon1993interpersonal,sciutti2018humanizing}. At the same time, deploying generative language models on small robots introduces a deceptive temptation—letting fluent text mask absent physical limbs or fabricate emotional continuity that has no grounding in device state~\citep{turkle2007authenticity,sharkey2012granny}.
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=\textwidth]{../figures/conf_fig1_embodied_design_overview.pdf}
+  \caption{MindChan visual design grammar and two-speed interaction stack. Left: six authentic 320$\times$240 frames synthesized directly from firmware analytic geometry using only pure black, pure white, and event-driven Bayer-dithered blush (including the dashed static-SRAM dirty-band boundaries on \texttt{neutral} and a live \texttt{arc=0.50} mid-transition frame demonstrating squared geometric collapse with zero double-exposure ghosting). Right: decoupling sub-100\,ms embedded reflexes on the ESP32-S3 from asynchronous 200--820\,ms local 4B host cognition across an asymmetric UDP contract.}
+  \label{fig:hero}
+\end{figure*}
+
+To study these interactive tensions on inspectable hardware, we designed and built \textbf{MindChan} on the commodity M5Stack StackChan CoreS3 platform (Figure~\ref{fig:hero}). Rather than promising unverified subjective impressions, this interactive systems paper contributes four design-and-engineering artifacts grounded strictly in measured hardware telemetry and reproducible offline dynamics verification (\texttt{results/mindchan\_forensic\_verified.json}):
+\begin{itemize}
+  \item \textbf{A Three-Colour Analytic Face Grammar:} Zero-spritesheet vector primitives rendered inside static internal SRAM in 16--18\,ms, preserving geometric coherence across every mid-transition frame (Figure~\ref{fig:hero}).
+  \item \textbf{Morphological Honesty as a Runtime Contract:} Complete accounting for all 33 upstream humanoid body actions and 17 FACS Action Units—explicitly documenting anatomical substitutions and logging 5 impossible hand/chin gestures as refused instead of faking or dropping them (Figure~\ref{fig:honesty}).
+  \item \textbf{Prospective Turn-Taking Micro-Interactions:} A six-second anticipation window coupling turn handover, touch reciprocation, non-verbal vocal sighs, and nested biological easing timescales ($\tau_F < \tau_M \ll \tau_S$) so mid-smile interruptions remain legible (Figure~\ref{fig:micro}).
+  \item \textbf{Field Lessons from Bugs Disguised as Personality:} Eleven verified hardware, wireless, acoustic, vision, and semantic-bridge failure modes whose outward UX symptoms looked like social shyness, indifference, or stubbornness (Figure~\ref{fig:latency}).
+\end{itemize}
+
+\noindent\textbf{Honest Scope Boundary.} No human-subject study has been executed yet. All quantitative findings reported in Sections~\ref{sec:grammar}--\ref{sec:lessons} reflect real physical CoreS3 hardware traces and deterministic CPU ablations; Section~\ref{sec:phase2} details our ready-to-run Phase-2 IRB evaluation protocol without fabricating a single user rating.
+
+\section{Interactive Robotics Context}
+\label{sec:related}
+
+Foundational sociable robotics established that lifelike exchange emerges when low-level perception, motivational dynamics, and expressive actuation operate in tight closed loops~\citep{breazeal2002designing,breazeal2003emotion}. Longitudinal reviews~\citep{kidd2008robots,leite2013social,belpaeme2018social,paiva2017empathy} repeatedly show that users disengage once behavioral scripts feel canned. Translating classical animation craft—anticipation, follow-through, and overlapping timing~\citep{lasseter1987principles}—into physical robots~\citep{vanbreemen2004animation,ribeiro2012illusion,hoffman2014designing} demonstrated that continuous motion quality often outweighs anatomical realism. Surveys of rendered robot faces~\citep{kalegina2018characterizing}, minimal facial features~\citep{bennett2014deriving}, and appearance-constrained robots~\citep{song2017expressing} confirm that sparse geometric eyes, eyelids, mouth arcs, sound, and light carry rich affective legibility.
+
+From affective computing and conversation analysis, dimensional affect models~\citep{russell1980circumplex,posner2005circumplex,mehrabian1996pleasure,scherer2009dynamic,picard1997affective} and FACS~\citep{ekman1978facs} provide structured coordinates, while spoken turn transitions cluster near 200\,ms~\citep{stivers2009universals,levinson2016turn} and interactive reactivity demands sub-100\,ms onset~\citep{miller1968response} supported by gaze footing~\citep{mutlu2009footing,admoni2017social,hoffman2019evaluating,skantze2021turn}. Predictive-processing accounts~\citep{friston2010free,clark2013whatever,pezzulo2015active} and Expectancy Violations Theory~\citep{burgoon1993interpersonal} inspire our six-second prospective loop, while companion-ethics scholarship~\citep{turkle2007authenticity,sharkey2012granny} motivates our refusal of opaque emotional pretense.
+
+\section{Three-Colour Analytic Face Design Grammar}
+\label{sec:grammar}
+
+Small tabletop screens viewed across a desk suffer glare, low viewing angles, and 16-bit RGB565 quantization. MindChan embraces extreme visual restraint: pure black background \texttt{(0,0,0)}, pure white eyes and mouth \texttt{(255,255,255)}, and a single event-driven blush hue \texttt{(216,92,62)} that remains completely off during neutral idling. Sweat and tear drops stay monochrome white/silver so colour is never diluted by decorative icons.
+
+\subsection{Continuous Geometry Over Static Artwork}
+Rather than storing bitmaps, each eye combines a vertical stadium lens and a quadratic B\'ezier arc driven by 20 active continuous parameters (\texttt{hw, hu, hd, lid, tilt, arc, arcc, arct, eyeDx, eyeY, asym} for eyes; \texttt{mw, mcurve, mopen, masym, mpress} for mouth; \texttt{blush, sweat, tear, pale} for slow physiology; two unused firmware fields \texttt{grille} and \texttt{mshift} remain zero across all 71 targets and are omitted from wire traffic). Our programmatic audit of the 71 named interpolation targets (\texttt{atlas\_gen.h}) classifies them into 35 pure-lens poses, 19 lens-with-physiology poses, 11 positive smile arcs, 3 negative droop arcs (\texttt{bored}, \texttt{tired}, \texttt{resigned}), and 3 extreme glyphs (\texttt{dizzy}, \texttt{fainting}, \texttt{sleepy}).
+
+Four perceptual craft rules emerged directly from watching real hardware renders on a 2-inch IPS panel:
+\begin{enumerate}
+  \item \textbf{True Visual Arc Sag:} A quadratic B\'ezier midpoint reaches only half the control-point excursion, so both smiling eye arcs and mouth curves double their control offset ($2\times$ sag law); omitting this factor flattened every smile into a stiff bar.
+  \item \textbf{Squared Collapse Beats Alpha Fading:} Blending white eyes over black via opacity creates murky grey ghosts. Scaling lens height by $(1-\mathrm{arc})^2$ while opening arc stroke width proportionally folds the vertical eye cleanly into a happy arc (Figure~\ref{fig:hero}, top center), cutting mid-transition lens--arc geometric overlap by 53.7\% compared to linear collapse $(1-\mathrm{arc})$.
+  \item \textbf{No Crooked Straight Mouths:} Programmatic inspection uncovered 7 presets with nonzero mouth asymmetry (\texttt{masym} $\in [0.35, 0.75]$) but flat curvature (\texttt{mcurve} $=0$: \texttt{contemptuous}, \texttt{disgusted}, \texttt{bewildered}, \texttt{skeptical}, \texttt{awkward}, \texttt{sarcastic}, \texttt{in\_pain}). Unfiltered asymmetry slanted those straight strokes by $6.5^\circ\text{--}9.4^\circ$ (mean $8.0^\circ$), making the whole face look broken. Discounting asymmetry by $|\mathrm{mcurve}|/8$ zeroes straight-mouth slant ($0.0^\circ$) while keeping curved cheeky smirks intact (mean $3.2^\circ$).
+  \item \textbf{Ring-Free Blush via Proportional Halftoning:} Between black and warm blush, RGB565 offers only 9 red levels across the $92\times60$ cheek ellipse ($f(d)=(1-d)^{1.8}$, squared elliptical radius $d$). Applying intensity-proportional $4\times4$ Bayer ordered dithering~\citep{ulichney1987digital} above a 0.14 visual dead zone removes concentric banding (cutting $4\times4$ block RMSE from 0.729 to 0.678) while preventing grey-sand outer edges ($145 \to 113$ outer-margin pixels vs.\ fixed-amplitude dithering).
+\end{enumerate}
+
+\subsection{Why Dirty-Band SRAM Matters for Interaction Feel}
+Drawing directly into three static internal-SRAM dirty bands (left eye $96\times166$, right eye $96\times166$, mouth $68\times52$—shown as dashed cyan overlays in Figure~\ref{fig:hero}) touches just 35,408 pixels (46.1\% of the screen, 69.16\,KiB of SRAM), leaving 198.65\,KiB of internal heap free at boot. Painting blush beneath the eyes inside each eye band eliminates clear-then-draw tearing structurally and accelerates core drawing $6.6\times$ over PSRAM sprites ($11.3\to 1.7\,\text{ms}$ draw; 54.3\,fps un-gated; 16--18\,ms full-dynamic frames behind a 26\,ms render gate).
+
+\section{Morphological Honesty and Hardware-Limit Transparency}
+\label{sec:honesty}
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=\textwidth]{../figures/conf_fig2_morphological_honesty.pdf}
+  \caption{Audited morphological-honesty contract verified directly from \texttt{bridge/body.py}, \texttt{bridge/facs.py}, and \texttt{bridge/cmdmap.py} (\texttt{results/mindchan\_forensic\_verified.json}). (a)~All 33 upstream MindOS humanoid body actions fall into explicit runtime buckets: 15 direct native mappings, 7 facial-AU redirects, 6 documented anatomical degradations, and 5 openly refused impossible gestures, with zero silent drops. (b)~All 17 FACS Action Units map cleanly onto MindChan's 20 continuous facial channels with 7 explicit anatomical substitutions and firmware blink delegation (\texttt{AU45}). (c)~Stratifying all 61 UDP command stems into \texttt{run}, \texttt{probe}, and \texttt{inject} enforces experience integrity via CI.}
+  \label{fig:honesty}
+\end{figure*}
+
+Upstream affective engines (such as MindOS) author expressive commands for human-like bodies—\texttt{shoulders\_drop}, \texttt{hand\_fidget}, \texttt{chin\_touch}, \texttt{hand\_gesture\_wave}. A StackChan has no shoulders, hands, chin, eyebrows, or nose. In typical robot bridges, unmapped actions are silently ignored, leaving designers baffled as to why an emotional beat feels hollow, or worse, crudely faked by random motor twitches.
+
+MindChan elevates \textbf{morphological honesty} into an enforced, machine-audited interaction contract (Figure~\ref{fig:honesty}, Table~\ref{tab:honesty}). Every upstream MindOS action must land in one of four explicit runtime categories—with zero silent drops verified by automated coverage checks:
+\begin{enumerate}
+  \item \textbf{Direct Native Mapping (15/33, 45.5\%):} Actions matching genuine hardware degrees of freedom execute faithfully—e.g., \texttt{gaze\_down}, \texttt{slight\_nod}, \texttt{head\_shake\_slight}, \texttt{slow\_breathing}, and \texttt{body\_tense}.
+  \item \textbf{Explicitly Documented Degradation (6/33, 18.2\%):} Missing organs with valid cross-modal equivalents declare exactly what replaced them: \texttt{shoulders\_drop} becomes pitch slump (\texttt{lean=-26}) plus shallow breathing and dimmed ring LEDs (\texttt{glow=0.55}); \texttt{hand\_fidget} becomes low-frequency micro-tremor (\texttt{trem=0.18, hz=0.30}); \texttt{head\_tilt} (no roll axis) pairs subtle pitch lift with mirrored eye tilt.
+  \item \textbf{Single-Pipeline Facial Redirect (7/33, 21.2\%):} Facial body actions (\texttt{lip\_press}, \texttt{jaw\_tighten}, \texttt{smile\_with\_eyes}) fold into synthetic FACS Action Units merged with upstream AUs before rendering, preventing two channels from fighting over the face.
+  \item \textbf{Open Refusal (5/33, 15.2\%):} Gestures whose meaning cannot survive substitution—\texttt{chin\_touch}, \texttt{open\_gesture}, \texttt{hand\_gesture\_stop}, \texttt{hand\_gesture\_wave}, and \texttt{hand\_gesture\_open}—are registered in \texttt{NO\_BODY} and logged explicitly at runtime as \texttt{[unexpressed]} alongside the missing limb reason.
+\end{enumerate}
+
+The same transparency governs the facial channel (\texttt{bridge/facs.py}): 9 of 17 FACS Action Units map directly to eye/lid/mouth geometry, 7 document missing-organ substitutions (e.g., eyebrow \texttt{AU1}/\texttt{AU4} mapped to eyelid slope and tilt; cheek raise \texttt{AU6} mapped to smiling eye arcs), and \texttt{AU45} leaves blink cadence under MCU control. Furthermore, an automated dominance coordinate derived from observable social history ($d = 0.45\,\mathrm{bond} - 0.55\,\mathrm{lon} + 0.25\,\mathrm{apr} - 0.18\,\mathrm{av}$) repairs a silent firmware blind spot where $d \equiv 0$ rendered 5 of 11 upstream affect categories (\texttt{fear}, \texttt{anger}, \texttt{disgust}, \texttt{contempt}, \texttt{anxiety}) completely unreachable, restoring 11/11 coverage across 20,000 sampled states.
+
+Finally, honesty extends to memory and verification. Stratifying all 61 UDP command stems into 36 \texttt{run}, 17 read-only \texttt{probe}, and 8 test-only \texttt{inject} commands (Figure~\ref{fig:honesty}(c), 28/28 CI PASS) prevents runtime code from forging synthetic \texttt{bond} or \texttt{loneliness} history, while settling theatrical dialogue overrides with \texttt{asExperience=false} ensures spoken lines never falsify persisted mood bias.
+
+\begin{table}[t]
+\centering
+\caption{Morphological-Honesty Disposition of MindOS Embodied Actions on a 2-DOF Desktop Robot (\texttt{bridge/body.py}).}
+\label{tab:honesty}
+\scriptsize
+\setlength{\tabcolsep}{3.0pt}
+\begin{tabularx}{\columnwidth}{@{}lcX@{}}
+\toprule
+\textbf{Category} & \textbf{Count} & \textbf{Representative Actions \& Physical Realization} \\
+\midrule
+Direct native & 15 & \texttt{gaze\_*}, \texttt{slight\_nod}, \texttt{head\_shake\_slight}, \texttt{slow\_breathing}, \texttt{body\_tense} \\
+Facial redirect & 7 & \texttt{lip\_press}/\texttt{jaw\_tighten}$\to$\texttt{AU23}; \texttt{smile\_with\_eyes}$\to$\texttt{AU6}; \texttt{natural\_blink}$\to$MCU \\
+Degraded & 6 & \texttt{shoulders\_drop}$\to$pitch slump+dim LED; \texttt{hand\_fidget}$\to$low-Hz tremor; \texttt{head\_tilt}$\to$eye tilt \\
+Openly refused & 5 & \texttt{chin\_touch}, \texttt{open\_gesture}, \texttt{hand\_gesture\_\{stop,wave,open\}} (logged \texttt{[unexpressed]}) \\
+Silently dropped & \textbf{0} & Enforced zero by automated \texttt{coverage()} \& \texttt{check()} gates \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Expectation-Driven Micro-Interactions and Timing}
+\label{sec:micro}
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=\textwidth]{../figures/conf_fig3_expectation_microinteraction.pdf}
+  \caption{Prospective micro-interactions and multi-timescale biological timing. (a)~Conversational turn handover or alone attention seeking opens a six-second anticipation window that branches into reciprocated warmth (\texttt{expect\_hit}: nod, eye-brightening, Bayer blush, NVS bond gain) or unanswered expiration (\texttt{expect\_miss}: loneliness hold, mood dip, throttled descending sigh). (b)~Simulated firmware trajectory (6\,ms tick) when a smile (\texttt{delighted}) is interrupted at $+160\,\text{ms}$ by a hard somatic \texttt{startled} reflex (\texttt{kickS}=0.90): separated time constants ($\tau_F=0.13\,\text{s}$, $\tau_M=0.19\,\text{s}$, $\tau_S=0.85\,\text{s}$) produce a geometrically coherent broken smile with zero cross-fade ghosting.}
+  \label{fig:micro}
+\end{figure*}
+
+\subsection{The Six-Second Prospective Anticipation Window}
+MindChan transforms post-utterance silence from a blank void into a lightweight prospective interaction loop (Figure~\ref{fig:micro}(a)). Whenever the robot finishes speaking (\texttt{end}) or initiates an alone attention seek (85\% probability), it arms a 6.0\,s anticipation window with a visibly expectant posture. If the user touches the housing, enters camera view, or replies within six seconds, loneliness drops by 65\% ($\times 0.35$), persisted \texttt{bond} increments by $+0.020$, the eyes briefly widen (\texttt{kickW}=0.80) alongside a 650\,ms nod and a warm Bayer blush pulse, and the face pulses \texttt{relieved} or \texttt{delighted}.
+
+If six seconds pass in silence, \texttt{loneliness} increments by $+0.16$, minute-scale mood bias dips by $-0.05$, decay freezes cleanly for six seconds so disappointment stays visible without backlog-deduction erasure, and the robot emits a throttled ($\ge 20\,\text{s}$ minimum gap) synthesized \texttt{SIGH} whose volume and pitch drop progressively as neglect accumulates. Unifying alone-initiative pacing under a single loneliness-modulated scheduler cuts repetitive three-minute attention polls and sighs threefold compared to fixed short-timer resets ($18 \to 6$ events; mean spacing $10\,\text{s} \to 30\,\text{s}$), preserving social tact rather than nagging the user.
+
+\subsection{Broken Smiles, Biological Easing, and Audio-Locked Pauses}
+Human faces never move at one uniform motor speed: eyes dart rapidly, mouths articulate slightly slower, and cheek flushing lags well behind. MindChan mirrors this separation across three exponential time constants—$\tau_F = 0.13\,\text{s}$ for eyes ($t_{90}=0.30\,\text{s}$), $\tau_M = 0.19\,\text{s}$ for mouths ($t_{90}=0.44\,\text{s}$), and $\tau_S = 0.85\,\text{s}$ for blush/sweat/tear/pale ($t_{90}=1.96\,\text{s}$)—under a single-exit five-level priority arbiter (\texttt{face:} $>$ \texttt{hard} somatic $>$ \texttt{perform} $>$ \texttt{soft} pulse $>$ \texttt{state/intent}). Figure~\ref{fig:micro}(b) illustrates why this matters interactively: when a sudden acoustic bang interrupts a budding smile at $+160\,\text{ms}$, the hard somatic reflex preempts conversational acting immediately, contracting eye height via \texttt{kickS} ($\tau=0.16\,\text{s}$) while the smile arc and mouth smoothly retract along valid geometric curves.
+
+On the vocal channel, six synthesized non-verbal cues (\texttt{SIGH}, \texttt{HMM}, \texttt{HUH}, \texttt{OH}, \texttt{MMM}, \texttt{GASP}) execute on-device in 42\,ms via a 1024-point sine lookup table (a $16.5\times$ speedup over 695\,ms naive floating-point synthesis that previously froze touch handling), synchronized to mouth openness with 60\,ms output compensation. During host-driven speech, inline disfluency tags compile into real acoustic silence, and thinking gaze-away motions attach strictly to measured zero-runs $\ge 280\,\text{ms}$ in the actual waveform envelope—preventing unnatural eye twitches on brief consonant closures while scaling disfluency rates cleanly with cognitive load (30-sample hesitation/pause/stutter counts rising from $5/7/0$ at low load to $11/20/12$ at high load).
+
+\section{Two-Speed Systems Reality and Field Lessons}
+\label{sec:lessons}
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=\textwidth]{../figures/conf_fig4_edge_host_latency_profile.pdf}
+  \caption{Interactive latency budget and cross-subsystem failure topology measured on StackChan CoreS3 and local 4B host. (a)~Log-scale latency decoupling across Miller's 100\,ms reflex threshold and Stivers' 200\,ms turn-taking norm: deterministic MCU loops (6--42\,ms) sit well inside reflex bounds while local 4B dialogue (200--300\,ms) and semantic appraisal (501--820\,ms) execute asynchronously without freezing the body. (b)~How eleven verified engineering bugs crossed subsystem boundaries to masquerade as user-facing ``personality'' quirks during bring-up.}
+  \label{fig:latency}
+\end{figure*}
+
+\subsection{Why Embodied Reflexes Cannot Wait for LLMs}
+Figure~\ref{fig:latency}(a) and Table~\ref{tab:telemetry} summarize verified end-to-end timing across the CoreS3 body and offline 4B host. Even an optimized local 4B language model requires 200--300\,ms per dialogue turn and 501\,ms median (820\,ms P90; 1.19--1.50\,s cold load) for semantic emotional appraisal—squarely beyond Miller's 100\,ms direct-reactivity threshold~\citep{miller1968response} and straddling the 200\,ms conversational turn norm~\citep{stivers2009universals}. Keeping touch flinches, gaze aversion, 16--18\,ms face rendering, 40\,ms safety-clamped servo motion ($\mathrm{pitch}\in[50,850]$), 42\,ms non-verbal vocalization, and 192\,ms full-duplex voice onset strictly on the MCU allows the body to react immediately while the host thinks asynchronously over an asymmetric plain-text UDP link (\texttt{20086/20087/20089}).
+
+\begin{table}[htbp]
+\centering
+\caption{Key Verified Hardware and Host Interaction Metrics (M5Stack StackChan CoreS3 + Local 4B Host).}
+\label{tab:telemetry}
+\scriptsize
+\setlength{\tabcolsep}{3.0pt}
+\begin{tabularx}{\columnwidth}{@{}lXr@{}}
+\toprule
+\textbf{Interaction Metric} & \textbf{Verified Measurement} & \textbf{Layer} \\
+\midrule
+Face render (PSRAM vs.\ SRAM) & 24.7\,ms ($\sim$20\,fps) $\to$ \textbf{10.7\,ms} core (54.3\,fps) / \textbf{16--18\,ms} full dynamic ($\sim$38\,fps) & Edge \\
+Static dirty-band RAM & 69.16\,KiB (35,408\,px, $-53.9\%$); 198.65\,KiB heap free & Edge \\
+Non-verbal cue synth & \texttt{SIGH} \textbf{695\,ms $\to$ 42\,ms} (16.5$\times$ LUT speedup) & Edge \\
+Full-duplex 24\,kHz mic & Silent RMS \textbf{9,500--10,292 $\to$ 50--80} ($\sim$130$\times$ quieter) & Edge \\
+Desk false-face filter & Ceiling skin $17.5\%\to 6.2\%$; \textbf{49/49} wood-desk clean & Edge \\
+UDP link throughput & 27\,pkt/s $\to$ \textbf{$\sim$300\,pkt/s} (8/tick batch, no \texttt{v:} ACK) & Link \\
+Local 4B cognition & Dialogue \textbf{200--300\,ms}; appraisal \textbf{501\,ms} med / 820\,ms P90 & Host \\
+ESP-IDF WS control & 110\,ms handshake; 18\,m\,39\,s session; \textbf{1,692\,B} min SRAM during TTS (flagged risk) & Alt.\ FW \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Eleven Bugs That Impersonated Robot Personality}
+A central takeaway for interactive robotics designers is that \emph{low-level engineering defects routinely masquerade as high-level social traits} (Figure~\ref{fig:latency}(b), Table~\ref{tab:bugs_hci}). For example, an unread USB-CDC serial buffer blocked the main loop for 2.5--4.05\,s (\texttt{lpm:4050}\,ms), making the robot appear sluggish and reluctant; a warm wooden desk matched skin colour on 49/49 camera frames, preventing the robot from ever feeling alone; self-recording its own comfort hum triggered startled flinches (\texttt{rms=13983}) whenever petted; and a 192-byte UDP receive buffer silently truncated 233-byte 20-parameter \texttt{face:} packets, freezing one facial dimension permanently.
+
+Equally instructive were two host-side failures: (i) for two days, green unit tests confirmed ``looks up when spoken to'' even though the physical gimbal never moved, because the test asserted an internal facial label rather than physical pitch displacement ($\ge +20$ raw under \texttt{fa==0}); and (ii) a 4B LLM ignored raw numeric \texttt{bond}/\texttt{lon} tables on 2/3 extreme-state probes until translated into explicit behavioral directives (achieving 3/3 deterministic $T=0$ differentiation) paired with strict JSON schemas (eliminating 1/15 empty \texttt{\{\}} turns) and a hallucinated-ID guard blocking fabricated project codes.
+
+\begin{table*}[tb]
+\centering
+\caption{Field Catalogue of Eleven Cross-Subsystem Failure Modes That Disguised Engineering Faults as Social Behavior.}
+\label{tab:bugs_hci}
+\scriptsize
+\setlength{\tabcolsep}{3.2pt}
+\begin{tabularx}{\textwidth}{@{}c>{\raggedright\arraybackslash}p{0.09\textwidth}XX>{\raggedright\arraybackslash}p{0.25\textwidth}@{}}
+\toprule
+\textbf{\#} & \textbf{Root Layer} & \textbf{Misleading UX / Social Symptom} & \textbf{Verified Engineering Root Cause} & \textbf{Fix \& Verified Result} \\
+\midrule
+1 & I2C / Cam & Camera fails at boot (\texttt{0x103}); appears dead & GC0308 opens second SCCB bus colliding with \texttt{M5Unified} & Reuse I2C port 1 (\texttt{sda/clk=-1}) \\
+2 & USB-CDC & 10--15\,s sluggish response (78$\to$3 replies) & Unread \texttt{Serial.write()} stalls loop 2.5--4.05\,s & \texttt{Serial.setTxTimeoutMs(0)}; 97/97 (0.05\,s) \\
+3 & Memory & Choppy 20\,fps face or silent black screen & PSRAM 16-bit writes $\sim$8$\times$ slower; DMA heap fragmented & Static SRAM \texttt{setBuffer()}; 54.3\,fps bench \\
+4 & Display & Flickering/tearing worsens at higher FPS & Clear-then-draw exposes blank intermediate screen & 3 dirty bands; blush painted under eyes \\
+5 & UDP Link & Queries work yet \texttt{expect\_miss} vanishes & Single reply target flip-flops (ports 53533 vs.\ 20087) & 3-sink LRU ring (60\,s TTL) \\
+6 & UDP Queue & Mouth freezes open; \texttt{bargein} lags seconds & 1 pkt/26\,ms (27\,pkt/s) flooded by 25\,Hz \texttt{v:} + 75\,pkt/s ACKs & Batch-drain 8/tick ($\sim$300\,pkt/s); no \texttt{v:} ACK \\
+7 & RGB565 & Hard blush rings; perpetually embarrassed & 5-bit \texttt{alpha>>3} + RGB565 red headroom + state blush & 8-bit prop.\ $4\times4$ Bayer + 0.14 dead zone \\
+8 & Audio DC & Silent room triggers fake voice (RMS 10,292) & Drifting ADC DC bias + half-duplex I2S driver clash & Mean-sub RMS + 24\,kHz full-duplex (RMS 50--80) \\
+9 & Vision & Never seeks attention (49/49 desk = face) & Warm wood hue + BE RGB565 byte swap + global bbox & BE unpack + 4-BFS (\texttt{fill} 0.524) + 4 gates \\
+10 & Hearing & Flinches when petted; cuts 10\,s talk at 2\,s & In-flight buffer self-hears; floor leak 0.06 chases voice & \texttt{discardRec} + blanking; hot leak 0.004 \\
+11 & Mapping & Frozen face axis; static neck; flat 4B text & 192\,B cut 233\,B \texttt{face:}; proxy test; raw float table & 512\,B drop-on-trunc; pitch test; directives+schema \\
+\bottomrule
+\end{tabularx}
+\end{table*}
+
+\section{Design Implications and Phase-2 IRB Evaluation}
+\label{sec:phase2}
+
+\subsection{Design Implications for Non-Deceptive Desktop Companions}
+Our implementation surfaces three actionable guidelines for CHI/UIST/HRI practitioners building small affective hardware:
+\begin{itemize}
+  \item \textbf{Design for Interruption, Not Poses:} Treat expressions as continuous trajectories with separated subsystem timescales ($\tau_F < \tau_M \ll \tau_S$) and geometric collapse laws so real-world interruptions look organic rather than broken.
+  \item \textbf{Expose Hardware Limits Explicitly:} Documenting anatomical substitutions and logging impossible gestures as \texttt{[unexpressed]} turns morphological constraints into debuggable, ethically transparent behavior—avoiding both silent degradation and deceptive anthropomorphism~\citep{turkle2007authenticity,sharkey2012granny}.
+  \item \textbf{Verify Physical Outcomes, Not Labels:} Automated checks across embodied agents must assert physical outputs (servo pitch, measured audio silence, device readback) and isolate test injections from persistent relational memory.
+\end{itemize}
+
+\subsection{Ready-to-Run Phase-2 IRB Study Protocol (Not Yet Executed)}
+Because perceived animacy, warmth, and social legibility are human constructs that cannot be inferred from frame times alone, we have designed a preregistered Phase-2 human-subject protocol awaiting IRB execution (zero participants run to date):
+\begin{itemize}
+  \item \textbf{Sample Size \& Power:} A priori G*Power 3 analysis~\citep{faul2007gpower} for a $2\times2$ within-subjects repeated-measures ANOVA ($f=0.25$, $\alpha=0.05$, $1-\beta=0.90$, $\rho=0.50$) requires $N=30$; adding 20\% attrition buffer sets \textbf{$N=36$} adult participants.
+  \item \textbf{Study 1 — $2\times2$ Continuity $\times$ Expectation Lab Factorial ($N=36$):} Crosses \emph{Renderer} (Analytic Continuous vs.\ Discrete Alpha Cross-Fade over identical 71 targets) $\times$ \emph{Prospective Loop} (6.0\,s Expectation active vs.\ Purely Reactive baseline), counterbalanced via a $4\times4$ Williams Latin square with 5-minute washouts. Dependent measures pair standardized Godspeed Animacy, Anthropomorphism, Likeability, and Safety scales~\citep{bartneck2009measurement}, RoSAS Warmth, Competence, and Discomfort~\citep{carpinella2017robotic}, and Warmth--Competence ratings~\citep{fiske2007universal} with objective 6\,s post-turn reciprocation rates and 10\,ms mid-transition frame legibility accuracy.
+  \item \textbf{Study 2 — Physical-Screen Legibility \& Longitudinal Desk Trial:} Collects naive-observer confusion matrices across all 71 targets on the physical 2-inch display (closing the current 0/57 human pairwise gap vs.\ 57/57 hardware readback), calibrates 3-zone touch weights ($N=36$), and tracks 4-week daily desk engagement ($N=12$ subset) against novelty decay~\citep{leite2013social}.
+  \item \textbf{Care Ethics \& Safeguards:} Participants receive explicit pre-consent disclosure that MindChan is a non-conscious research instrument, all sensing/dialogue runs strictly offline with zero raw-video storage, opt-out is immediate, and debriefing displays live 10\,Hz coordinate telemetry and refused gesture logs.
+\end{itemize}
+
+\section{Limitations and Conclusion}
+\label{sec:conclusion}
+
+Four engineering limitations remain candidly open: stereo direction-of-arrival on the 24\,kHz full-duplex path awaits acoustic calibration (currently addressed via an honest scanning orienting turn); on-device audio sensing performs non-lexical VAD/onset detection while ASR and LLM remain host-side; the tightened RGB565 luminance floor ($\mathrm{sum}\ge 250$) requires multi-skin-tone calibration under dim light; and on the companion ESP-IDF persistent WebSocket track, peak TTS playback dipped free SRAM to 1,692\,B, requiring buffer hardening prior to unattended use.
+
+MindChan shows that a commodity ESP32-S3 desktop robot can sustain a zero-spritesheet 16--18\,ms continuous face grammar, honest morphological accounting with zero silent drops, and a prospective six-second conversational expectation loop cleanly decoupled from local LLM latency. By releasing verified hardware telemetry, reproducible dynamics ablations, and an eleven-bug field catalogue while holding all human perceptual claims for our Phase-2 IRB study, we offer an inspectable foundation for designing honest, enduring tabletop companions.
+
+{\footnotesize
+\bibliographystyle{plainnat}
+\bibliography{references}
+}
+
+\end{document}

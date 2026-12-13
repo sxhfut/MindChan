@@ -1,0 +1,406 @@
+{
+  "bib": "/Users/sxhfut/Documents/MAC-Lab-Research-Hub/papers/MindChan/manuscript/conference_chi_uist_hri/references.bib",
+  "checked": 37,
+  "counts": {
+    "VERIFIED": 32,
+    "TITLE_DIFF": 2,
+    "BOOK_MANUAL_CHECK": 3
+  },
+  "results": [
+    {
+      "key": "breazeal2003emotion",
+      "title": "Emotion and sociable humanoid robots",
+      "year": "2003",
+      "status": "VERIFIED",
+      "method": "crossref_doi",
+      "sim": 1.0,
+      "matched_title": "Emotion and sociable humanoid robots",
+      "matched_year": "2003",
+      "doi": "10.1016/S1071-5819(03)00018-1"
+    },
+    {
+      "key": "breazeal2002designing",
+      "title": "Designing Sociable Robots",
+      "year": "2002",
+      "status": "VERIFIED",
+      "method": "crossref_search",
+      "sim": 1.0,
+      "matched_title": "Designing Sociable Robots",
+      "doi": "10.7551/mitpress/2376.001.0001"
+    },
+    {
+      "key": "fong2003survey",
+      "title": "A survey of socially interactive robots",
+      "year": "2003",
+      "status": "VERIFIED",
+      "method": "crossref_doi",
+      "sim": 1.0,
+      "matched_title": "A survey of socially interactive robots",
+      "matched_year": "2003",
+      "doi": "10.1016/S0921-8890(02)00372-X"
+    },
+    {
+      "key": "dautenhahn2007socially",
+      "title": "Socially intelligent robots: dimensions of human--robot interaction",
+      "year": "2007",
+      "status": "VERIFIED",
+      "method": "crossref_doi",
+      "sim": 1.0,
+      "matched_title": "Socially intelligent robots: dimensions of human–robot interaction",
+      "matched_year": "2007",
+      "doi": "10.1098/rstb.2006.2004"
+    },
+    {
+      "key": "leite2013social",
+      "title": "Social Robots for Long-Term Interaction: A Survey",
+      "year": "2013",
+      "status": "VERIFIED",
+      "method": "crossref_doi",
+      "sim": 1.0,
+      "matched_title": "Social Robots for Long-Term Interaction: A Survey",
+      "matched_year": "2013",
+      "doi": "10.1007/s12369-013-0178-y"
+    },
+    {
+      "key": "belpaeme2018social",
+      "title": "Social robots for education: A review",
+      "year": "2018",
+      "status": "VERIFIED",
+      "method": "crossref_doi",
+      "sim": 1.0,
+      "matched_title": "Social robots for education: A review",
+      "matched_year": "2018",
+      "doi": "10.1126/scirobotics.aat5954"
+    },
+    {
+      "key": "hoffman2014designing",
+      "title": "Designing Robots With Movement in Mind",
+      "year": "2014",
+      "status": "VERIFIED",
+      "method": "crossref_doi",
+      "sim": 1.0,
+      "matched_title": "Designing Robots With Movement in Mind",
+      "matched_year": "2014",
+      "doi": "10.5898/JHRI.3.1.Hoffman"
+    },
+    {
+      "key": "hoffman2019evaluating",
+      "title": "Evaluating Fluency in Human--Robot Collaboration",
+      "year": "2019",
+      "status": "VERIFIED",
+      "method": "crossref_doi",
+      "sim": 1.0,
+      "matched_title": "Evaluating Fluency in Human–Robot Collaboration",
+      "matched_year": "2019",
+      "doi": "10.1109/THMS.2019.2904558"
+    },
+    {
+      "key": "ribeiro2012illusion",
+      "title": "The illusion of robotic life: principles and practices of animation for robots",
+      "year": "2012",
+      "status": "TITLE_DIFF",
+      "method": "crossref_doi",
+      "sim": 0.455,
+      "matched_title": "The illusion of robotic life",
+      "matched_year": "2012",
+      "doi": "10.1145/2157689.2157814"
+    },
+    {
+      "key": "mutlu2009footing",
+      "title": "Footing in human-robot conversations: how robots might shape participant roles using gaze cues",
+      "year": "2009",
+      "status": "TITLE_DIFF",
+      "method": "crossref_doi",
+      "sim": 0.357,
+      "matched_title": "Footing in human-robot conversations",
+      "matched_year": "2009",
+      "doi": "10.1145/1514095.1514109"
+    },
+    {
+      "key": "admoni2017social",
+      "title": "Social Eye Gaze in Human-Robot Interaction: A Review",
+      "year": "2017",
+      "status": "VERIFIED",
+      "method": "crossref_doi",
+      "sim": 1.0,
+      "matched_title": "Social Eye Gaze in Human-Robot Interaction: A Review",
+      "matched_year": "2017",
+      "doi": "10.5898/JHRI.6.1.Admoni"
+    },
+    {
+      "key": "kidd2008robots",
+      "title": "Robots at home: Understanding long-term human-robot interaction",
+      "year": "2008",
+      "status": "VERIFIED",
+      "method": "crossref_doi",
+      "sim": 1.0,
+      "matched_title": "Robots at home: Understanding long-term human-robot interaction",
+      "matched_year": "2008",
+      "doi": "10.1109/IROS.2008.4651113"
+    },
+    {
+      "key": "picard1997affective",
+      "title": "Affective Computing",
+      "year": "1997",
+      "status": "VERIFIED",
+      "method": "crossref_search",
+      "sim": 1.0,
+      "matched_title": "Affective Computing",
+      "doi": "10.7551/mitpress/1140.001.0001"
+    },
+    {
+      "key": "ekman1978facs",
+      "title": "Facial Action Coding System: A Technique for the Measurement of Facial Movement",
+      "year": "1978",
+      "status": "BOOK_MANUAL_CHECK",
+      "best_sim": 0.467,
+      "best_title": "Observer-Based Measurement of Facial Expression with the Facial Action Coding System"
+    },
+    {
+      "key": "russell1980circumplex",
+      "title": "A circumplex model of affect",
+      "year": "1980",
+      "status": "VERIFIED",
+      "method": "crossref_doi",
+      "sim": 1.0,
+      "matched_title": "A circumplex model of affect.",
+      "matched_year": "1980",
+      "doi": "10.1037/h0077714"
+    },
+    {
+      "key": "mehrabian1996pleasure",
+      "title": "Pleasure-arousal-dominance: A general framework for describing and measuring individual differences in Temperament",
+      "year": "1996",
+      "status": "VERIFIED",
+      "method": "crossref_doi",
+      "sim": 1.0,
+      "matched_title": "Pleasure-arousal-dominance: A general framework for describing and measuring individual differences in Temperament",
+      "matched_year": "1996",
+      "doi": "10.1007/BF02686918"
+    },
+    {
+      "key": "scherer2009dynamic",
+      "title": "The dynamic architecture of emotion: Evidence for the component process model",
+      "year": "2009",
+      "status": "VERIFIED",
+      "method": "crossref_doi",
+      "sim": 1.0,
+      "matched_title": "The dynamic architecture of emotion: Evidence for the component process model",
+      "matched_year": "2009",
+      "doi": "10.1080/02699930902928969"
+    },
+    {
+      "key": "posner2005circumplex",
+      "title": "The circumplex model of affect: An integrative approach to affective neuroscience, cognitive development, and psychopathology",
+      "year": "2005",
+      "status": "VERIFIED",
+      "method": "crossref_doi",
+      "sim": 1.0,
+      "matched_title": "The circumplex model of affect: An integrative approach to affective \nneuroscience, cognitive development, and psychopathology",
+      "matched_year": "2005",
+      "doi": "10.1017/S0954579405050340"
+    },
+    {
+      "key": "lasseter1987principles",
+      "title": "Principles of traditional animation applied to 3D computer animation",
+      "year": "1987",
+      "status": "VERIFIED",
+      "method": "crossref_doi",
+      "sim": 1.0,
+      "matched_title": "Principles of traditional animation applied to 3D computer animation",
+      "matched_year": "1987",
+      "doi": "10.1145/37401.37407"
+    },
+    {
+      "key": "thomas1981illusion",
+      "title": "The Illusion of Life: Disney Animation",
+      "year": "1981",
+      "status": "VERIFIED",
+      "method": "crossref_search",
+      "sim": 0.667,
+      "matched_title": "The Illusion of Life",
+      "doi": "10.5040/9798216033400.ch-003"
+    },
+    {
+      "key": "vanbreemen2004bringing",
+      "title": "Bringing robots to life: Applying principles of animation to robots",
+      "year": "2004",
+      "status": "BOOK_MANUAL_CHECK",
+      "best_sim": 0.3,
+      "best_title": "Autonomous animation of humanoid robots"
+    },
+    {
+      "key": "kalegina2018characterizing",
+      "title": "Characterizing the Design Space of Rendered Robot Faces",
+      "year": "2018",
+      "status": "VERIFIED",
+      "method": "crossref_doi",
+      "sim": 1.0,
+      "matched_title": "Characterizing the Design Space of Rendered Robot Faces",
+      "matched_year": "2018",
+      "doi": "10.1145/3171221.3171286"
+    },
+    {
+      "key": "bennett2014deriving",
+      "title": "Deriving Minimal Features for Human-Like Facial Expressions in Robotic Faces",
+      "year": "2014",
+      "status": "VERIFIED",
+      "method": "crossref_doi",
+      "sim": 1.0,
+      "matched_title": "Deriving Minimal Features for Human-Like Facial Expressions in Robotic Faces",
+      "matched_year": "2014",
+      "doi": "10.1007/s12369-014-0237-z"
+    },
+    {
+      "key": "song2017expressing",
+      "title": "Expressing Emotions through Color, Sound, and Vibration with an Appearance-Constrained Social Robot",
+      "year": "2017",
+      "status": "VERIFIED",
+      "method": "crossref_doi",
+      "sim": 1.0,
+      "matched_title": "Expressing Emotions through Color, Sound, and Vibration with an Appearance-Constrained Social Robot",
+      "matched_year": "2017",
+      "doi": "10.1145/2909824.3020239"
+    },
+    {
+      "key": "friston2010free",
+      "title": "The free-energy principle: a unified brain theory?",
+      "year": "2010",
+      "status": "VERIFIED",
+      "method": "crossref_doi",
+      "sim": 1.0,
+      "matched_title": "The free-energy principle: a unified brain theory?",
+      "matched_year": "2010",
+      "doi": "10.1038/nrn2787"
+    },
+    {
+      "key": "clark2013whatever",
+      "title": "Whatever next? Predictive brains, situated agents, and the future of cognitive science",
+      "year": "2013",
+      "status": "VERIFIED",
+      "method": "crossref_doi",
+      "sim": 1.0,
+      "matched_title": "Whatever next? Predictive brains, situated agents, and the future of cognitive science",
+      "matched_year": "2013",
+      "doi": "10.1017/S0140525X12000477"
+    },
+    {
+      "key": "pezzulo2015active",
+      "title": "Active Inference, homeostatic regulation and adaptive behavioural control",
+      "year": "2015",
+      "status": "VERIFIED",
+      "method": "crossref_doi",
+      "sim": 1.0,
+      "matched_title": "Active Inference, homeostatic regulation and adaptive behavioural control",
+      "matched_year": "2015",
+      "doi": "10.1016/j.pneurobio.2015.09.001"
+    },
+    {
+      "key": "burgoon1993interpersonal",
+      "title": "Interpersonal Expectations, Expectancy Violations, and Emotional Communication",
+      "year": "1993",
+      "status": "VERIFIED",
+      "method": "crossref_doi",
+      "sim": 1.0,
+      "matched_title": "Interpersonal Expectations, Expectancy Violations, and Emotional Communication",
+      "matched_year": "1993",
+      "doi": "10.1177/0261927X93121003"
+    },
+    {
+      "key": "sciutti2018humanizing",
+      "title": "Humanizing Human-Robot Interaction: On the Importance of Mutual Understanding",
+      "year": "2018",
+      "status": "VERIFIED",
+      "method": "crossref_doi",
+      "sim": 1.0,
+      "matched_title": "Humanizing Human-Robot Interaction: On the Importance of Mutual Understanding",
+      "matched_year": "2018",
+      "doi": "10.1109/MTS.2018.2795095"
+    },
+    {
+      "key": "skantze2021turn",
+      "title": "Turn-taking in Conversational Systems and Human-Robot Interaction: A Review",
+      "year": "2021",
+      "status": "VERIFIED",
+      "method": "crossref_doi",
+      "sim": 1.0,
+      "matched_title": "Turn-taking in Conversational Systems and Human-Robot Interaction: A Review",
+      "matched_year": "2021",
+      "doi": "10.1016/j.csl.2020.101178"
+    },
+    {
+      "key": "levinson2016turn",
+      "title": "Turn-taking in Human Communication -- Origins and Implications for Language Processing",
+      "year": "2016",
+      "status": "VERIFIED",
+      "method": "crossref_doi",
+      "sim": 1.0,
+      "matched_title": "Turn-taking in Human Communication – Origins and Implications for Language Processing",
+      "matched_year": "2016",
+      "doi": "10.1016/j.tics.2015.10.010"
+    },
+    {
+      "key": "stivers2009universals",
+      "title": "Universals and cultural variation in turn-taking in conversation",
+      "year": "2009",
+      "status": "VERIFIED",
+      "method": "crossref_doi",
+      "sim": 1.0,
+      "matched_title": "Universals and cultural variation in turn-taking in conversation",
+      "matched_year": "2009",
+      "doi": "10.1073/pnas.0903616106"
+    },
+    {
+      "key": "sharkey2012granny",
+      "title": "Granny and the robots: ethical issues in robot care for the elderly",
+      "year": "2012",
+      "status": "VERIFIED",
+      "method": "crossref_doi",
+      "sim": 1.0,
+      "matched_title": "Granny and the robots: ethical issues in robot care for the elderly",
+      "matched_year": "2012",
+      "doi": "10.1007/s10676-010-9234-6"
+    },
+    {
+      "key": "turkle2007authenticity",
+      "title": "Authenticity in the age of digital companions",
+      "year": "2007",
+      "status": "VERIFIED",
+      "method": "crossref_doi",
+      "sim": 1.0,
+      "matched_title": "Authenticity in the age of digital companions",
+      "matched_year": "2007",
+      "doi": "10.1075/is.8.3.11tur"
+    },
+    {
+      "key": "miller1968response",
+      "title": "Response time in man-computer conversational transactions",
+      "year": "1968",
+      "status": "VERIFIED",
+      "method": "crossref_doi",
+      "sim": 1.0,
+      "matched_title": "Response time in man-computer conversational transactions",
+      "matched_year": "1968",
+      "doi": "10.1145/1476589.1476628"
+    },
+    {
+      "key": "paiva2017empathy",
+      "title": "Empathy in Virtual Agents and Robots: A Survey",
+      "year": "2017",
+      "status": "VERIFIED",
+      "method": "crossref_doi",
+      "sim": 0.75,
+      "matched_title": "Empathy in Virtual Agents and Robots",
+      "matched_year": "2017",
+      "doi": "10.1145/2912150"
+    },
+    {
+      "key": "bayer1973optimum",
+      "title": "An optimum method for two-level rendition of continuous-tone pictures",
+      "year": "1973",
+      "status": "BOOK_MANUAL_CHECK",
+      "best_sim": 0.5,
+      "best_title": "2-level rendition of continuous-tone pictures"
+    }
+  ]
+}

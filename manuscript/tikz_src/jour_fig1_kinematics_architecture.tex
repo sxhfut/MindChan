@@ -1,0 +1,325 @@
+\documentclass[tikz,border=3pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{helvet}
+\renewcommand{\familydefault}{\sfdefault}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,fit,calc,shapes.geometric,backgrounds}
+
+% MAC-Lab Unified Editorial Restraint Palette (Max 3 Muted Hues)
+\definecolor{navy}{HTML}{1F4E79}
+\definecolor{tintnavy}{HTML}{F3F6FA}
+\definecolor{teal}{HTML}{1B7F79}
+\definecolor{tintteal}{HTML}{EEF7F5}
+\definecolor{brick}{HTML}{B84A2E}
+\definecolor{tintbrick}{HTML}{FCF3F0}
+\definecolor{ink}{HTML}{1E293B}
+\definecolor{slate}{HTML}{475569}
+\definecolor{muted}{HTML}{64748B}
+\definecolor{rulecol}{HTML}{CBD5E1}
+\definecolor{softbg}{HTML}{F8FAFC}
+
+\begin{document}
+\begin{tikzpicture}[
+  x=1cm, y=1cm,
+  >=Stealth,
+  font=\sffamily,
+  card/.style={
+    draw=rulecol, line width=0.7pt, rounded corners=3pt,
+    fill=white, inner sep=0pt
+  },
+  zone/.style={
+    rounded corners=5pt, line width=0.85pt
+  },
+  arr/.style={
+    ->, line width=0.9pt, draw=ink, >={Stealth[length=4.5pt,width=3.5pt]}
+  },
+  arrd/.style={
+    ->, line width=0.85pt, densely dashed, draw=brick, >={Stealth[length=4.5pt,width=3.5pt]}
+  },
+  arrt/.style={
+    ->, line width=0.85pt, draw=teal, >={Stealth[length=4.5pt,width=3.5pt]}
+  },
+  arrbi/.style={
+    <->, line width=0.85pt, draw=navy, >={Stealth[length=4.2pt,width=3.2pt]}
+  },
+  elbl/.style={
+    font=\fontsize{5.4}{6.2}\selectfont\bfseries, fill=white, inner sep=1.4pt, rounded corners=1.2pt
+  }
+]
+
+% =========================================================================
+% MACRO ZONES
+% =========================================================================
+% Zone 1: Real-Time Edge Plant (Left)
+\draw[zone, fill=tintnavy, draw=navy!80] (0.0, 0.0) rectangle (12.35, 8.85);
+\node[anchor=west, font=\fontsize{7.4}{8.5}\selectfont\bfseries, text=navy] at (0.28, 8.53)
+  {REAL-TIME EDGE PLANT \;\normalfont\color{slate}| \;ESP32-S3 CoreS3 (240\,MHz, 6\,ms loop, 69.16\,KiB static SRAM)};
+
+% Zone 2: Asymmetric UDP Transport (Center)
+\draw[zone, fill=tintbrick!70, draw=brick!70, densely dashed] (12.62, 0.95) rectangle (14.68, 8.15);
+\node[align=center, font=\fontsize{6.6}{7.6}\selectfont\bfseries, text=brick] at (13.65, 7.72)
+  {\texttt{m2.4} UDP\\TRANSPORT};
+
+% Zone 3: Offline Host Cognitive Layer (Right)
+\draw[zone, fill=softbg, draw=navy!65] (14.96, 0.0) rectangle (19.95, 8.85);
+\node[anchor=west, font=\fontsize{7.2}{8.2}\selectfont\bfseries, text=navy] at (15.18, 8.53)
+  {OFFLINE HOST COGNITION};
+\node[anchor=west, font=\fontsize{5.9}{6.8}\selectfont, text=slate] at (15.18, 8.22)
+  {Local 4B LLM + Audited MindOS Bridge};
+
+% =========================================================================
+% EDGE PLANT BLOCKS (01 - 05 + GUARD RAIL)
+% =========================================================================
+
+% --- 01 Sensor Front-End ---
+\draw[card] (0.24, 5.56) rectangle (3.76, 8.15);
+\fill[navy] (0.24, 8.08) rectangle (3.76, 8.15);
+\node[anchor=west, font=\fontsize{5.6}{6.4}\selectfont\bfseries, fill=navy, text=white, inner sep=1.7pt, rounded corners=1.2pt] at (0.38, 7.82) {01};
+\node[anchor=west, font=\fontsize{6.8}{7.6}\selectfont\bfseries, text=ink] at (0.80, 7.82) {Sensor Front-End};
+\draw[rulecol, line width=0.45pt] (0.36, 7.58) -- (3.64, 7.58);
+\node[anchor=north west, align=left, font=\fontsize{5.8}{7.3}\selectfont, text=ink, inner sep=0pt] at (0.38, 7.45) {%
+  \textbf{GC0308} (I2C1, 10\,Hz)\\
+  \color{slate}\;BE RGB565 + 4-BFS skin gates\\
+  \textbf{ES7210} 24\,kHz full-duplex\\
+  \color{slate}\;64\,ms VAD, 192\,ms onset\\
+  \textbf{Si12T} 3-zone touch (\texttt{RTC=6})\\
+  \textbf{BMI270} IMU $\cdot$ \textbf{INA226} $E(t)$%
+};
+
+% --- 02 State-Space & Expectation Core ---
+\draw[card] (4.16, 5.56) rectangle (8.36, 8.15);
+\fill[navy] (4.16, 8.08) rectangle (8.36, 8.15);
+\node[anchor=west, font=\fontsize{5.6}{6.4}\selectfont\bfseries, fill=navy, text=white, inner sep=1.7pt, rounded corners=1.2pt] at (4.30, 7.82) {02};
+\node[anchor=west, font=\fontsize{6.8}{7.6}\selectfont\bfseries, text=ink] at (4.72, 7.82) {State Core $\mathbf{u}(t),\,\mathbf{v}(t)$};
+\draw[rulecol, line width=0.45pt] (4.28, 7.58) -- (8.24, 7.58);
+\node[anchor=north west, align=left, font=\fontsize{5.75}{7.3}\selectfont, text=ink, inner sep=0pt] at (4.30, 7.45) {%
+  \textbf{PAD} $\mathbf{u}=[p,a,d]^\top$, $T_{1/2}{=}210\,\mathrm{s}$\\
+  \color{slate}\;walk $(m_p,m_a)$, bias $\tau_P{=}150\,\mathrm{s}$\\
+  \textbf{Expectation Loop} ($W{=}6.0\,\mathrm{s}$)\\
+  \color{slate}\;\texttt{lonHoldUntil}\,{=}\,$6\,\mathrm{s}$, NVS \texttt{bond}\\
+  \textbf{5\,Hz} \texttt{emoTick}: $\mathbf{v}\in[0,1]^{24}$\\
+  \color{slate}\;24 families (4 \texttt{hard} / 20 \texttt{soft})\\
+  \textbf{Reflexes:} $k_S$ ($0.16\,\mathrm{s}$), $k_W$ ($0.24\,\mathrm{s}$)%
+};
+
+% --- 03 Single-Exit Five-Level Arbiter ---
+\draw[card] (8.76, 5.56) rectangle (12.11, 8.15);
+\fill[brick] (8.76, 8.08) rectangle (12.11, 8.15);
+\node[anchor=west, font=\fontsize{5.6}{6.4}\selectfont\bfseries, fill=brick, text=white, inner sep=1.7pt, rounded corners=1.2pt] at (8.90, 7.82) {03};
+\node[anchor=west, font=\fontsize{6.8}{7.6}\selectfont\bfseries, text=ink] at (9.32, 7.82) {Arbiter $\mathcal{A}(\mathbf{s})$};
+\draw[rulecol, line width=0.45pt] (8.88, 7.58) -- (11.99, 7.58);
+\node[anchor=north west, align=left, font=\fontsize{5.75}{7.0}\selectfont, text=ink, inner sep=0pt] at (8.90, 7.46) {%
+  \textbf{\color{brick}L1} \texttt{face:} 20-D FACS override\\
+  \textbf{\color{brick}L2} \texttt{hard} somatic pulse\\
+  \textbf{L3} \texttt{perform} (\texttt{asExp=false})\\
+  \textbf{L4} \texttt{soft} pulse (\texttt{asExp=true})\\
+  \textbf{L5} \texttt{state/intent} (0 \texttt{padFeed})%
+};
+\draw[fill=tintbrick, draw=brick!45, rounded corners=2pt, line width=0.45pt] (8.90, 5.68) rectangle (11.98, 6.22);
+\node[align=center, font=\fontsize{5.35}{6.4}\selectfont, text=ink] at (10.44, 5.95)
+  {\textbf{3-tier easing constants:}\\$\tau_F{=}0.13$, $\tau_M{=}0.19$, $\tau_S{=}0.85\,\mathrm{s}$};
+
+% --- 04 Analytic Geometry & Static-SRAM Band Rasterizer (clean non-overlapping inset!) ---
+\draw[card] (0.24, 1.52) rectangle (7.68, 4.96);
+\fill[teal] (0.24, 4.89) rectangle (7.68, 4.96);
+\node[anchor=west, font=\fontsize{5.6}{6.4}\selectfont\bfseries, fill=teal, text=white, inner sep=1.7pt, rounded corners=1.2pt] at (0.38, 4.63) {04};
+\node[anchor=west, font=\fontsize{6.8}{7.6}\selectfont\bfseries, text=ink] at (0.80, 4.63) {Analytic Geometry \& Static-SRAM Rasterizer $\mathbf{e}(t)\in\mathbb{R}^{20}$};
+\draw[rulecol, line width=0.45pt] (0.36, 4.39) -- (7.56, 4.39);
+
+% Left text inside 04 (strictly contained in x <= 4.92!)
+\node[anchor=north west, align=left, font=\fontsize{5.75}{7.4}\selectfont, text=ink, inner sep=0pt] at (0.38, 4.26) {%
+  \textbf{Zero-spritesheet primitives} (71 targets):\\
+  \color{slate}\;Stadium lens $\oplus$ quad-B\'ezier ($2\times$ sag)\\
+  \color{slate}\;Squared $(1{-}\mathrm{arc})^2$ (\textbf{$-$53.7\%} overlap)\\
+  \color{slate}\;Discounted \texttt{masym}: 7/7 straight $\to 0.0^\circ$\\
+  \textbf{RGB565 blush:} $(1{-}d)^{1.8}$, prop.\ $4{\times}4$ Bayer\\
+  \color{slate}\;0.14 dead zone; RMSE $0.729{\to}0.678$\\
+  \textbf{Speed:} 10.7\,ms core $|$ 16--18\,ms dynamic%
+};
+
+% Right concrete schematic inset inside 04: 320x240 OLED dirty-band blueprint
+\begin{scope}[shift={(5.14, 2.02)}]
+  % Outer black IPS panel (2.36 cm x 1.77 cm -> exact 4:3 = 320:240)
+  \draw[fill=ink, draw=slate, rounded corners=2.2pt, line width=0.7pt] (0.0, 0.0) rectangle (2.36, 1.77);
+  % Subtle blush ellipses beneath eyes
+  \fill[brick!60, opacity=0.48] (0.62, 0.64) ellipse (0.28 and 0.17);
+  \fill[brick!60, opacity=0.48] (1.74, 0.64) ellipse (0.28 and 0.17);
+  % Left & right white stadium eyes
+  \fill[white, rounded corners=4.5pt] (0.58, 0.72) rectangle (0.86, 1.32);
+  \fill[white, rounded corners=4.5pt] (1.50, 0.72) rectangle (1.78, 1.32);
+  % White smile curve
+  \draw[white, line width=1.45pt, line cap=round] (0.98, 0.50) .. controls (1.18, 0.36) .. (1.38, 0.50);
+  % 3 Static-SRAM dirty-band dashed rectangles
+  \draw[teal!55!white, densely dashed, line width=0.65pt] (0.30, 0.42) rectangle (1.02, 1.62);
+  \draw[teal!55!white, densely dashed, line width=0.65pt] (1.34, 0.42) rectangle (2.06, 1.62);
+  \draw[brick!70!white, densely dashed, line width=0.65pt] (0.94, 0.32) rectangle (1.42, 0.70);
+  % Clean non-overlapping dimension labels inside bands
+  \node[font=\fontsize{4.3}{4.8}\selectfont\bfseries, text=teal!40!white] at (0.66, 1.48) {$96{\times}166$};
+  \node[font=\fontsize{4.3}{4.8}\selectfont\bfseries, text=teal!40!white] at (1.70, 1.48) {$96{\times}166$};
+  \node[font=\fontsize{4.3}{4.8}\selectfont\bfseries, text=brick!55!white] at (1.18, 0.17) {$68{\times}52$};
+  % Caption directly below mini screen
+  \node[align=center, font=\fontsize{5.2}{6.0}\selectfont, text=slate] at (1.18, -0.24)
+    {\textbf{3 static bands:} 69.16\,KiB (46.1\%\,px)};
+\end{scope}
+
+% --- 05 Kinematics & Hardware IO (with clean non-overlapping pitch clamp bar!) ---
+\draw[card] (8.18, 1.52) rectangle (12.11, 4.96);
+\fill[teal] (8.18, 4.89) rectangle (12.11, 4.96);
+\node[anchor=west, font=\fontsize{5.6}{6.4}\selectfont\bfseries, fill=teal, text=white, inner sep=1.7pt, rounded corners=1.2pt] at (8.32, 4.63) {05};
+\node[anchor=west, font=\fontsize{6.8}{7.6}\selectfont\bfseries, text=ink] at (8.74, 4.63) {Kinematics $\mathbf{b}(t)\in\mathbb{R}^{8}$ \& IO};
+\draw[rulecol, line width=0.45pt] (8.30, 4.39) -- (11.99, 4.39);
+
+\node[anchor=north west, align=left, font=\fontsize{5.75}{7.4}\selectfont, text=ink, inner sep=0pt] at (8.32, 4.26) {%
+  \textbf{Display:} $320{\times}240$ IPS SPI DMA\\
+  \color{slate}\;3 single-pass band blits (26\,ms gate)\\
+  \textbf{2$\times$ SCS0009} (1\,Mbps, $\Delta t{\ge}40\,\mathrm{ms}$)\\
+  \color{slate}\;3-phase $b_{\mathrm{ov}W}$; $\phi{\mathrel{+}=}2\pi f_{\mathrm{eff}}\Delta t$\\
+  \textbf{6 LUT vocal cues} (42\,ms, 24\,kHz)\\
+  \textbf{12$\times$ WS2812C} breathing glow%
+};
+
+% Compact pitch safety clamp schematic bar at bottom of 05
+\begin{scope}[shift={(8.34, 1.68)}]
+  \draw[fill=tintteal, draw=teal!60, rounded corners=1.8pt, line width=0.5pt] (0.0, 0.0) rectangle (3.62, 0.64);
+  \node[anchor=west, font=\fontsize{5.1}{5.8}\selectfont\bfseries, text=teal] at (0.10, 0.48) {Pitch Clamp};
+  \node[anchor=east, font=\fontsize{5.1}{5.8}\selectfont, text=ink] at (3.52, 0.48) {$[50,\,850]$ raw};
+  % Mini range track
+  \draw[brick!55, line width=2.2pt, line cap=round] (0.14, 0.22) -- (0.54, 0.22);
+  \draw[teal, line width=2.5pt] (0.54, 0.22) -- (3.08, 0.22);
+  \draw[brick!55, line width=2.2pt, line cap=round] (3.08, 0.22) -- (3.48, 0.22);
+  \fill[navy] (2.18, 0.22) circle (1.7pt);
+  \node[font=\fontsize{4.5}{5.0}\selectfont, text=slate] at (0.54, 0.08) {50};
+  \node[font=\fontsize{4.5}{5.0}\selectfont, text=navy] at (2.18, 0.08) {620 (0)};
+  \node[font=\fontsize{4.5}{5.0}\selectfont, text=slate] at (3.08, 0.08) {850};
+\end{scope}
+
+% --- Bottom Strip: Deterministic Guards & Persistence ---
+\draw[fill=white, draw=navy!45, rounded corners=3pt, line width=0.65pt] (0.24, 0.22) rectangle (12.11, 1.24);
+\fill[navy!12] (0.24, 0.96) rectangle (12.11, 1.24);
+\draw[navy!35, line width=0.4pt] (0.24, 0.96) -- (12.11, 0.96);
+\node[anchor=west, font=\fontsize{6.1}{7.0}\selectfont\bfseries, text=navy] at (0.40, 1.10)
+  {DETERMINISTIC GUARDS, PERSISTENCE \& STRATIFIED COMMAND PLANE};
+\node[anchor=west, align=left, font=\fontsize{5.75}{7.1}\selectfont, text=ink] at (0.40, 0.59) {%
+  \textbf{NVS} (20\,s wear-leveled): \texttt{bond}, \texttt{sessions}, \texttt{moodBiasP}, \texttt{lon} \quad$\cdot$\quad
+  \textbf{USB-CDC:} \texttt{TxTimeout=0} (0\,ms loop stall; 97/97 @ 0.05\,s)\\
+  \textbf{UDP Rx:} \texttt{kPollBatch=8} ($\sim$300\,pkt/s) \quad$\cdot$\quad
+  \textbf{3-Sink LRU:} 60\,s TTL \quad$\cdot$\quad
+  \textbf{61 Stems:} 36 \texttt{run} / 8 \texttt{inject} / 17 \texttt{probe} (28/28 CI)%
+};
+
+% =========================================================================
+% CENTER: ASYMMETRIC m2.4 UDP TRANSPORT CHANNELS
+% =========================================================================
+\draw[card, draw=navy!70] (12.76, 6.02) rectangle (14.54, 7.20);
+\node[align=center, font=\fontsize{6.1}{6.9}\selectfont\bfseries, text=navy] at (13.65, 6.97) {State Poll};
+\node[align=center, font=\fontsize{5.5}{6.6}\selectfont, text=slate] at (13.65, 6.44) {\texttt{q} @ 10\,Hz\\$\sim$50 JSON\\idempotent};
+
+\draw[card, draw=ink!70] (12.76, 4.46) rectangle (14.54, 5.66);
+\node[align=center, font=\fontsize{6.1}{6.9}\selectfont\bfseries, text=ink] at (13.65, 5.44) {Commands};
+\node[align=center, font=\fontsize{5.5}{6.6}\selectfont, text=slate] at (13.65, 4.90) {\texttt{20086/udp}\\\texttt{face:} 512\,B\\\texttt{body:/int:}};
+
+\draw[card, draw=brick!75] (12.76, 2.90) rectangle (14.54, 4.10);
+\node[align=center, font=\fontsize{6.1}{6.9}\selectfont\bfseries, text=brick] at (13.65, 3.88) {Events};
+\node[align=center, font=\fontsize{5.5}{6.6}\selectfont, text=slate] at (13.65, 3.34) {3-sink LRU\\\texttt{expect\_hit}\\\texttt{expect\_miss}};
+
+\draw[card, draw=teal!75] (12.76, 1.30) rectangle (14.54, 2.50);
+\node[align=center, font=\fontsize{6.1}{6.9}\selectfont\bfseries, text=teal] at (13.65, 2.28) {Audio / Env};
+\node[align=center, font=\fontsize{5.5}{6.6}\selectfont, text=slate] at (13.65, 1.74) {\texttt{v:} @ 25\,Hz\\\texttt{20089} PCM\\no ACK};
+
+% =========================================================================
+% RIGHT: OFFLINE HOST COGNITIVE LAYER (H1 - H3 + CI TRACK)
+% =========================================================================
+
+% --- H1 4B Dialogue & Appraisal ---
+\draw[card] (15.18, 6.04) rectangle (19.72, 7.92);
+\fill[navy] (15.18, 7.85) rectangle (19.72, 7.92);
+\node[anchor=west, font=\fontsize{5.5}{6.3}\selectfont\bfseries, fill=navy, text=white, inner sep=1.6pt, rounded corners=1.2pt] at (15.32, 7.60) {H1};
+\node[anchor=west, font=\fontsize{6.7}{7.5}\selectfont\bfseries, text=ink] at (15.76, 7.60) {4B Dialogue \& Appraisal};
+\draw[rulecol, line width=0.45pt] (15.30, 7.38) -- (19.60, 7.38);
+\node[anchor=north west, align=left, font=\fontsize{5.75}{7.2}\selectfont, text=ink, inner sep=0pt] at (15.32, 7.26) {%
+  \textbf{Dialogue:} 200--300\,ms/turn\\
+  \color{slate}\;Strict JSON schema ($0/5$ empty \texttt{\{\}})\\
+  \color{slate}\;Directive prompt (3/3 $T{=}0$ diff.)\\
+  \textbf{Appraisal:} 501\,ms med / 820\,ms P90%
+};
+
+% --- H2 Dominance Reconstruction & Episodic Gate ---
+\draw[card] (15.18, 3.58) rectangle (19.72, 5.66);
+\fill[navy] (15.18, 5.59) rectangle (19.72, 5.66);
+\node[anchor=west, font=\fontsize{5.5}{6.3}\selectfont\bfseries, fill=navy, text=white, inner sep=1.6pt, rounded corners=1.2pt] at (15.32, 5.34) {H2};
+\node[anchor=west, font=\fontsize{6.7}{7.5}\selectfont\bfseries, text=ink] at (15.76, 5.34) {Dominance \& Episodic Gate};
+\draw[rulecol, line width=0.45pt] (15.30, 5.12) -- (19.60, 5.12);
+\node[anchor=north west, align=left, font=\fontsize{5.65}{6.9}\selectfont, text=ink, inner sep=0pt] at (15.32, 5.00) {%
+  $d = 0.45\,\mathrm{bond} - 0.55\,\mathrm{lon}$\\
+  \qquad$+ 0.25\,\mathrm{apr} - 0.18\,\mathrm{av}$\\
+  \textbf{JSONL recall:} lexical overlap $>0$\\
+  \color{slate}\;+ hallucinated-ID regex blocker%
+};
+% Micro-badge cleanly contained inside H2 card!
+\draw[fill=tintteal, draw=teal!55, rounded corners=1.8pt, line width=0.45pt] (15.32, 3.70) rectangle (19.58, 4.02);
+\node[font=\fontsize{5.2}{6.0}\selectfont\bfseries, text=teal] at (17.45, 3.86)
+  {11/11 NEM classes ($d\in[-0.73,+0.70]$)};
+
+% --- H3 Audited MindOS Embodied Bridge ---
+\draw[card] (15.18, 1.38) rectangle (19.72, 3.22);
+\fill[teal] (15.18, 3.15) rectangle (19.72, 3.22);
+\node[anchor=west, font=\fontsize{5.5}{6.3}\selectfont\bfseries, fill=teal, text=white, inner sep=1.6pt, rounded corners=1.2pt] at (15.32, 2.90) {H3};
+\node[anchor=west, font=\fontsize{6.7}{7.5}\selectfont\bfseries, text=ink] at (15.76, 2.90) {Audited MindOS Bridge};
+\draw[rulecol, line width=0.45pt] (15.30, 2.68) -- (19.60, 2.68);
+\node[anchor=north west, align=left, font=\fontsize{5.75}{7.1}\selectfont, text=ink, inner sep=0pt] at (15.32, 2.57) {%
+  \textbf{17/17 FACS AUs} $\to$ 20 \texttt{face:} dims\\
+  \color{slate}\;clamped to \texttt{LIMIT} $\cap$ \texttt{FW} (0 viol.)\\
+  \textbf{33/33 Actions} (0 silent drops):\\
+  \color{slate}\;15 dir + 6 deg + 7 AU + 5 refused\\
+  \textbf{Pauses:} audio-locked $\ge 280\,\mathrm{ms}$%
+};
+
+% --- CI & Companion ESP-IDF Track Footer ---
+\draw[fill=tintteal, draw=teal!65, rounded corners=3pt, line width=0.65pt] (15.18, 0.22) rectangle (19.72, 1.12);
+\node[align=center, font=\fontsize{6.2}{7.0}\selectfont\bfseries, text=teal] at (17.45, 0.87) {CI Verification \& ESP-IDF Track};
+\node[align=center, font=\fontsize{5.6}{6.6}\selectfont, text=ink] at (17.45, 0.48) {120 offline suites (\texttt{--tier v1})\\[-0.5pt]\texttt{cmdmap} 28/28 $\cdot$ \texttt{appraisal} 30/30};
+
+% =========================================================================
+% SIGNAL-FLOW ARROWS (ZERO CROSSINGS, CRISP WHITE-FILLED LABELS!)
+% =========================================================================
+% Edge top chain: 01 -> 02 -> 03
+\draw[arr] (3.76, 6.86) -- (4.16, 6.86);
+\draw[arr] (8.36, 6.86) -- (8.76, 6.86);
+
+% 03 Arbiter -> 04 Rasterizer (clean orthogonal route in gap y=5.26)
+\draw[arrd] (9.65, 5.56) -- (9.65, 5.26) -- (6.35, 5.26) -- (6.35, 4.96);
+\node[elbl, text=brick] at (8.00, 5.26) {$\mathbf{e}_{\mathrm{tgt}}$ (3-tier)};
+
+% 03 Arbiter -> 05 Kinematics (straight vertical)
+\draw[arrd] (10.75, 5.56) -- (10.75, 4.96);
+\node[elbl, text=brick] at (11.40, 5.26) {act / nod};
+
+% 02 State Core -> 04 Rasterizer (reflexes/blink)
+\draw[arr, densely dashed, draw=slate] (5.25, 5.56) -- (5.25, 4.96);
+\node[elbl, text=slate] at (4.42, 5.26) {$k_S, k_W, \text{blink}$};
+
+% 04 Rasterizer -> 05 Kinematics (DMA bands)
+\draw[arrt] (7.68, 3.24) -- (8.18, 3.24);
+\node[elbl, text=teal] at (7.93, 3.52) {SPI};
+
+% Transport links (Edge <-> UDP <-> Host)
+\draw[arrbi] (12.35, 6.61) -- (12.76, 6.61);
+\draw[arrbi] (14.54, 6.61) -- (14.96, 6.61);
+
+\draw[arr, draw=ink] (14.96, 5.06) -- (14.54, 5.06);
+\draw[arr, draw=ink] (12.76, 5.06) -- (12.35, 5.06);
+
+\draw[arr, draw=brick] (12.35, 3.50) -- (12.76, 3.50);
+\draw[arr, draw=brick] (14.54, 3.50) -- (14.96, 3.50);
+
+\draw[arrt] (14.96, 1.90) -- (14.54, 1.90);
+\draw[arrt] (12.76, 1.90) -- (12.35, 1.90);
+
+% Host internal chain: H1 <-> H2 -> H3
+\draw[arrbi] (17.45, 6.04) -- (17.45, 5.66);
+\draw[arr, draw=navy] (17.45, 3.58) -- (17.45, 3.22);
+
+\end{tikzpicture}
+\end{document}
