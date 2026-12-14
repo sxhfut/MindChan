@@ -71,6 +71,12 @@ PRIMARY_METRICS = [
     ("reciprocation_rate_6s", "6s Post-Turn Reciprocation Rate (0-1)", (0.0, 1.0)),
 ]
 
+OPTIONAL_EXTENDED_METRICS = [
+    ("godspeed_perceived_intelligence", "Godspeed Perceived Intelligence (1-5)", (1.0, 5.0)),
+    ("reciprocation_comfort_6s", "6s Reciprocation Comfort & Trust Calibration (1-5)", (1.0, 5.0)),
+    ("nasa_tlx_frustration", "NASA-TLX Frustration Subscale (0-100)", (0.0, 100.0)),
+]
+
 WILLIAMS_SEQUENCES = {
     1: ["H33_EXP_ON", "H33_EXP_OFF", "OVER_EXP_OFF", "OVER_EXP_ON"],
     2: ["H33_EXP_OFF", "OVER_EXP_ON", "H33_EXP_ON", "OVER_EXP_OFF"],
@@ -227,6 +233,9 @@ def load_csv_rows(csv_path: Path) -> list[dict[str, Any]]:
             parsed["block_idx"] = int(r["block_idx"])
             for col in REQUIRED_COLS[6:]:
                 parsed[col] = float(r[col])
+            for ext_col, _lbl, _b in OPTIONAL_EXTENDED_METRICS:
+                if ext_col in r and str(r.get(ext_col, "")).strip():
+                    parsed[ext_col] = float(r[ext_col])
             # Recompute NASA-TLX raw mean if subscales present
             tlx_subs = [parsed[c] for c in REQUIRED_COLS[10:16]]
             parsed["nasa_tlx_raw_mean"] = float(np.mean(tlx_subs))
@@ -234,25 +243,15 @@ def load_csv_rows(csv_path: Path) -> list[dict[str, Any]]:
         return rows
 
 
-def analyze_rows(rows: list[dict[str, Any]], is_smoke: bool) -> dict[str, Any]:
-    # Group by participant
-    by_p: dict[str, dict[str, dict[str, Any]]] = {}
-    seq_counts: dict[int, set[str]] = {1: set(), 2: set(), 3: set(), 4: set()}
-    for r in rows:
-        pid = r["participant_id"]
-        cid = r["condition_id"]
-        by_p.setdefault(pid, {})[cid] = r
-        seq_counts.setdefault(int(r["latin_order"]), set()).add(pid)
-
-    complete_pids = sorted(pid for pid, d in by_p.items() if set(d.keys()) == set(COND_MAP.keys()))
-    if len(complete_pids) < 4:
-        raise ValueError(f"Insufficient complete participants ({len(complete_pids)}). Need >= 4 (target N=36).")
-
-    # Range check
-    range_warnings = []
+def _analyze_metric_block(
+    by_p: dict[str, dict[str, dict[str, Any]]],
+    complete_pids: list[str],
+    metrics: list[tuple[str, str, tuple[float, float]]],
+) -> tuple[dict[str, dict[str, dict[str, float]]], dict[str, dict[str, Any]], list[str]]:
+    range_warnings: list[str] = []
     for pid in complete_pids:
         for cid, r in by_p[pid].items():
-            for col, _lbl, (lo, hi) in PRIMARY_METRICS:
+            for col, _lbl, (lo, hi) in metrics:
                 v = float(r[col])
                 if not (lo <= v <= hi):
                     range_warnings.append(f"{pid}/{cid}/{col}={v} outside [{lo},{hi}]")
@@ -264,7 +263,7 @@ def analyze_rows(rows: list[dict[str, Any]], is_smoke: bool) -> dict[str, Any]:
     }
     cell_means: dict[str, dict[str, dict[str, float]]] = {}
 
-    for col, label, _bounds in PRIMARY_METRICS:
+    for col, label, _bounds in metrics:
         y_h_on = np.array([by_p[p]["H33_EXP_ON"][col] for p in complete_pids], dtype=np.float64)
         y_h_off = np.array([by_p[p]["H33_EXP_OFF"][col] for p in complete_pids], dtype=np.float64)
         y_o_on = np.array([by_p[p]["OVER_EXP_ON"][col] for p in complete_pids], dtype=np.float64)
@@ -277,7 +276,6 @@ def analyze_rows(rows: list[dict[str, Any]], is_smoke: bool) -> dict[str, Any]:
             "OVER_EXP_OFF": {"mean": round(float(np.mean(y_o_off)), 4), "sd": round(float(np.std(y_o_off, ddof=1)), 4)},
         }
 
-        # Marginal means per participant for 2x2 within-subjects main effects & interaction
         h33_marg = 0.5 * (y_h_on + y_h_off)
         over_marg = 0.5 * (y_o_on + y_o_off)
         exp_on_marg = 0.5 * (y_h_on + y_o_on)
@@ -294,9 +292,8 @@ def analyze_rows(rows: list[dict[str, Any]], is_smoke: bool) -> dict[str, Any]:
         effects["expectation_main_ON_vs_OFF"][col] = eff_e
         effects["interaction_Morphology_x_Expectation"][col] = eff_i
 
-    # Apply Holm-Bonferroni correction across the 7 primary outcomes within each contrast family
-    metric_keys = [m[0] for m in PRIMARY_METRICS]
-    for fam_name, fam_dict in effects.items():
+    metric_keys = [m[0] for m in metrics]
+    for _fam_name, fam_dict in effects.items():
         w_ps = [fam_dict[k]["wilcoxon_p"] for k in metric_keys]
         t_ps = [fam_dict[k]["paired_t_p"] for k in metric_keys]
         w_adj = holm_bonferroni(w_ps)
@@ -305,9 +302,55 @@ def analyze_rows(rows: list[dict[str, Any]], is_smoke: bool) -> dict[str, Any]:
             fam_dict[k]["wilcoxon_p_holm"] = pw
             fam_dict[k]["paired_t_p_holm"] = pt
 
-    return {
+    return cell_means, effects, range_warnings
+
+
+def analyze_rows(
+    rows: list[dict[str, Any]],
+    is_smoke: bool,
+    study_mode: str | None = None,
+) -> dict[str, Any]:
+    # Group by participant
+    by_p: dict[str, dict[str, dict[str, Any]]] = {}
+    seq_counts: dict[int, set[str]] = {1: set(), 2: set(), 3: set(), 4: set()}
+    for r in rows:
+        pid = r["participant_id"]
+        cid = r["condition_id"]
+        by_p.setdefault(pid, {})[cid] = r
+        seq_counts.setdefault(int(r["latin_order"]), set()).add(pid)
+
+    complete_pids = sorted(pid for pid, d in by_p.items() if set(d.keys()) == set(COND_MAP.keys()))
+    if len(complete_pids) < 4:
+        raise ValueError(f"Insufficient complete participants ({len(complete_pids)}). Need >= 4 (target N=36).")
+
+    # Guard against accidentally stamping silicon-persona IDs (SP*) as biological IRB humans
+    all_silicon_ids = all(pid.startswith("SP") for pid in complete_pids)
+    if is_smoke:
+        resolved_mode = "SYNTHETIC_SMOKE_TEST_ONLY — NOT REAL HUMAN DATA"
+    elif study_mode:
+        resolved_mode = study_mode
+    elif all_silicon_ids:
+        resolved_mode = "SILICON_PERSONA_SIMULATED_HUMAN_NON_BIOLOGICAL"
+    else:
+        resolved_mode = "COLLECTED_IRB_PHYSICAL_HRI"
+
+    cell_means, effects, range_warnings = _analyze_metric_block(by_p, complete_pids, PRIMARY_METRICS)
+
+    # Check if optional extended metrics are present across all complete participants
+    present_ext = [
+        m for m in OPTIONAL_EXTENDED_METRICS
+        if all(m[0] in by_p[p][c] for p in complete_pids for c in COND_MAP)
+    ]
+    extended_cell_means: dict[str, Any] = {}
+    extended_effects: dict[str, Any] = {}
+    if present_ext:
+        extended_cell_means, extended_effects, ext_warns = _analyze_metric_block(by_p, complete_pids, present_ext)
+        range_warnings.extend(ext_warns)
+
+    out: dict[str, Any] = {
         "meta": {
-            "mode": "SYNTHETIC_SMOKE_TEST_ONLY — NOT REAL HUMAN DATA" if is_smoke else "COLLECTED_IRB_PHYSICAL_HRI",
+            "mode": resolved_mode,
+            "is_biological_human_lab_data": resolved_mode == "COLLECTED_IRB_PHYSICAL_HRI",
             "n_complete_participants": len(complete_pids),
             "total_trials": len(complete_pids) * 4,
             "williams_latin_counts": {str(k): len(v) for k, v in sorted(seq_counts.items())},
@@ -317,6 +360,13 @@ def analyze_rows(rows: list[dict[str, Any]], is_smoke: bool) -> dict[str, Any]:
         "cell_means": cell_means,
         "effects": effects,
     }
+    if present_ext:
+        out["extended_cell_means"] = extended_cell_means
+        out["extended_effects"] = extended_effects
+        out["meta"]["extended_correction"] = (
+            f"Holm-Bonferroni step-down across {len(present_ext)} extended outcomes per contrast family"
+        )
+    return out
 
 
 def render_markdown(report: dict[str, Any]) -> str:
@@ -352,6 +402,7 @@ def main():
     ap = argparse.ArgumentParser(description="Analyze MindChan N=36 within-subjects physical HRI study.")
     ap.add_argument("--input", type=Path, default=None, help="Path to completed HRI CSV file")
     ap.add_argument("--smoke-test", action="store_true", help="Run in-memory synthetic N=36 verification test")
+    ap.add_argument("--study-mode", type=str, default=None, help="Explicit study provenance stamp (e.g. SILICON_PERSONA_SIMULATED_HUMAN_GPT63_ASTRA_NON_BIOLOGICAL)")
     ap.add_argument("--out-json", type=Path, default=None, help="Optional JSON output path")
     ap.add_argument("--out-md", type=Path, default=None, help="Optional Markdown summary output path")
     args = ap.parse_args()
@@ -361,7 +412,7 @@ def main():
         report = analyze_rows(rows, is_smoke=True)
     elif args.input:
         rows = load_csv_rows(args.input)
-        report = analyze_rows(rows, is_smoke=False)
+        report = analyze_rows(rows, is_smoke=False, study_mode=args.study_mode)
     else:
         ap.error("Specify either --smoke-test or --input <completed_csv>.")
 

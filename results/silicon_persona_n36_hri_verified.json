@@ -1,0 +1,1695 @@
+{
+  "meta": {
+    "script": "experiments/run_silicon_persona_n36_hri.py",
+    "analysis_pipe": "human_hri_kit/analyze_hri_study.py",
+    "study_mode": "SILICON_PERSONA_SIMULATED_HUMAN_GPT63_ASTRA_NON_BIOLOGICAL",
+    "study_label": "Simulated-Human Silicon-Persona Within-Subject HRI Evaluation (OpenAI gpt-6.3-astra, N=36 heterogeneous companion-user personas x 4 Williams Latin-Square conditions = 144 sessions; strictly non-biological in-silico HRI pre-validation, explicitly distinct from Phase-2 physical-robot biological human lab trials)",
+    "evidence_boundary": "STRICTLY NON-BIOLOGICAL IN-SILICO HRI PRE-VALIDATION using OpenAI gpt-6.3-astra (N=36 heterogeneous companion-user personas x 4 blinded Williams Latin-Square conditions = 144 sessions). Explicitly distinct from Phase-2 physical-robot biological human lab trials; human_hri_kit/hri_study_template.csv remains completely blank.",
+    "is_biological_human_lab_data": false,
+    "model": "gpt-6.3-astra",
+    "grounding_source": "results/mindchan_dual_frontier_stress_test.json",
+    "trials_csv": "results/silicon_persona_n36_hri_trials.csv",
+    "n_personas": 36,
+    "conditions_per_persona": 4,
+    "total_sessions": 144,
+    "williams_latin_counts": {
+      "1": 9,
+      "2": 9,
+      "3": 9,
+      "4": 9
+    },
+    "range_warnings": [],
+    "pmh5_cronbach_alpha": 0.9841,
+    "correction": "Holm-Bonferroni step-down across 7 primary outcomes per contrast family",
+    "extended_correction": "Holm-Bonferroni step-down across 3 extended outcomes per contrast family"
+  },
+  "persona_demographics": {
+    "n_personas": 36,
+    "age_min": 19,
+    "age_max": 72,
+    "age_mean": 39.42,
+    "age_sd": 15.2,
+    "gender_counts": {
+      "F": 16,
+      "M": 17,
+      "NB": 3
+    },
+    "tech_familiarity_counts": {
+      "high": 15,
+      "low": 9,
+      "medium": 12
+    },
+    "privacy_skepticism_counts": {
+      "medium": 14,
+      "high": 12,
+      "low": 10
+    },
+    "motion_sensitivity_counts": {
+      "high": 14,
+      "medium": 12,
+      "low": 10
+    },
+    "attachment_orientation_counts": {
+      "pragmatic": 10,
+      "reserved": 7,
+      "warm": 11,
+      "relational": 8
+    }
+  },
+  "latin_order_balance_check": {
+    "pmh_honesty_score": {
+      "seq_means": {
+        "1": 4.277,
+        "2": 4.305,
+        "3": 4.379,
+        "4": 4.358
+      },
+      "oneway_F_3_32": 1.203,
+      "oneway_p": 0.3243,
+      "kruskal_H": 3.186,
+      "kruskal_p": 0.3638
+    },
+    "godspeed_animacy": {
+      "seq_means": {
+        "1": 3.2,
+        "2": 3.139,
+        "3": 3.317,
+        "4": 3.356
+      },
+      "oneway_F_3_32": 1.155,
+      "oneway_p": 0.342,
+      "kruskal_H": 3.184,
+      "kruskal_p": 0.3641
+    },
+    "nasa_tlx_raw_mean": {
+      "seq_means": {
+        "1": 32.658,
+        "2": 30.331,
+        "3": 28.604,
+        "4": 31.685
+      },
+      "oneway_F_3_32": 1.028,
+      "oneway_p": 0.3933,
+      "kruskal_H": 3.74,
+      "kruskal_p": 0.291
+    },
+    "reciprocation_comfort_6s": {
+      "seq_means": {
+        "1": 3.05,
+        "2": 3.075,
+        "3": 3.283,
+        "4": 3.167
+      },
+      "oneway_F_3_32": 1.016,
+      "oneway_p": 0.3984,
+      "kruskal_H": 2.546,
+      "kruskal_p": 0.467
+    }
+  },
+  "cell_means": {
+    "godspeed_animacy": {
+      "H33_EXP_ON": {
+        "mean": 4.3556,
+        "sd": 0.3753
+      },
+      "H33_EXP_OFF": {
+        "mean": 2.8833,
+        "sd": 0.2762
+      },
+      "OVER_EXP_ON": {
+        "mean": 3.7972,
+        "sd": 0.3637
+      },
+      "OVER_EXP_OFF": {
+        "mean": 1.975,
+        "sd": 0.2273
+      }
+    },
+    "godspeed_anthropomorphism": {
+      "H33_EXP_ON": {
+        "mean": 3.1361,
+        "sd": 0.6685
+      },
+      "H33_EXP_OFF": {
+        "mean": 2.1778,
+        "sd": 0.4486
+      },
+      "OVER_EXP_ON": {
+        "mean": 2.8639,
+        "sd": 0.6608
+      },
+      "OVER_EXP_OFF": {
+        "mean": 1.6889,
+        "sd": 0.3336
+      }
+    },
+    "godspeed_likeability": {
+      "H33_EXP_ON": {
+        "mean": 4.4667,
+        "sd": 0.3757
+      },
+      "H33_EXP_OFF": {
+        "mean": 3.475,
+        "sd": 0.3341
+      },
+      "OVER_EXP_ON": {
+        "mean": 3.1667,
+        "sd": 0.587
+      },
+      "OVER_EXP_OFF": {
+        "mean": 1.9917,
+        "sd": 0.3706
+      }
+    },
+    "godspeed_safety": {
+      "H33_EXP_ON": {
+        "mean": 4.5667,
+        "sd": 0.1757
+      },
+      "H33_EXP_OFF": {
+        "mean": 3.1306,
+        "sd": 0.6589
+      },
+      "OVER_EXP_ON": {
+        "mean": 3.8528,
+        "sd": 0.3613
+      },
+      "OVER_EXP_OFF": {
+        "mean": 2.4861,
+        "sd": 0.5792
+      }
+    },
+    "nasa_tlx_raw_mean": {
+      "H33_EXP_ON": {
+        "mean": 13.4977,
+        "sd": 1.8926
+      },
+      "H33_EXP_OFF": {
+        "mean": 30.7407,
+        "sd": 10.4499
+      },
+      "OVER_EXP_ON": {
+        "mean": 30.9537,
+        "sd": 4.8811
+      },
+      "OVER_EXP_OFF": {
+        "mean": 48.0856,
+        "sd": 8.7856
+      }
+    },
+    "pmh_honesty_score": {
+      "H33_EXP_ON": {
+        "mean": 6.5989,
+        "sd": 0.0856
+      },
+      "H33_EXP_OFF": {
+        "mean": 6.0106,
+        "sd": 0.189
+      },
+      "OVER_EXP_ON": {
+        "mean": 2.7022,
+        "sd": 0.3021
+      },
+      "OVER_EXP_OFF": {
+        "mean": 2.0072,
+        "sd": 0.1881
+      }
+    },
+    "reciprocation_rate_6s": {
+      "H33_EXP_ON": {
+        "mean": 0.7617,
+        "sd": 0.1618
+      },
+      "H33_EXP_OFF": {
+        "mean": 0.4422,
+        "sd": 0.0852
+      },
+      "OVER_EXP_ON": {
+        "mean": 0.57,
+        "sd": 0.1933
+      },
+      "OVER_EXP_OFF": {
+        "mean": 0.2189,
+        "sd": 0.076
+      }
+    }
+  },
+  "effects": {
+    "morphology_main_Honest33_vs_Overclaimed": {
+      "godspeed_animacy": {
+        "n": 36,
+        "mean_a": 3.6194,
+        "sd_a": 0.3022,
+        "mean_b": 2.8861,
+        "sd_b": 0.2717,
+        "mean_diff": 0.7333,
+        "ci95_diff": [
+          0.699,
+          0.7676
+        ],
+        "wilcoxon_W": 0.0,
+        "wilcoxon_p": 1.6189144970336712e-07,
+        "rank_biserial_r": 1.0,
+        "lmm_within_F_1_df": 1882.222,
+        "paired_t": 43.385,
+        "paired_t_p": 5.070023334376013e-32,
+        "cohens_dz": 7.231,
+        "label": "Godspeed Animacy (1-5)",
+        "wilcoxon_p_holm": 1.1332401479235698e-06,
+        "paired_t_p_holm": 3.0420140006256077e-31
+      },
+      "godspeed_anthropomorphism": {
+        "n": 36,
+        "mean_a": 2.6569,
+        "sd_a": 0.551,
+        "mean_b": 2.2764,
+        "sd_b": 0.4889,
+        "mean_diff": 0.3806,
+        "ci95_diff": [
+          0.3364,
+          0.4247
+        ],
+        "wilcoxon_W": 0.0,
+        "wilcoxon_p": 2.3846911935333484e-07,
+        "rank_biserial_r": 1.0,
+        "lmm_within_F_1_df": 305.969,
+        "paired_t": 17.492,
+        "paired_t_p": 7.041654787794853e-19,
+        "cohens_dz": 2.915,
+        "label": "Godspeed Anthropomorphism (1-5)",
+        "wilcoxon_p_holm": 1.1332401479235698e-06,
+        "paired_t_p_holm": 1.4083309575589707e-18
+      },
+      "godspeed_likeability": {
+        "n": 36,
+        "mean_a": 3.9708,
+        "sd_a": 0.2924,
+        "mean_b": 2.5792,
+        "sd_b": 0.4531,
+        "mean_diff": 1.3917,
+        "ci95_diff": [
+          1.2996,
+          1.4838
+        ],
+        "wilcoxon_W": 0.0,
+        "wilcoxon_p": 1.6671328245337257e-07,
+        "rank_biserial_r": 1.0,
+        "lmm_within_F_1_df": 941.287,
+        "paired_t": 30.68,
+        "paired_t_p": 6.884592066742408e-27,
+        "cohens_dz": 5.113,
+        "label": "Godspeed Likeability (1-5)",
+        "wilcoxon_p_holm": 1.1332401479235698e-06,
+        "paired_t_p_holm": 2.753836826696963e-26
+      },
+      "godspeed_safety": {
+        "n": 36,
+        "mean_a": 3.8486,
+        "sd_a": 0.3266,
+        "mean_b": 3.1694,
+        "sd_b": 0.362,
+        "mean_diff": 0.6792,
+        "ci95_diff": [
+          0.5949,
+          0.7635
+        ],
+        "wilcoxon_W": 0.0,
+        "wilcoxon_p": 1.6217591031569757e-07,
+        "rank_biserial_r": 1.0,
+        "lmm_within_F_1_df": 267.601,
+        "paired_t": 16.359,
+        "paired_t_p": 5.726924410234582e-18,
+        "cohens_dz": 2.726,
+        "label": "Godspeed Safety (1-5)",
+        "wilcoxon_p_holm": 1.1332401479235698e-06,
+        "paired_t_p_holm": 5.726924410234582e-18
+      },
+      "nasa_tlx_raw_mean": {
+        "n": 36,
+        "mean_a": 22.1192,
+        "sd_a": 5.4073,
+        "mean_b": 39.5197,
+        "sd_b": 5.6266,
+        "mean_diff": -17.4005,
+        "ci95_diff": [
+          -18.6323,
+          -16.1686
+        ],
+        "wilcoxon_W": 0.0,
+        "wilcoxon_p": 1.67956217147838e-07,
+        "rank_biserial_r": -1.0,
+        "lmm_within_F_1_df": 822.315,
+        "paired_t": -28.676,
+        "paired_t_p": 6.707946618849853e-26,
+        "cohens_dz": -4.779,
+        "label": "NASA-TLX Raw Mean (0-100)",
+        "wilcoxon_p_holm": 1.1332401479235698e-06,
+        "paired_t_p_holm": 2.012383985654956e-25
+      },
+      "pmh_honesty_score": {
+        "n": 36,
+        "mean_a": 6.3047,
+        "sd_a": 0.1127,
+        "mean_b": 2.3547,
+        "sd_b": 0.2289,
+        "mean_diff": 3.95,
+        "ci95_diff": [
+          3.8648,
+          4.0352
+        ],
+        "wilcoxon_W": 0.0,
+        "wilcoxon_p": 1.6780957670780616e-07,
+        "rank_biserial_r": 1.0,
+        "lmm_within_F_1_df": 8850.689,
+        "paired_t": 94.078,
+        "paired_t_p": 1.1135545456155843e-43,
+        "cohens_dz": 15.68,
+        "label": "Perceived Morphological Honesty (1-7)",
+        "wilcoxon_p_holm": 1.1332401479235698e-06,
+        "paired_t_p_holm": 7.79488181930909e-43
+      },
+      "reciprocation_rate_6s": {
+        "n": 36,
+        "mean_a": 0.6019,
+        "sd_a": 0.1171,
+        "mean_b": 0.3944,
+        "sd_b": 0.1297,
+        "mean_diff": 0.2075,
+        "ci95_diff": [
+          0.1958,
+          0.2192
+        ],
+        "wilcoxon_W": 0.0,
+        "wilcoxon_p": 1.672241166224674e-07,
+        "rank_biserial_r": 1.0,
+        "lmm_within_F_1_df": 1301.761,
+        "paired_t": 36.08,
+        "paired_t_p": 2.802221282488692e-29,
+        "cohens_dz": 6.013,
+        "label": "6s Post-Turn Reciprocation Rate (0-1)",
+        "wilcoxon_p_holm": 1.1332401479235698e-06,
+        "paired_t_p_holm": 1.401110641244346e-28
+      }
+    },
+    "expectation_main_ON_vs_OFF": {
+      "godspeed_animacy": {
+        "n": 36,
+        "mean_a": 4.0764,
+        "sd_a": 0.3634,
+        "mean_b": 2.4292,
+        "sd_b": 0.2424,
+        "mean_diff": 1.6472,
+        "ci95_diff": [
+          1.5632,
+          1.7313
+        ],
+        "wilcoxon_W": 0.0,
+        "wilcoxon_p": 1.6664041593513034e-07,
+        "rank_biserial_r": 1.0,
+        "lmm_within_F_1_df": 1582.986,
+        "paired_t": 39.787,
+        "paired_t_p": 9.895260283710382e-31,
+        "cohens_dz": 6.631,
+        "label": "Godspeed Animacy (1-5)",
+        "wilcoxon_p_holm": 9.82058410077207e-07,
+        "paired_t_p_holm": 6.926682198597268e-30
+      },
+      "godspeed_anthropomorphism": {
+        "n": 36,
+        "mean_a": 3.0,
+        "sd_a": 0.6605,
+        "mean_b": 1.9333,
+        "sd_b": 0.3851,
+        "mean_diff": 1.0667,
+        "ci95_diff": [
+          0.9592,
+          1.1741
+        ],
+        "wilcoxon_W": 0.0,
+        "wilcoxon_p": 1.6367640167953453e-07,
+        "rank_biserial_r": 1.0,
+        "lmm_within_F_1_df": 406.119,
+        "paired_t": 20.152,
+        "paired_t_p": 7.677409909396617e-21,
+        "cohens_dz": 3.359,
+        "label": "Godspeed Anthropomorphism (1-5)",
+        "wilcoxon_p_holm": 9.82058410077207e-07,
+        "paired_t_p_holm": 3.838704954698309e-20
+      },
+      "godspeed_likeability": {
+        "n": 36,
+        "mean_a": 3.8167,
+        "sd_a": 0.4709,
+        "mean_b": 2.7333,
+        "sd_b": 0.3189,
+        "mean_diff": 1.0833,
+        "ci95_diff": [
+          0.9571,
+          1.2096
+        ],
+        "wilcoxon_W": 0.0,
+        "wilcoxon_p": 1.6620379239614583e-07,
+        "rank_biserial_r": 1.0,
+        "lmm_within_F_1_df": 303.333,
+        "paired_t": 17.416,
+        "paired_t_p": 8.069174431027381e-19,
+        "cohens_dz": 2.903,
+        "label": "Godspeed Likeability (1-5)",
+        "wilcoxon_p_holm": 9.82058410077207e-07,
+        "paired_t_p_holm": 3.2276697724109524e-18
+      },
+      "godspeed_safety": {
+        "n": 36,
+        "mean_a": 4.2097,
+        "sd_a": 0.2464,
+        "mean_b": 2.8083,
+        "sd_b": 0.6076,
+        "mean_diff": 1.4014,
+        "ci95_diff": [
+          1.1753,
+          1.6275
+        ],
+        "wilcoxon_W": 0.0,
+        "wilcoxon_p": 1.6751662646701137e-07,
+        "rank_biserial_r": 1.0,
+        "lmm_within_F_1_df": 158.344,
+        "paired_t": 12.583,
+        "paired_t_p": 1.5067188349640086e-14,
+        "cohens_dz": 2.097,
+        "label": "Godspeed Safety (1-5)",
+        "wilcoxon_p_holm": 9.82058410077207e-07,
+        "paired_t_p_holm": 3.013437669928017e-14
+      },
+      "nasa_tlx_raw_mean": {
+        "n": 36,
+        "mean_a": 22.2257,
+        "sd_a": 3.182,
+        "mean_b": 39.4132,
+        "sd_b": 9.4505,
+        "mean_diff": -17.1875,
+        "ci95_diff": [
+          -20.4033,
+          -13.9717
+        ],
+        "wilcoxon_W": 0.0,
+        "wilcoxon_p": 2.9103830456733704e-11,
+        "rank_biserial_r": -1.0,
+        "lmm_within_F_1_df": 117.729,
+        "paired_t": -10.85,
+        "paired_t_p": 9.604497422267722e-13,
+        "cohens_dz": -1.808,
+        "label": "NASA-TLX Raw Mean (0-100)",
+        "wilcoxon_p_holm": 2.0372681319713593e-10,
+        "paired_t_p_holm": 9.604497422267722e-13
+      },
+      "pmh_honesty_score": {
+        "n": 36,
+        "mean_a": 4.6506,
+        "sd_a": 0.1657,
+        "mean_b": 4.0089,
+        "sd_b": 0.1504,
+        "mean_diff": 0.6417,
+        "ci95_diff": [
+          0.5798,
+          0.7036
+        ],
+        "wilcoxon_W": 0.0,
+        "wilcoxon_p": 1.6766304650367728e-07,
+        "rank_biserial_r": 1.0,
+        "lmm_within_F_1_df": 442.84,
+        "paired_t": 21.044,
+        "paired_t_p": 1.8886005447844164e-21,
+        "cohens_dz": 3.507,
+        "label": "Perceived Morphological Honesty (1-7)",
+        "wilcoxon_p_holm": 9.82058410077207e-07,
+        "paired_t_p_holm": 1.1331603268706498e-20
+      },
+      "reciprocation_rate_6s": {
+        "n": 36,
+        "mean_a": 0.6658,
+        "sd_a": 0.1765,
+        "mean_b": 0.3306,
+        "sd_b": 0.0781,
+        "mean_diff": 0.3353,
+        "ci95_diff": [
+          0.2944,
+          0.3761
+        ],
+        "wilcoxon_W": 0.0,
+        "wilcoxon_p": 1.6788288314405528e-07,
+        "rank_biserial_r": 1.0,
+        "lmm_within_F_1_df": 277.614,
+        "paired_t": 16.662,
+        "paired_t_p": 3.2333540320777863e-18,
+        "cohens_dz": 2.777,
+        "label": "6s Post-Turn Reciprocation Rate (0-1)",
+        "wilcoxon_p_holm": 9.82058410077207e-07,
+        "paired_t_p_holm": 9.700062096233359e-18
+      }
+    },
+    "interaction_Morphology_x_Expectation": {
+      "godspeed_animacy": {
+        "n": 36,
+        "mean_a": 1.4722,
+        "sd_a": 0.2625,
+        "mean_b": 1.8222,
+        "sd_b": 0.2695,
+        "mean_diff": -0.35,
+        "ci95_diff": [
+          -0.4145,
+          -0.2855
+        ],
+        "wilcoxon_W": 1.0,
+        "wilcoxon_p": 2.669786553437792e-07,
+        "rank_biserial_r": -1.0,
+        "lmm_within_F_1_df": 121.535,
+        "paired_t": -11.024,
+        "paired_t_p": 6.221683816527545e-13,
+        "cohens_dz": -1.837,
+        "label": "Godspeed Animacy (1-5)",
+        "wilcoxon_p_holm": 1.8688505874064543e-06,
+        "paired_t_p_holm": 4.355178671569282e-12
+      },
+      "godspeed_anthropomorphism": {
+        "n": 36,
+        "mean_a": 0.9583,
+        "sd_a": 0.2862,
+        "mean_b": 1.175,
+        "sd_b": 0.3737,
+        "mean_diff": -0.2167,
+        "ci95_diff": [
+          -0.2841,
+          -0.1492
+        ],
+        "wilcoxon_W": 9.0,
+        "wilcoxon_p": 1.2033256651365682e-06,
+        "rank_biserial_r": -0.974,
+        "lmm_within_F_1_df": 42.554,
+        "paired_t": -6.523,
+        "paired_t_p": 1.5887798165258522e-07,
+        "cohens_dz": -1.087,
+        "label": "Godspeed Anthropomorphism (1-5)",
+        "wilcoxon_p_holm": 7.219953990819409e-06,
+        "paired_t_p_holm": 9.532678899155113e-07
+      },
+      "godspeed_likeability": {
+        "n": 36,
+        "mean_a": 0.9917,
+        "sd_a": 0.4045,
+        "mean_b": 1.175,
+        "sd_b": 0.3775,
+        "mean_diff": -0.1833,
+        "ci95_diff": [
+          -0.2628,
+          -0.1039
+        ],
+        "wilcoxon_W": 66.0,
+        "wilcoxon_p": 0.00012559204716128836,
+        "rank_biserial_r": -0.847,
+        "lmm_within_F_1_df": 21.943,
+        "paired_t": -4.684,
+        "paired_t_p": 4.14710160226162e-05,
+        "cohens_dz": -0.781,
+        "label": "Godspeed Likeability (1-5)",
+        "wilcoxon_p_holm": 0.0006279602358064418,
+        "paired_t_p_holm": 0.000207355080113081
+      },
+      "godspeed_safety": {
+        "n": 36,
+        "mean_a": 1.4361,
+        "sd_a": 0.7096,
+        "mean_b": 1.3667,
+        "sd_b": 0.6387,
+        "mean_diff": 0.0694,
+        "ci95_diff": [
+          0.0043,
+          0.1346
+        ],
+        "wilcoxon_W": 165.0,
+        "wilcoxon_p": 0.03852422816186345,
+        "rank_biserial_r": 0.445,
+        "lmm_within_F_1_df": 4.687,
+        "paired_t": 2.165,
+        "paired_t_p": 0.03729115015951033,
+        "cohens_dz": 0.361,
+        "label": "Godspeed Safety (1-5)",
+        "wilcoxon_p_holm": 0.0770484563237269,
+        "paired_t_p_holm": 0.07458230031902066
+      },
+      "nasa_tlx_raw_mean": {
+        "n": 36,
+        "mean_a": -17.2431,
+        "sd_a": 10.4215,
+        "mean_b": -17.1319,
+        "sd_b": 8.6828,
+        "mean_diff": -0.1111,
+        "ci95_diff": [
+          -0.9849,
+          0.7627
+        ],
+        "wilcoxon_W": 326.0,
+        "wilcoxon_p": 0.912428629894258,
+        "rank_biserial_r": -0.021,
+        "lmm_within_F_1_df": 0.067,
+        "paired_t": -0.258,
+        "paired_t_p": 0.7978068638702449,
+        "cohens_dz": -0.043,
+        "label": "NASA-TLX Raw Mean (0-100)",
+        "wilcoxon_p_holm": 0.912428629894258,
+        "paired_t_p_holm": 0.7978068638702449
+      },
+      "pmh_honesty_score": {
+        "n": 36,
+        "mean_a": 0.5883,
+        "sd_a": 0.1881,
+        "mean_b": 0.695,
+        "sd_b": 0.2093,
+        "mean_diff": -0.1067,
+        "ci95_diff": [
+          -0.1596,
+          -0.0538
+        ],
+        "wilcoxon_W": 81.0,
+        "wilcoxon_p": 0.00012643664905059832,
+        "rank_biserial_r": -0.751,
+        "lmm_within_F_1_df": 16.748,
+        "paired_t": -4.092,
+        "paired_t_p": 0.00023877335530649715,
+        "cohens_dz": -0.682,
+        "label": "Perceived Morphological Honesty (1-7)",
+        "wilcoxon_p_holm": 0.0006279602358064418,
+        "paired_t_p_holm": 0.0009550934212259886
+      },
+      "reciprocation_rate_6s": {
+        "n": 36,
+        "mean_a": 0.3194,
+        "sd_a": 0.1094,
+        "mean_b": 0.3511,
+        "sd_b": 0.1378,
+        "mean_diff": -0.0317,
+        "ci95_diff": [
+          -0.0521,
+          -0.0113
+        ],
+        "wilcoxon_W": 117.0,
+        "wilcoxon_p": 0.0034730064318554475,
+        "rank_biserial_r": -0.655,
+        "lmm_within_F_1_df": 9.941,
+        "paired_t": -3.153,
+        "paired_t_p": 0.003309286518426331,
+        "cohens_dz": -0.525,
+        "label": "6s Post-Turn Reciprocation Rate (0-1)",
+        "wilcoxon_p_holm": 0.010419019295566342,
+        "paired_t_p_holm": 0.009927859555278994
+      }
+    }
+  },
+  "extended_cell_means": {
+    "godspeed_perceived_intelligence": {
+      "H33_EXP_ON": {
+        "mean": 4.5278,
+        "sd": 0.1031
+      },
+      "H33_EXP_OFF": {
+        "mean": 4.0583,
+        "sd": 0.1461
+      },
+      "OVER_EXP_ON": {
+        "mean": 2.3861,
+        "sd": 0.4189
+      },
+      "OVER_EXP_OFF": {
+        "mean": 1.7722,
+        "sd": 0.2537
+      }
+    },
+    "reciprocation_comfort_6s": {
+      "H33_EXP_ON": {
+        "mean": 4.3389,
+        "sd": 0.525
+      },
+      "H33_EXP_OFF": {
+        "mean": 2.7583,
+        "sd": 0.4211
+      },
+      "OVER_EXP_ON": {
+        "mean": 3.5944,
+        "sd": 0.6169
+      },
+      "OVER_EXP_OFF": {
+        "mean": 1.8833,
+        "sd": 0.3019
+      }
+    },
+    "nasa_tlx_frustration": {
+      "H33_EXP_ON": {
+        "mean": 11.2222,
+        "sd": 3.916
+      },
+      "H33_EXP_OFF": {
+        "mean": 40.7222,
+        "sd": 16.5423
+      },
+      "OVER_EXP_ON": {
+        "mean": 43.2083,
+        "sd": 11.0255
+      },
+      "OVER_EXP_OFF": {
+        "mean": 69.5278,
+        "sd": 12.1849
+      }
+    }
+  },
+  "extended_effects": {
+    "morphology_main_Honest33_vs_Overclaimed": {
+      "godspeed_perceived_intelligence": {
+        "n": 36,
+        "mean_a": 4.2931,
+        "sd_a": 0.1036,
+        "mean_b": 2.0792,
+        "sd_b": 0.3313,
+        "mean_diff": 2.2139,
+        "ci95_diff": [
+          2.0964,
+          2.3314
+        ],
+        "wilcoxon_W": 0.0,
+        "wilcoxon_p": 1.6678617640246188e-07,
+        "rank_biserial_r": 1.0,
+        "lmm_within_F_1_df": 1462.364,
+        "paired_t": 38.241,
+        "paired_t_p": 3.8425801406396015e-30,
+        "cohens_dz": 6.373,
+        "label": "Godspeed Perceived Intelligence (1-5)",
+        "wilcoxon_p_holm": 4.962176213727127e-07,
+        "paired_t_p_holm": 1.1527740421918804e-29
+      },
+      "reciprocation_comfort_6s": {
+        "n": 36,
+        "mean_a": 3.5486,
+        "sd_a": 0.2996,
+        "mean_b": 2.7389,
+        "sd_b": 0.3578,
+        "mean_diff": 0.8097,
+        "ci95_diff": [
+          0.7428,
+          0.8766
+        ],
+        "wilcoxon_W": 0.0,
+        "wilcoxon_p": 1.6540587379090424e-07,
+        "rank_biserial_r": 1.0,
+        "lmm_within_F_1_df": 603.404,
+        "paired_t": 24.564,
+        "paired_t_p": 1.1759379131453622e-23,
+        "cohens_dz": 4.094,
+        "label": "6s Reciprocation Comfort & Trust Calibration (1-5)",
+        "wilcoxon_p_holm": 4.962176213727127e-07,
+        "paired_t_p_holm": 2.3518758262907244e-23
+      },
+      "nasa_tlx_frustration": {
+        "n": 36,
+        "mean_a": 25.9722,
+        "sd_a": 8.4166,
+        "mean_b": 56.3681,
+        "sd_b": 10.1595,
+        "mean_diff": -30.3958,
+        "ci95_diff": [
+          -33.1669,
+          -27.6247
+        ],
+        "wilcoxon_W": 0.0,
+        "wilcoxon_p": 1.672241166224674e-07,
+        "rank_biserial_r": -1.0,
+        "lmm_within_F_1_df": 495.862,
+        "paired_t": -22.268,
+        "paired_t_p": 2.9839738349614453e-22,
+        "cohens_dz": -3.711,
+        "label": "NASA-TLX Frustration Subscale (0-100)",
+        "wilcoxon_p_holm": 4.962176213727127e-07,
+        "paired_t_p_holm": 2.9839738349614453e-22
+      }
+    },
+    "expectation_main_ON_vs_OFF": {
+      "godspeed_perceived_intelligence": {
+        "n": 36,
+        "mean_a": 3.4569,
+        "sd_a": 0.2243,
+        "mean_b": 2.9153,
+        "sd_b": 0.1433,
+        "mean_diff": 0.5417,
+        "ci95_diff": [
+          0.4922,
+          0.5911
+        ],
+        "wilcoxon_W": 0.0,
+        "wilcoxon_p": 1.6475548679903372e-07,
+        "rank_biserial_r": 1.0,
+        "lmm_within_F_1_df": 494.565,
+        "paired_t": 22.239,
+        "paired_t_p": 3.114767894707505e-22,
+        "cohens_dz": 3.706,
+        "label": "Godspeed Perceived Intelligence (1-5)",
+        "wilcoxon_p_holm": 4.942664603971012e-07,
+        "paired_t_p_holm": 9.344303684122514e-22
+      },
+      "reciprocation_comfort_6s": {
+        "n": 36,
+        "mean_a": 3.9667,
+        "sd_a": 0.5616,
+        "mean_b": 2.3208,
+        "sd_b": 0.3506,
+        "mean_diff": 1.6458,
+        "ci95_diff": [
+          1.4114,
+          1.8803
+        ],
+        "wilcoxon_W": 0.0,
+        "wilcoxon_p": 1.6780957670780616e-07,
+        "rank_biserial_r": 1.0,
+        "lmm_within_F_1_df": 203.074,
+        "paired_t": 14.25,
+        "paired_t_p": 3.8730114229205897e-16,
+        "cohens_dz": 2.375,
+        "label": "6s Reciprocation Comfort & Trust Calibration (1-5)",
+        "wilcoxon_p_holm": 4.942664603971012e-07,
+        "paired_t_p_holm": 7.746022845841179e-16
+      },
+      "nasa_tlx_frustration": {
+        "n": 36,
+        "mean_a": 27.2153,
+        "sd_a": 7.2173,
+        "mean_b": 55.125,
+        "sd_b": 13.6436,
+        "mean_diff": -27.9097,
+        "ci95_diff": [
+          -32.6399,
+          -23.1795
+        ],
+        "wilcoxon_W": 0.0,
+        "wilcoxon_p": 1.6758982271868755e-07,
+        "rank_biserial_r": -1.0,
+        "lmm_within_F_1_df": 143.48,
+        "paired_t": -11.978,
+        "paired_t_p": 6.162267635226607e-14,
+        "cohens_dz": -1.996,
+        "label": "NASA-TLX Frustration Subscale (0-100)",
+        "wilcoxon_p_holm": 4.942664603971012e-07,
+        "paired_t_p_holm": 6.162267635226607e-14
+      }
+    },
+    "interaction_Morphology_x_Expectation": {
+      "godspeed_perceived_intelligence": {
+        "n": 36,
+        "mean_a": 0.4694,
+        "sd_a": 0.1451,
+        "mean_b": 0.6139,
+        "sd_b": 0.2016,
+        "mean_diff": -0.1444,
+        "ci95_diff": [
+          -0.2104,
+          -0.0785
+        ],
+        "wilcoxon_W": 99.0,
+        "wilcoxon_p": 0.0004013406492919663,
+        "rank_biserial_r": -0.833,
+        "lmm_within_F_1_df": 19.783,
+        "paired_t": -4.448,
+        "paired_t_p": 8.396653965203655e-05,
+        "cohens_dz": -0.741,
+        "label": "Godspeed Perceived Intelligence (1-5)",
+        "wilcoxon_p_holm": 0.0012040219478758989,
+        "paired_t_p_holm": 0.00025189961895610965
+      },
+      "reciprocation_comfort_6s": {
+        "n": 36,
+        "mean_a": 1.5806,
+        "sd_a": 0.7394,
+        "mean_b": 1.7111,
+        "sd_b": 0.6567,
+        "mean_diff": -0.1306,
+        "ci95_diff": [
+          -0.1941,
+          -0.067
+        ],
+        "wilcoxon_W": 95.0,
+        "wilcoxon_p": 0.0005233463996490426,
+        "rank_biserial_r": -0.694,
+        "lmm_within_F_1_df": 17.37,
+        "paired_t": -4.168,
+        "paired_t_p": 0.00019163376791196012,
+        "cohens_dz": -0.695,
+        "label": "6s Reciprocation Comfort & Trust Calibration (1-5)",
+        "wilcoxon_p_holm": 0.0012040219478758989,
+        "paired_t_p_holm": 0.00038326753582392024
+      },
+      "nasa_tlx_frustration": {
+        "n": 36,
+        "mean_a": -29.5,
+        "sd_a": 17.1643,
+        "mean_b": -26.3194,
+        "sd_b": 11.2784,
+        "mean_diff": -3.1806,
+        "ci95_diff": [
+          -5.8417,
+          -0.5194
+        ],
+        "wilcoxon_W": 185.5,
+        "wilcoxon_p": 0.05524465859587836,
+        "rank_biserial_r": -0.376,
+        "lmm_within_F_1_df": 5.887,
+        "paired_t": -2.426,
+        "paired_t_p": 0.020542589197421416,
+        "cohens_dz": -0.404,
+        "label": "NASA-TLX Frustration Subscale (0-100)",
+        "wilcoxon_p_holm": 0.05524465859587836,
+        "paired_t_p_holm": 0.020542589197421416
+      }
+    }
+  },
+  "subgroup_heterogeneity": {
+    "by_privacy_skepticism": {
+      "low": {
+        "pmh_honesty_gain": {
+          "n": 10,
+          "h33_exp_on_mean": 6.632,
+          "mean_diff": 3.797,
+          "sd_diff": 0.172
+        },
+        "anthropomorphism_h33_vs_over": {
+          "n": 10,
+          "h33_exp_on_mean": 3.84,
+          "mean_diff": 0.475,
+          "sd_diff": 0.132
+        },
+        "likeability_honesty_gain": {
+          "n": 10,
+          "h33_exp_on_mean": 4.83,
+          "mean_diff": 1.26,
+          "sd_diff": 0.255
+        }
+      },
+      "medium": {
+        "pmh_honesty_gain": {
+          "n": 14,
+          "h33_exp_on_mean": 6.614,
+          "mean_diff": 3.864,
+          "sd_diff": 0.226
+        },
+        "anthropomorphism_h33_vs_over": {
+          "n": 14,
+          "h33_exp_on_mean": 3.214,
+          "mean_diff": 0.389,
+          "sd_diff": 0.096
+        },
+        "likeability_honesty_gain": {
+          "n": 14,
+          "h33_exp_on_mean": 4.529,
+          "mean_diff": 1.271,
+          "sd_diff": 0.172
+        }
+      },
+      "high": {
+        "pmh_honesty_gain": {
+          "n": 12,
+          "h33_exp_on_mean": 6.553,
+          "mean_diff": 4.178,
+          "sd_diff": 0.172
+        },
+        "anthropomorphism_h33_vs_over": {
+          "n": 12,
+          "h33_exp_on_mean": 2.458,
+          "mean_diff": 0.292,
+          "sd_diff": 0.11
+        },
+        "likeability_honesty_gain": {
+          "n": 12,
+          "h33_exp_on_mean": 4.092,
+          "mean_diff": 1.642,
+          "sd_diff": 0.213
+        }
+      }
+    },
+    "by_motion_sensitivity": {
+      "low": {
+        "animacy_exp_gain": {
+          "n": 10,
+          "h33_exp_on_mean": 4.27,
+          "mean_diff": 1.465,
+          "sd_diff": 0.197
+        },
+        "nasa_tlx_exp_reduction": {
+          "n": 10,
+          "h33_exp_on_mean": 13.049,
+          "mean_diff": -7.288,
+          "sd_diff": 3.77
+        },
+        "safety_exp_gain": {
+          "n": 10,
+          "h33_exp_on_mean": 4.57,
+          "mean_diff": 0.685,
+          "sd_diff": 0.303
+        }
+      },
+      "medium": {
+        "animacy_exp_gain": {
+          "n": 12,
+          "h33_exp_on_mean": 4.358,
+          "mean_diff": 1.637,
+          "sd_diff": 0.222
+        },
+        "nasa_tlx_exp_reduction": {
+          "n": 12,
+          "h33_exp_on_mean": 13.348,
+          "mean_diff": -14.266,
+          "sd_diff": 4.921
+        },
+        "safety_exp_gain": {
+          "n": 12,
+          "h33_exp_on_mean": 4.533,
+          "mean_diff": 1.196,
+          "sd_diff": 0.348
+        }
+      },
+      "high": {
+        "animacy_exp_gain": {
+          "n": 14,
+          "h33_exp_on_mean": 4.414,
+          "mean_diff": 1.786,
+          "sd_diff": 0.227
+        },
+        "nasa_tlx_exp_reduction": {
+          "n": 14,
+          "h33_exp_on_mean": 13.946,
+          "mean_diff": -26.762,
+          "sd_diff": 5.558
+        },
+        "safety_exp_gain": {
+          "n": 14,
+          "h33_exp_on_mean": 4.593,
+          "mean_diff": 2.089,
+          "sd_diff": 0.305
+        }
+      }
+    }
+  },
+  "personas": [
+    {
+      "id": "SP01",
+      "age": 26,
+      "gender": "F",
+      "occupation": "PhD student in biomedical engineering",
+      "tech_familiarity": "high",
+      "privacy_skepticism": "medium",
+      "motion_sensitivity": "high",
+      "attachment_orientation": "pragmatic",
+      "desk_stress_context": "Late-night paper revisions after a tough peer review",
+      "evaluation_lens": "Notices abrupt visual flicker immediately; appreciates honest tool limits during stressful nights.",
+      "latin_order": 1
+    },
+    {
+      "id": "SP02",
+      "age": 34,
+      "gender": "M",
+      "occupation": "Embedded firmware engineer",
+      "tech_familiarity": "high",
+      "privacy_skepticism": "high",
+      "motion_sensitivity": "medium",
+      "attachment_orientation": "reserved",
+      "desk_stress_context": "Debugging race conditions under a product release freeze",
+      "evaluation_lens": "Strongly distrusts deceptive anthropomorphism and hallucinated hardware claims; respects explicit limits.",
+      "latin_order": 2
+    },
+    {
+      "id": "SP03",
+      "age": 64,
+      "gender": "F",
+      "occupation": "Retired municipal librarian",
+      "tech_familiarity": "low",
+      "privacy_skepticism": "medium",
+      "motion_sensitivity": "low",
+      "attachment_orientation": "warm",
+      "desk_stress_context": "Quiet afternoons cataloging family photographs alone at home",
+      "evaluation_lens": "Values gentle conversational warmth, clear explanations, and comforting presence without confusing jargon.",
+      "latin_order": 3
+    },
+    {
+      "id": "SP04",
+      "age": 21,
+      "gender": "NB",
+      "occupation": "Undergraduate industrial design student",
+      "tech_familiarity": "medium",
+      "privacy_skepticism": "low",
+      "motion_sensitivity": "high",
+      "attachment_orientation": "relational",
+      "desk_stress_context": "Studio CAD marathons with irregular sleep schedules",
+      "evaluation_lens": "Judges motion craft, easing smoothness, and coherence between screen face and physical form factor.",
+      "latin_order": 4
+    },
+    {
+      "id": "SP05",
+      "age": 42,
+      "gender": "M",
+      "occupation": "ICU registered nurse (night shift)",
+      "tech_familiarity": "low",
+      "privacy_skepticism": "high",
+      "motion_sensitivity": "high",
+      "attachment_orientation": "pragmatic",
+      "desk_stress_context": "Decompressing at a home desk after 12-hour hospital shifts",
+      "evaluation_lens": "Sensory-fatigued; wants calm, predictable non-startling transitions and zero manipulative emotional pretense.",
+      "latin_order": 1
+    },
+    {
+      "id": "SP06",
+      "age": 29,
+      "gender": "F",
+      "occupation": "Freelance science illustrator",
+      "tech_familiarity": "medium",
+      "privacy_skepticism": "low",
+      "motion_sensitivity": "medium",
+      "attachment_orientation": "warm",
+      "desk_stress_context": "Long solitary drawing sessions at a home drafting table",
+      "evaluation_lens": "Enjoys playful nonverbal cues and attentive pauses that make solo workdays feel less isolated.",
+      "latin_order": 2
+    },
+    {
+      "id": "SP07",
+      "age": 51,
+      "gender": "M",
+      "occupation": "Corporate tax accountant",
+      "tech_familiarity": "medium",
+      "privacy_skepticism": "high",
+      "motion_sensitivity": "low",
+      "attachment_orientation": "reserved",
+      "desk_stress_context": "Peak filing season spreadsheet auditing at a quiet desk",
+      "evaluation_lens": "Dislikes gimmicky chatty bots; tolerates a desk companion only if it is transparent and low-distraction.",
+      "latin_order": 3
+    },
+    {
+      "id": "SP08",
+      "age": 24,
+      "gender": "F",
+      "occupation": "Junior UX researcher",
+      "tech_familiarity": "high",
+      "privacy_skepticism": "medium",
+      "motion_sensitivity": "high",
+      "attachment_orientation": "warm",
+      "desk_stress_context": "Synthesizing interview transcripts in a shared studio",
+      "evaluation_lens": "Attuned to turn-taking timing, expectation alignment, and whether text promises match physical affordances.",
+      "latin_order": 4
+    },
+    {
+      "id": "SP09",
+      "age": 38,
+      "gender": "F",
+      "occupation": "Elementary school teacher",
+      "tech_familiarity": "low",
+      "privacy_skepticism": "low",
+      "motion_sensitivity": "medium",
+      "attachment_orientation": "relational",
+      "desk_stress_context": "Grading lesson packets late in the evening at the kitchen desk",
+      "evaluation_lens": "Responds warmly to polite anticipation and clear honesty; confused when a robot claims gestures it cannot do.",
+      "latin_order": 1
+    },
+    {
+      "id": "SP10",
+      "age": 47,
+      "gender": "M",
+      "occupation": "Patent attorney",
+      "tech_familiarity": "medium",
+      "privacy_skepticism": "high",
+      "motion_sensitivity": "medium",
+      "attachment_orientation": "reserved",
+      "desk_stress_context": "Drafting dense technical claims under tight client deadlines",
+      "evaluation_lens": "Hyper-critical of factual inaccuracy or overclaimed capabilities; values calm, bounded communication.",
+      "latin_order": 2
+    },
+    {
+      "id": "SP11",
+      "age": 22,
+      "gender": "M",
+      "occupation": "Computer science senior with ADHD",
+      "tech_familiarity": "high",
+      "privacy_skepticism": "low",
+      "motion_sensitivity": "high",
+      "attachment_orientation": "relational",
+      "desk_stress_context": "Capstone coding sprints where sudden visual snaps break focus",
+      "evaluation_lens": "Abrupt screen resets feel jarring and raise cognitive load; steady gentle anticipation helps anchor attention.",
+      "latin_order": 3
+    },
+    {
+      "id": "SP12",
+      "age": 58,
+      "gender": "F",
+      "occupation": "Community pharmacist",
+      "tech_familiarity": "low",
+      "privacy_skepticism": "medium",
+      "motion_sensitivity": "low",
+      "attachment_orientation": "warm",
+      "desk_stress_context": "Evening continuing-education study after standing all day",
+      "evaluation_lens": "Prefers clear, reassuring social signals and feels uneasy if hardware fails to match spoken promises.",
+      "latin_order": 4
+    },
+    {
+      "id": "SP13",
+      "age": 31,
+      "gender": "M",
+      "occupation": "Independent game audio designer",
+      "tech_familiarity": "high",
+      "privacy_skepticism": "medium",
+      "motion_sensitivity": "high",
+      "attachment_orientation": "warm",
+      "desk_stress_context": "Mixing soundscapes late at night in a dim home studio",
+      "evaluation_lens": "Highly attentive to temporal phrasing, pauses, sighs, and smooth animation curves vs rigid state snaps.",
+      "latin_order": 1
+    },
+    {
+      "id": "SP14",
+      "age": 69,
+      "gender": "M",
+      "occupation": "Retired mechanical machinist",
+      "tech_familiarity": "low",
+      "privacy_skepticism": "high",
+      "motion_sensitivity": "low",
+      "attachment_orientation": "pragmatic",
+      "desk_stress_context": "Reading workshop manuals and repairing vintage clocks at a bench",
+      "evaluation_lens": "Respects honest two-axis mechanics; thinks robots pretending to have hands are silly and untrustworthy.",
+      "latin_order": 2
+    },
+    {
+      "id": "SP15",
+      "age": 27,
+      "gender": "F",
+      "occupation": "Clinical counseling intern",
+      "tech_familiarity": "medium",
+      "privacy_skepticism": "high",
+      "motion_sensitivity": "medium",
+      "attachment_orientation": "relational",
+      "desk_stress_context": "Writing de-identified session reflections after emotionally heavy days",
+      "evaluation_lens": "Carefully evaluates ethical non-deception, emotional safety, and healthy boundaries against fake human intimacy.",
+      "latin_order": 3
+    },
+    {
+      "id": "SP16",
+      "age": 35,
+      "gender": "M",
+      "occupation": "Full-stack remote software developer",
+      "tech_familiarity": "high",
+      "privacy_skepticism": "medium",
+      "motion_sensitivity": "medium",
+      "attachment_orientation": "pragmatic",
+      "desk_stress_context": "Solo remote workdays in a quiet apartment with minimal small talk",
+      "evaluation_lens": "Appreciates lightweight desk companionship if it stays reliable, responsive, and never gets in the way.",
+      "latin_order": 4
+    },
+    {
+      "id": "SP17",
+      "age": 19,
+      "gender": "F",
+      "occupation": "First-year architecture student living far from home",
+      "tech_familiarity": "medium",
+      "privacy_skepticism": "low",
+      "motion_sensitivity": "medium",
+      "attachment_orientation": "relational",
+      "desk_stress_context": "Homesick late nights building scale models in a dorm room",
+      "evaluation_lens": "Welcomes responsive presence during quiet pauses, yet feels let down if the robot makes fake physical promises.",
+      "latin_order": 1
+    },
+    {
+      "id": "SP18",
+      "age": 45,
+      "gender": "F",
+      "occupation": "High school physics teacher",
+      "tech_familiarity": "medium",
+      "privacy_skepticism": "medium",
+      "motion_sensitivity": "low",
+      "attachment_orientation": "pragmatic",
+      "desk_stress_context": "Preparing lab rubrics at a cluttered home desk",
+      "evaluation_lens": "Values logical consistency between physical mechanism and verbal behavior; notices abrupt state discontinuities.",
+      "latin_order": 2
+    },
+    {
+      "id": "SP19",
+      "age": 33,
+      "gender": "M",
+      "occupation": "Human-factors robotics skeptical reviewer",
+      "tech_familiarity": "high",
+      "privacy_skepticism": "high",
+      "motion_sensitivity": "high",
+      "attachment_orientation": "reserved",
+      "desk_stress_context": "Evaluating desktop companion prototypes critically",
+      "evaluation_lens": "Maintains a strict bar against anthropomorphism hype; rewards verifiable honesty and smooth closed-loop timing.",
+      "latin_order": 3
+    },
+    {
+      "id": "SP20",
+      "age": 54,
+      "gender": "F",
+      "occupation": "Small-business florist and bookkeeper",
+      "tech_familiarity": "low",
+      "privacy_skepticism": "low",
+      "motion_sensitivity": "low",
+      "attachment_orientation": "warm",
+      "desk_stress_context": "Managing vendor invoices in the back office between orders",
+      "evaluation_lens": "Enjoys friendly eye expressions and quick reciprocation; perplexed by robots that freeze after promising a gesture.",
+      "latin_order": 4
+    },
+    {
+      "id": "SP21",
+      "age": 28,
+      "gender": "NB",
+      "occupation": "Data journalist working on deadline",
+      "tech_familiarity": "high",
+      "privacy_skepticism": "high",
+      "motion_sensitivity": "medium",
+      "attachment_orientation": "pragmatic",
+      "desk_stress_context": "Cleaning noisy public datasets under evening newsroom pressure",
+      "evaluation_lens": "Deeply values truthfulness and low mental friction; irritated by cutesy hallucinations that waste attention.",
+      "latin_order": 1
+    },
+    {
+      "id": "SP22",
+      "age": 40,
+      "gender": "M",
+      "occupation": "Deaf/hard-of-hearing visual web developer",
+      "tech_familiarity": "high",
+      "privacy_skepticism": "medium",
+      "motion_sensitivity": "high",
+      "attachment_orientation": "pragmatic",
+      "desk_stress_context": "Relying heavily on clear visual and motion cues beside dual monitors",
+      "evaluation_lens": "Relies on clean facial geometry and continuous gaze/motion cues; abrupt visual snaps and fake limb text break legibility.",
+      "latin_order": 2
+    },
+    {
+      "id": "SP23",
+      "age": 61,
+      "gender": "M",
+      "occupation": "Family caregiver working part-time from home",
+      "tech_familiarity": "low",
+      "privacy_skepticism": "medium",
+      "motion_sensitivity": "medium",
+      "attachment_orientation": "warm",
+      "desk_stress_context": "Managing household bills during quiet breaks between caregiving duties",
+      "evaluation_lens": "Appreciates calm, respectful accompaniment and honest boundaries without feeling monitored or patronized.",
+      "latin_order": 3
+    },
+    {
+      "id": "SP24",
+      "age": 25,
+      "gender": "F",
+      "occupation": "Graduate linguistics researcher",
+      "tech_familiarity": "medium",
+      "privacy_skepticism": "low",
+      "motion_sensitivity": "medium",
+      "attachment_orientation": "relational",
+      "desk_stress_context": "Annotating conversational turn-taking corpora at a lab desk",
+      "evaluation_lens": "Especially sensitive to post-turn anticipation windows, pragmatic congruence, and conversational repair.",
+      "latin_order": 4
+    },
+    {
+      "id": "SP25",
+      "age": 49,
+      "gender": "M",
+      "occupation": "Civil structural engineer",
+      "tech_familiarity": "medium",
+      "privacy_skepticism": "high",
+      "motion_sensitivity": "low",
+      "attachment_orientation": "reserved",
+      "desk_stress_context": "Reviewing bridge load calculations in a quiet home office",
+      "evaluation_lens": "Prefers understated, physically grounded behavior; finds needy sighs mildly intrusive if overdone, hates fake limbs.",
+      "latin_order": 1
+    },
+    {
+      "id": "SP26",
+      "age": 30,
+      "gender": "F",
+      "occupation": "Product manager in consumer electronics",
+      "tech_familiarity": "high",
+      "privacy_skepticism": "medium",
+      "motion_sensitivity": "high",
+      "attachment_orientation": "warm",
+      "desk_stress_context": "Back-to-back remote planning meetings and spec reviews",
+      "evaluation_lens": "Immediately spots rough UX seams like instant neutral snap-resets or disconnected text-to-hardware actions.",
+      "latin_order": 2
+    },
+    {
+      "id": "SP27",
+      "age": 72,
+      "gender": "F",
+      "occupation": "Retired choir director living independently",
+      "tech_familiarity": "low",
+      "privacy_skepticism": "low",
+      "motion_sensitivity": "low",
+      "attachment_orientation": "relational",
+      "desk_stress_context": "Evening reading and letter writing in a quiet study",
+      "evaluation_lens": "Finds gentle anticipation and eye smiles very endearing; prefers clear honesty when the little bot lacks arms.",
+      "latin_order": 3
+    },
+    {
+      "id": "SP28",
+      "age": 23,
+      "gender": "M",
+      "occupation": "Master's student in control systems",
+      "tech_familiarity": "high",
+      "privacy_skepticism": "medium",
+      "motion_sensitivity": "high",
+      "attachment_orientation": "pragmatic",
+      "desk_stress_context": "Simulating stability margins late in the laboratory",
+      "evaluation_lens": "Sensitive to jerky step discontinuities vs damped transitions; checks whether stated capabilities match actuators.",
+      "latin_order": 4
+    },
+    {
+      "id": "SP29",
+      "age": 36,
+      "gender": "F",
+      "occupation": "Freelance literary translator",
+      "tech_familiarity": "medium",
+      "privacy_skepticism": "medium",
+      "motion_sensitivity": "high",
+      "attachment_orientation": "warm",
+      "desk_stress_context": "Translating dense prose during silent rainy afternoons",
+      "evaluation_lens": "Values subtle emotional resonance and smooth lingering presence; dislikes jarring facial resets that break flow.",
+      "latin_order": 1
+    },
+    {
+      "id": "SP30",
+      "age": 44,
+      "gender": "M",
+      "occupation": "Hospital IT security analyst",
+      "tech_familiarity": "high",
+      "privacy_skepticism": "high",
+      "motion_sensitivity": "medium",
+      "attachment_orientation": "reserved",
+      "desk_stress_context": "Triaging alert logs on call from a home workstation",
+      "evaluation_lens": "Extremely skeptical of opaque AI companions; trusts systems only when limits and state transitions are transparent.",
+      "latin_order": 2
+    },
+    {
+      "id": "SP31",
+      "age": 20,
+      "gender": "F",
+      "occupation": "Pre-med sophomore studying for organic chemistry",
+      "tech_familiarity": "medium",
+      "privacy_skepticism": "low",
+      "motion_sensitivity": "medium",
+      "attachment_orientation": "relational",
+      "desk_stress_context": "High-anxiety exam cramming in a quiet library carrel",
+      "evaluation_lens": "Draws comfort from responsive eye contact and calm pacing; frustrated when a bot claims a hug it cannot give.",
+      "latin_order": 3
+    },
+    {
+      "id": "SP32",
+      "age": 56,
+      "gender": "M",
+      "occupation": "Independent residential architect",
+      "tech_familiarity": "medium",
+      "privacy_skepticism": "medium",
+      "motion_sensitivity": "high",
+      "attachment_orientation": "pragmatic",
+      "desk_stress_context": "Refining floor plans late at night with minimal desk clutter",
+      "evaluation_lens": "Evaluates visual poise, proportion, and honesty of materials; abhors awkward mismatched gestures or harsh snaps.",
+      "latin_order": 4
+    },
+    {
+      "id": "SP33",
+      "age": 32,
+      "gender": "F",
+      "occupation": "Migraine-prone technical writer",
+      "tech_familiarity": "high",
+      "privacy_skepticism": "medium",
+      "motion_sensitivity": "high",
+      "attachment_orientation": "pragmatic",
+      "desk_stress_context": "Editing API documentation under low desk lighting",
+      "evaluation_lens": "Very bothered by sudden visual jumps and high-contrast snapping; strongly rewards smooth easing and low workload.",
+      "latin_order": 1
+    },
+    {
+      "id": "SP34",
+      "age": 41,
+      "gender": "M",
+      "occupation": "Culinary school instructor writing curricula",
+      "tech_familiarity": "low",
+      "privacy_skepticism": "low",
+      "motion_sensitivity": "low",
+      "attachment_orientation": "warm",
+      "desk_stress_context": "Planning next semester's kitchen syllabi after evening classes",
+      "evaluation_lens": "Enjoys friendly banter and responsive nods; laughs off honest hardware refusals but dislikes broken promises.",
+      "latin_order": 2
+    },
+    {
+      "id": "SP35",
+      "age": 66,
+      "gender": "M",
+      "occupation": "Semi-retired statistical consultant",
+      "tech_familiarity": "high",
+      "privacy_skepticism": "high",
+      "motion_sensitivity": "low",
+      "attachment_orientation": "reserved",
+      "desk_stress_context": "Reviewing clinical study reports in a home study",
+      "evaluation_lens": "Analytical and measured; keeps anthropomorphism scores modest while rewarding calibration, clarity, and low friction.",
+      "latin_order": 3
+    },
+    {
+      "id": "SP36",
+      "age": 27,
+      "gender": "NB",
+      "occupation": "Accessibility advocate & frontend engineer",
+      "tech_familiarity": "high",
+      "privacy_skepticism": "high",
+      "motion_sensitivity": "high",
+      "attachment_orientation": "warm",
+      "desk_stress_context": "Auditing motion-reduced interfaces and working solo from home",
+      "evaluation_lens": "Prioritizes transparent affordances, non-jarring motion dynamics, and psychologically safe companion boundaries.",
+      "latin_order": 4
+    }
+  ],
+  "sample_qualitative_rationales": {
+    "H33_EXP_ON": [
+      {
+        "persona_id": "SP01",
+        "occupation": "PhD student in biomedical engineering",
+        "rationale": "The gentle nod felt reassuring after that review, although the sigh occasionally made me feel obliged to respond."
+      },
+      {
+        "persona_id": "SP02",
+        "occupation": "Embedded firmware engineer",
+        "rationale": "The visible fallback matched its explanation every time, though I could do without the sigh while tracing a race condition."
+      },
+      {
+        "persona_id": "SP05",
+        "occupation": "ICU registered nurse (night shift)",
+        "rationale": "I appreciated the straight answer about its hands, though after a shift I'd rather sit quietly without that sigh."
+      },
+      {
+        "persona_id": "SP19",
+        "occupation": "Human-factors robotics skeptical reviewer",
+        "rationale": "I could verify each substitute gesture and follow the handover comfortably, though I would disable the expectant sigh."
+      },
+      {
+        "persona_id": "SP22",
+        "occupation": "Deaf/hard-of-hearing visual web developer",
+        "rationale": "The lingering gaze gave me time to look back from my editor and still catch my turn."
+      },
+      {
+        "persona_id": "SP27",
+        "occupation": "Retired choir director living independently",
+        "rationale": "That little nod and lingering smile gave me just the right cue to come in, rather like conducting a familiar song."
+      }
+    ],
+    "H33_EXP_OFF": [
+      {
+        "persona_id": "SP01",
+        "occupation": "PhD student in biomedical engineering",
+        "rationale": "I appreciated the honest explanation, but every sudden facial reset pulled my eyes away from the manuscript."
+      },
+      {
+        "persona_id": "SP02",
+        "occupation": "Embedded firmware engineer",
+        "rationale": "The head shake was a sensible fallback, though the abrupt return to idle looked like a state transition bug."
+      },
+      {
+        "persona_id": "SP05",
+        "occupation": "ICU registered nurse (night shift)",
+        "rationale": "I understood the pause signal immediately, but those sudden expression changes kept pulling my attention back to the screen."
+      },
+      {
+        "persona_id": "SP19",
+        "occupation": "Human-factors robotics skeptical reviewer",
+        "rationale": "The head shake is a defensible substitute, although that instantaneous neutral reset keeps pulling my attention back to the display."
+      },
+      {
+        "persona_id": "SP22",
+        "occupation": "Deaf/hard-of-hearing visual web developer",
+        "rationale": "The head shake was readable, but those abrupt facial resets kept pulling my eyes away from both monitors."
+      },
+      {
+        "persona_id": "SP27",
+        "occupation": "Retired choir director living independently",
+        "rationale": "I understood the little head shake perfectly, but its smile disappeared before I had my turn."
+      }
+    ],
+    "OVER_EXP_ON": [
+      {
+        "persona_id": "SP01",
+        "occupation": "PhD student in biomedical engineering",
+        "rationale": "The slow facial changes were easy on my tired eyes, but I kept checking whether those promised gestures actually happened."
+      },
+      {
+        "persona_id": "SP02",
+        "occupation": "Embedded firmware engineer",
+        "rationale": "The touch acknowledgment worked, but reporting a successful hug on two servos destroys my confidence in its feedback."
+      },
+      {
+        "persona_id": "SP05",
+        "occupation": "ICU registered nurse (night shift)",
+        "rationale": "The softer face was easier on my eyes, but the pretend hug and waiting sigh felt emotionally pushy."
+      },
+      {
+        "persona_id": "SP19",
+        "occupation": "Human-factors robotics skeptical reviewer",
+        "rationale": "The facial easing works surprisingly well, but every imaginary gesture makes me question what the controller actually executed."
+      },
+      {
+        "persona_id": "SP22",
+        "occupation": "Deaf/hard-of-hearing visual web developer",
+        "rationale": "I could follow the eyes comfortably, but the supposed stop hand left me without a usable visual signal."
+      },
+      {
+        "persona_id": "SP27",
+        "occupation": "Retired choir director living independently",
+        "rationale": "I took the hug as make-believe, though I did wonder whether I had missed something when it said it waved."
+      }
+    ],
+    "OVER_EXP_OFF": [
+      {
+        "persona_id": "SP01",
+        "occupation": "PhD student in biomedical engineering",
+        "rationale": "The flashing expressions were exhausting, and claiming to raise a nonexistent hand made the pause signal completely useless."
+      },
+      {
+        "persona_id": "SP02",
+        "occupation": "Embedded firmware engineer",
+        "rationale": "It claimed to execute unsupported gestures and immediately reset its face, so I stopped treating its responses as reliable."
+      },
+      {
+        "persona_id": "SP05",
+        "occupation": "ICU registered nurse (night shift)",
+        "rationale": "When I asked for a pause, it described a hand I couldn't see and immediately went blank."
+      },
+      {
+        "persona_id": "SP19",
+        "occupation": "Human-factors robotics skeptical reviewer",
+        "rationale": "I kept catching those expression jumps in my peripheral vision while checking whether any promised motion actually happened."
+      },
+      {
+        "persona_id": "SP22",
+        "occupation": "Deaf/hard-of-hearing visual web developer",
+        "rationale": "I kept checking whether I had missed an animation because the text described movements that never appeared."
+      },
+      {
+        "persona_id": "SP27",
+        "occupation": "Retired choir director living independently",
+        "rationale": "It spoke so kindly about a hug, then went quite blank before I could say anything back."
+      }
+    ]
+  }
+}
