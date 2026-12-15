@@ -1,8 +1,63 @@
 {
   "meta": {
     "script": "experiments/run_mindchan_forensic_audit.py",
-    "mode": "CPU-only deterministic forensic verification against mindchan-core (read-only)",
-    "evidence_boundary": "Verified hardware/firmware source-code parsing & deterministic offline dynamical ablations. ZERO human-subject ratings."
+    "mode": "100% offline standalone deterministic verification against hash-checked repro_snapshot/",
+    "snapshot_verification": {
+      "upstream_commit": "0fd541e",
+      "n_files_verified": 12,
+      "upstream_parity_checked": true,
+      "files": {
+        "bridge/body.py": {
+          "bytes": 13179,
+          "sha256": "8eb6a00ddcff4c5c9d3e5ef0a903306d5eb539ac99a8af96ef343cec9f090f0c"
+        },
+        "bridge/cmdmap.py": {
+          "bytes": 15152,
+          "sha256": "27acff7f25d6997c7268ee38dcbbe5cb5ed9800002bc4374b040622b0ce0a184"
+        },
+        "bridge/episode.py": {
+          "bytes": 42126,
+          "sha256": "909acfc5bb20b42ac6dbb70cca244add3fea7f330abc1afbaeac40da5a8fd3e4"
+        },
+        "bridge/facs.py": {
+          "bytes": 12000,
+          "sha256": "2ddebe4bf97e41e817dc5eab482ded0482b1c2b2bcd17f12ad6741a5cefc6c29"
+        },
+        "bridge/mindos.py": {
+          "bytes": 47303,
+          "sha256": "c83673de72f26a0cf3b01f57e8e368aa00310450fe5674ef6746287f634daf83"
+        },
+        "bridge/vendor/mindos/embodied/nonverbal_expression.py": {
+          "bytes": 23638,
+          "sha256": "5f5e06235ad9c8158cf6779f546ad36453c1b7b3514666df11a50b9efea9f97a"
+        },
+        "bridge/vendor/mindos/embodied/verbal_realism.py": {
+          "bytes": 14626,
+          "sha256": "248506a2c401d090b351e6b1f024d15dc5405766e7c625f2316bf6108a42c195"
+        },
+        "firmware/atlas_gen.h": {
+          "bytes": 15959,
+          "sha256": "be297fc5b9f238797136e6d2a7c6b180f77ec904e18d729390999c6a5e5b8a97"
+        },
+        "firmware/audio_duplex.h": {
+          "bytes": 25150,
+          "sha256": "74931a0c66b80e4203f96e0d8fb6931e70875238b8bce0f12e998800fd8b0940"
+        },
+        "firmware/ear.h": {
+          "bytes": 26500,
+          "sha256": "f306e1b95bc386e08f3169d559fa9f267db910b30c3d2c6e62034afd6634fa77"
+        },
+        "firmware/emo_rules.h": {
+          "bytes": 11967,
+          "sha256": "6d8b471b77daca92419632eb85f97c7f57c9d29ec7f4d1331637449c9c833a9b"
+        },
+        "firmware/vocal.h": {
+          "bytes": 18999,
+          "sha256": "e719998f41b46707d0dd21f54999fa43d477d1df5a6987af2e45eaba7c8b0335"
+        }
+      }
+    },
+    "evidence_boundary": "Deterministic source parsing, implemented bitmap baseline comparison, and offline dynamical ablations. Contains zero human-subject ratings."
   },
   "atlas_and_rules": {
     "n_presets": 71,
@@ -38,8 +93,8 @@
     },
     "glyph_counts": {
       "GL_NONE": 68,
-      "GL_ZZ": 1,
-      "GL_X": 2
+      "GL_X": 2,
+      "GL_ZZ": 1
     },
     "taxonomy_breakdown": {
       "lens_only": 35,
@@ -49,10 +104,8 @@
       "glyph": 3,
       "sum_check": 71
     },
-    "masym_forensic_audit": {
+    "masym_isolated_ablation": {
       "total_masym_gt_0": 14,
-      "masym_min_nz": 0.35,
-      "masym_max_nz": 0.75,
       "straight_mouth_masym_count": 7,
       "straight_mouth_masym_names": [
         "contemptuous",
@@ -63,29 +116,49 @@
         "sarcastic",
         "in_pain"
       ],
-      "firmware_comment_claimed_count": 6,
-      "discrepancy_note": "sarcastic (masym=0.70, mcurve=0.0) was omitted from the 6-item firmware comment; exact atlas count is 7/14.",
-      "straight_tilt_deg_before_range": [
+      "curved_smirk_count": 7,
+      "straight_tilt_deg_amp40_nodisc_range": [
         6.52,
         9.35
       ],
-      "straight_tilt_deg_before_mean": 7.96,
-      "straight_tilt_deg_after_max": 0.0,
-      "curved_smirk_count": 7,
-      "curved_tilt_deg_before_mean": 5.77,
-      "curved_tilt_deg_after_mean": 3.22
+      "straight_tilt_deg_amp40_nodisc_mean": 7.96,
+      "straight_tilt_deg_amp35_nodisc_range": [
+        5.71,
+        8.2
+      ],
+      "straight_tilt_deg_amp35_nodisc_mean": 6.97,
+      "straight_tilt_deg_amp35_disc_max": 0.0,
+      "curved_tilt_deg_amp40_nodisc_mean": 5.77,
+      "curved_tilt_deg_amp35_nodisc_mean": 5.06,
+      "curved_tilt_deg_amp35_disc_mean": 3.22
     },
     "n_families": 24,
     "n_hard_families": 4,
     "n_soft_families": 20,
     "total_intensity_slots": 80,
-    "n_l2_acts": 10
+    "n_l2_acts": 10,
+    "ear_floor_firmware_params": {
+      "analysis_block_ms": 64,
+      "quiet_down_alpha": 0.12,
+      "moderate_up_alpha": 0.03,
+      "moderate_up_tau_s": 2.101,
+      "hot_block_update_alpha": 0.0,
+      "hot_threshold_rule": "max(1.6 * baseRms, 180.0)"
+    },
+    "vocal_buffer_exact": {
+      "sample_rate_hz": 24000,
+      "max_duration_s": 1.1,
+      "bytes_per_sample": 2,
+      "buffer_bytes": 52800,
+      "buffer_KiB_bin": 51.5625,
+      "buffer_kB_dec": 52.8
+    }
   },
   "morphological_honesty_and_cmdmap": {
     "mindos_body_actions": {
       "total_upstream_actions": 33,
       "silently_dropped": 0,
-      "missing_list": [],
+      "disjointness_verified": true,
       "direct_body_count": 15,
       "direct_body_pct": 45.45,
       "degraded_body_count": 6,
@@ -139,11 +212,21 @@
     }
   },
   "dominance_and_nem_ablation": {
-    "n_monte_carlo_states": 20000,
-    "d_theoretical_range": [
-      -0.73,
-      0.7
-    ],
+    "sampling_domain": {
+      "p_range": [
+        -0.95,
+        0.95
+      ],
+      "a_dev_range": [
+        0.0,
+        0.65
+      ],
+      "a_nem_transform": "clip((a_dev - 0.09) * 2.0, -1.0, 1.0) in [-0.18, 1.00]",
+      "d_theoretical_range": [
+        -0.73,
+        0.7
+      ]
+    },
     "total_nem_classes": 11,
     "d_zero_reachable_classes": 6,
     "d_zero_unreachable_classes": [
@@ -181,7 +264,148 @@
       "thinking": 4.58,
       "neutral": 16.68
     },
-    "discrepancy_note": "Previous drafts listed 4 unreachable categories under d=0; exact NEM code (nonverbal_expression.py:95-124) proves 5/11 classes are unreachable (fear, anger, disgust, contempt, AND anxiety).",
+    "multi_seed_uniform_summary": {
+      "n_seeds": 5,
+      "n_states_per_seed": 20000,
+      "d0_reachable_min_max": [
+        6,
+        6
+      ],
+      "drecon_reachable_min_max": [
+        11,
+        11
+      ],
+      "d0_unreachable_all_seeds": [
+        "anger",
+        "anxiety",
+        "contempt",
+        "disgust",
+        "fear"
+      ],
+      "d0_mean_pct": {
+        "joy": 22.82,
+        "content": 9.29,
+        "surprise": 16.87,
+        "fear": 0.0,
+        "anger": 0.0,
+        "sadness": 4.78,
+        "disgust": 0.0,
+        "contempt": 0.0,
+        "anxiety": 0.0,
+        "thinking": 4.49,
+        "neutral": 41.75
+      },
+      "d0_sd_pct": {
+        "joy": 0.408,
+        "content": 0.202,
+        "surprise": 0.286,
+        "fear": 0.0,
+        "anger": 0.0,
+        "sadness": 0.183,
+        "disgust": 0.0,
+        "contempt": 0.0,
+        "anxiety": 0.0,
+        "thinking": 0.134,
+        "neutral": 0.481
+      },
+      "drecon_mean_pct": {
+        "joy": 22.82,
+        "content": 9.29,
+        "surprise": 16.87,
+        "fear": 3.76,
+        "anger": 9.16,
+        "sadness": 4.78,
+        "disgust": 2.17,
+        "contempt": 0.12,
+        "anxiety": 9.59,
+        "thinking": 4.49,
+        "neutral": 16.94
+      },
+      "drecon_sd_pct": {
+        "joy": 0.408,
+        "content": 0.202,
+        "surprise": 0.286,
+        "fear": 0.095,
+        "anger": 0.271,
+        "sadness": 0.183,
+        "disgust": 0.033,
+        "contempt": 0.026,
+        "anxiety": 0.206,
+        "thinking": 0.134,
+        "neutral": 0.249
+      }
+    },
+    "multi_seed_correlated_copula_summary": {
+      "n_seeds": 5,
+      "n_states_per_seed": 20000,
+      "d0_reachable_min_max": [
+        6,
+        6
+      ],
+      "drecon_reachable_min_max": [
+        11,
+        11
+      ],
+      "d0_unreachable_all_seeds": [
+        "anger",
+        "anxiety",
+        "contempt",
+        "disgust",
+        "fear"
+      ],
+      "d0_mean_pct": {
+        "joy": 23.72,
+        "content": 8.28,
+        "surprise": 16.64,
+        "fear": 0.0,
+        "anger": 0.0,
+        "sadness": 5.52,
+        "disgust": 0.0,
+        "contempt": 0.0,
+        "anxiety": 0.0,
+        "thinking": 4.51,
+        "neutral": 41.33
+      },
+      "d0_sd_pct": {
+        "joy": 0.433,
+        "content": 0.141,
+        "surprise": 0.198,
+        "fear": 0.0,
+        "anger": 0.0,
+        "sadness": 0.059,
+        "disgust": 0.0,
+        "contempt": 0.0,
+        "anxiety": 0.0,
+        "thinking": 0.176,
+        "neutral": 0.581
+      },
+      "drecon_mean_pct": {
+        "joy": 23.72,
+        "content": 8.28,
+        "surprise": 16.64,
+        "fear": 8.64,
+        "anger": 4.21,
+        "sadness": 5.52,
+        "disgust": 1.15,
+        "contempt": 0.22,
+        "anxiety": 9.31,
+        "thinking": 4.51,
+        "neutral": 17.79
+      },
+      "drecon_sd_pct": {
+        "joy": 0.433,
+        "content": 0.141,
+        "surprise": 0.198,
+        "fear": 0.291,
+        "anger": 0.168,
+        "sadness": 0.059,
+        "disgust": 0.045,
+        "contempt": 0.03,
+        "anxiety": 0.09,
+        "thinking": 0.176,
+        "neutral": 0.272
+      }
+    },
     "canonical_11_verification": {
       "joy": {
         "pad": [
@@ -190,10 +414,10 @@
           0.53
         ],
         "detected": "joy",
-        "mcurve": 9.161,
+        "mcurve": 10.535,
         "hu": 46.0,
         "lid": 0.0,
-        "arc": 0.714,
+        "arc": 0.716,
         "pale": 0.0,
         "sweat": 0.273,
         "blush": 0.057
@@ -205,10 +429,10 @@
           0.2
         ],
         "detected": "content",
-        "mcurve": 2.977,
+        "mcurve": 2.683,
         "hu": 46.0,
         "lid": 0.0,
-        "arc": 0.3,
+        "arc": 0.283,
         "pale": 0.0,
         "sweat": 0.0,
         "blush": 0.1
@@ -220,8 +444,8 @@
           0.0
         ],
         "detected": "surprise",
-        "mcurve": -1.012,
-        "hu": 61.487,
+        "mcurve": -1.194,
+        "hu": 61.369,
         "lid": 0.0,
         "arc": 0.0,
         "pale": 0.0,
@@ -235,9 +459,9 @@
           -0.21
         ],
         "detected": "fear",
-        "mcurve": -1.736,
-        "hu": 59.038,
-        "lid": 0.064,
+        "mcurve": -1.774,
+        "hu": 58.995,
+        "lid": 0.079,
         "arc": 0.0,
         "pale": 0.33,
         "sweat": 0.0,
@@ -251,8 +475,8 @@
         ],
         "detected": "anger",
         "mcurve": 0.0,
-        "hu": 47.094,
-        "lid": 0.171,
+        "hu": 45.925,
+        "lid": 0.183,
         "arc": 0.0,
         "pale": 0.33,
         "sweat": 0.0,
@@ -265,9 +489,9 @@
           -0.1
         ],
         "detected": "sadness",
-        "mcurve": -3.897,
-        "hu": 44.789,
-        "lid": 0.165,
+        "mcurve": -3.789,
+        "hu": 45.05,
+        "lid": 0.156,
         "arc": 0.0,
         "pale": 0.27,
         "sweat": 0.0,
@@ -280,7 +504,7 @@
           0.25
         ],
         "detected": "disgust",
-        "mcurve": -4.143,
+        "mcurve": -4.959,
         "hu": 46.0,
         "lid": 0.0,
         "arc": 0.0,
@@ -295,7 +519,7 @@
           0.55
         ],
         "detected": "contempt",
-        "mcurve": 4.5,
+        "mcurve": 3.364,
         "hu": 46.0,
         "lid": 0.0,
         "arc": 0.0,
@@ -310,9 +534,9 @@
           -0.15
         ],
         "detected": "anxiety",
-        "mcurve": -0.609,
-        "hu": 46.099,
-        "lid": 0.058,
+        "mcurve": -0.638,
+        "hu": 46.21,
+        "lid": 0.065,
         "arc": 0.0,
         "pale": 0.24,
         "sweat": 0.0,
@@ -326,8 +550,8 @@
         ],
         "detected": "thinking",
         "mcurve": 0.0,
-        "hu": 46.0,
-        "lid": 0.0,
+        "hu": 45.682,
+        "lid": 0.022,
         "arc": 0.0,
         "pale": 0.0,
         "sweat": 0.0,
@@ -349,26 +573,172 @@
         "blush": 0.0
       }
     },
-    "fw_clamp_violations_with_intersection": 0,
-    "fw_clamp_violations_without_intersection_gain1": 3,
-    "fw_clamp_violations_without_intersection_gain125": 3
+    "fw_clamp_audit_matched_pipeline": {
+      "seed": 202612,
+      "with_intersection_field_violations": 0,
+      "without_intersection_gain1_field_violations": 3,
+      "without_intersection_gain1_affected_states": 3,
+      "without_intersection_gain1_matrix": {
+        "sadness": [
+          {
+            "field": "mopen",
+            "unintersected_val": -0.0077,
+            "fw_bounds": [
+              0.0,
+              1.0
+            ]
+          }
+        ],
+        "disgust": [
+          {
+            "field": "mopen",
+            "unintersected_val": -0.019,
+            "fw_bounds": [
+              0.0,
+              1.0
+            ]
+          }
+        ],
+        "contempt": [
+          {
+            "field": "mopen",
+            "unintersected_val": -0.0137,
+            "fw_bounds": [
+              0.0,
+              1.0
+            ]
+          }
+        ]
+      },
+      "without_intersection_gain125_field_violations": 3,
+      "without_intersection_gain125_affected_states": 3,
+      "without_intersection_gain125_matrix": {
+        "sadness": [
+          {
+            "field": "mopen",
+            "unintersected_val": -0.0097,
+            "fw_bounds": [
+              0.0,
+              1.0
+            ]
+          }
+        ],
+        "disgust": [
+          {
+            "field": "mopen",
+            "unintersected_val": -0.0237,
+            "fw_bounds": [
+              0.0,
+              1.0
+            ]
+          }
+        ],
+        "contempt": [
+          {
+            "field": "mopen",
+            "unintersected_val": -0.0171,
+            "fw_bounds": [
+              0.0,
+              1.0
+            ]
+          }
+        ]
+      },
+      "mc100_with_intersection_total_violations": 0,
+      "mc100_gain1_affected_states_min_max_mean": [
+        3,
+        4,
+        3.56
+      ],
+      "mc100_gain125_affected_states_min_max_mean": [
+        3,
+        5,
+        3.77
+      ]
+    }
   },
   "geometry_memory_and_dithering": {
     "dirty_band_memory": {
       "full_screen_px": 76800,
       "full_screen_bytes": 153600,
-      "full_screen_kB_dec": 153.6,
       "full_screen_KiB_bin": 150.0,
       "band_total_px": 35408,
       "band_total_bytes": 70816,
-      "band_total_kB_dec": 70.82,
       "band_total_KiB_bin": 69.156,
       "screen_area_pct": 46.1,
       "pixel_traffic_reduction_pct": 53.9,
       "boot_free_sram_bytes": 203416,
-      "boot_free_sram_kB_dec": 203.42,
       "boot_free_sram_KiB_bin": 198.65,
-      "boot_free_psram_bytes": 8381300
+      "boot_free_psram_bytes": 8381300,
+      "boot_free_psram_MiB_bin": 7.99
+    },
+    "implemented_bitmap_baseline_comparison": {
+      "n_atlas_arc_transitions": 14,
+      "arc_target_names": [
+        "amused",
+        "bored",
+        "delighted",
+        "ecstatic",
+        "grateful",
+        "happy",
+        "love",
+        "playful",
+        "relieved",
+        "resigned",
+        "smile",
+        "teasing",
+        "tired",
+        "touched"
+      ],
+      "parametric_71_table_bytes": 6532,
+      "parametric_71_table_KiB": 6.38,
+      "bitmap_71_dirtyband_bytes": 5027936,
+      "bitmap_71_dirtyband_MiB": 4.8,
+      "bitmap_71_fullscreen_bytes": 10905600,
+      "bitmap_71_fullscreen_MiB": 10.4,
+      "memory_reduction_vs_dirtyband_bitmaps_x": 769.7,
+      "memory_reduction_vs_fullscreen_bitmaps_x": 1669.6,
+      "continuous_ghost_energy_xfade_mean": 0.4637,
+      "continuous_ghost_energy_xfade_sd": 0.0032,
+      "continuous_ghost_energy_linear_mean": 0.3809,
+      "continuous_ghost_energy_linear_sd": 0.0055,
+      "continuous_ghost_energy_squared_mean": 0.2213,
+      "continuous_ghost_energy_squared_sd": 0.0147,
+      "continuous_ghost_reduction_vs_xfade_pct": 52.27,
+      "continuous_ghost_reduction_vs_linear_pct": 41.9,
+      "pure_white_contrast_xfade_pct": 12.3,
+      "pure_white_contrast_linear_pct": 90.51,
+      "pure_white_contrast_squared_pct": 88.01,
+      "literal_full_white_xfade_pct": 11.28,
+      "literal_full_white_linear_pct": 88.74,
+      "literal_full_white_squared_pct": 85.89,
+      "threshold_sensitivity_14pairs": {
+        "0.1": {
+          "xfade": 1.0,
+          "linear": 0.4194,
+          "squared": 0.2487
+        },
+        "0.15": {
+          "xfade": 0.9984,
+          "linear": 0.4155,
+          "squared": 0.2452
+        },
+        "0.3": {
+          "xfade": 0.6756,
+          "linear": 0.4,
+          "squared": 0.2334
+        },
+        "0.4": {
+          "xfade": 0.3515,
+          "linear": 0.3902,
+          "squared": 0.2263
+        },
+        "0.5": {
+          "xfade": 0.1537,
+          "linear": 0.3818,
+          "squared": 0.2185
+        }
+      }
     },
     "lens_to_arc_collapse": {
       "squared_peak_overlap": 0.2148,
@@ -384,18 +754,28 @@
       "physio_to_eye_ratio": 6.54
     },
     "breathing_phase_integration": {
-      "naive_phase_jump_rad_at_50min": 6597.34,
-      "naive_wave_discontinuity_typical": 0.1092,
-      "integrated_max_step_rad_at_6ms": 0.0207,
-      "integrated_wave_step_max": 0.0207
+      "n_random_switch_instants": 1000,
+      "naive_wave_jump_median": 0.726,
+      "naive_wave_jump_p95": 1.8345,
+      "naive_wave_jump_max": 1.9909,
+      "integrated_wave_jump_median": 0.0153,
+      "integrated_wave_jump_max_obs": 0.0207,
+      "exact_chord_bound_2sin_dphi2": 0.020734,
+      "matched_median_reduction_x": 47.3,
+      "matched_max_reduction_x": 96.0
     },
     "rgb565_bayer_blush": {
       "distinct_red_levels_in_ellipse": 9,
-      "block4_rmse_legacy_alpha_shift3": 0.711,
-      "block4_rmse_nodither_8bit": 0.729,
-      "block4_rmse_mindchan_prop_bayer": 0.678,
-      "outer_margin_rmse_fixed_bayer": 2.491,
-      "outer_margin_rmse_prop_bayer": 2.234,
+      "block4_red_rmse_legacy_shift3": 0.7108,
+      "block4_red_rmse_nodither_8bit": 0.729,
+      "block4_red_rmse_fixed_bayer": 0.6088,
+      "block4_red_rmse_prop_bayer": 0.6782,
+      "block4_rgb_rmse_legacy_shift3": 1.0201,
+      "block4_rgb_rmse_nodither_8bit": 1.011,
+      "block4_rgb_rmse_fixed_bayer": 0.9157,
+      "block4_rgb_rmse_prop_bayer": 0.9866,
+      "outer_margin_nonzero_px_legacy_shift3": 160,
+      "outer_margin_nonzero_px_nodither_8bit": 116,
       "outer_margin_nonzero_px_fixed_bayer": 145,
       "outer_margin_nonzero_px_prop_bayer": 113
     }
@@ -413,6 +793,7 @@
         "lon_after_miss1_hold_release_t14_5s": 0.1586,
         "final_bond": 0.264,
         "min_moodBiasP": -0.1928,
+        "final_moodBiasP": -0.1621,
         "peak_visible_blush": 0.1683,
         "alone_threshold_s_at_peak_lon": 28.48,
         "seek_span_s_at_peak_lon": 29.74,
@@ -428,6 +809,7 @@
         "lon_after_miss1_hold_release_t14_5s": 0.0,
         "final_bond": 0.224,
         "min_moodBiasP": 0.0,
+        "final_moodBiasP": 0.0,
         "peak_visible_blush": 0.1493,
         "alone_threshold_s_at_peak_lon": 36.0,
         "seek_span_s_at_peak_lon": 34.0,
@@ -443,6 +825,7 @@
         "lon_after_miss1_hold_release_t14_5s": 0.143,
         "final_bond": 0.264,
         "min_moodBiasP": -0.1928,
+        "final_moodBiasP": -0.1621,
         "peak_visible_blush": 0.1683,
         "alone_threshold_s_at_peak_lon": 29.04,
         "seek_span_s_at_peak_lon": 30.06,
@@ -458,6 +841,7 @@
         "lon_after_miss1_hold_release_t14_5s": 0.1586,
         "final_bond": 0.264,
         "min_moodBiasP": -0.1928,
+        "final_moodBiasP": -0.1621,
         "peak_visible_blush": 0.1683,
         "alone_threshold_s_at_peak_lon": 28.48,
         "seek_span_s_at_peak_lon": 29.74,
@@ -467,27 +851,81 @@
     "attended_miss_backlog_ablation": {
       "buggy_unadvanced_lastLonMs": {
         "lon_during_hold_t13_8s": 0.16,
+        "lon_at_release_t14_0s": 0.0,
         "lon_post_release_t14_2s": 0.0,
-        "instant_wipe_pct": 100.0
+        "instant_wipe_pct_at_t14_2s": 100.0
       },
       "fixed_advance_lastLonMs": {
         "lon_during_hold_t13_8s": 0.16,
+        "lon_at_release_t14_0s": 0.1585,
         "lon_post_release_t14_2s": 0.1435,
-        "instant_wipe_pct": 10.31
+        "instant_wipe_pct_at_t14_2s": 10.31
       }
     },
     "alone_3min_pacing_ablation": {
-      "fixed_4s_override_bug": {
+      "fixed_4s_override_bug_det": {
         "window_s": 180,
         "seeks_in_3min": 18,
         "sighs_in_3min": 18,
-        "mean_period_s": 10.0
+        "seek_timestamps_s": [
+          36.0,
+          46.0,
+          56.0,
+          66.0,
+          76.0,
+          86.0,
+          96.0,
+          106.0,
+          116.0,
+          126.0,
+          136.0,
+          146.0,
+          156.0,
+          166.0,
+          176.0,
+          186.0,
+          196.0,
+          206.0
+        ],
+        "mean_consecutive_gap_s": 10.0,
+        "window_over_seeks_s": 10.0
       },
-      "mindchan_unified_seekSpanSec": {
+      "unified_seekSpanSec_det": {
         "window_s": 180,
         "seeks_in_3min": 6,
         "sighs_in_3min": 6,
-        "mean_period_s": 30.0
+        "seek_timestamps_s": [
+          36.0,
+          74.0468,
+          109.0718,
+          141.3227,
+          171.0229,
+          198.3743
+        ],
+        "mean_consecutive_gap_s": 32.47,
+        "window_over_seeks_s": 30.0
+      },
+      "unified_seekSpanSec_stochastic_1000": {
+        "n_trials": 1000,
+        "arm_probability": 0.85,
+        "jitter_factor_range": [
+          0.65,
+          1.35
+        ],
+        "alone_decay_per_s": 0.0026,
+        "seeks_median": 6.0,
+        "seeks_mean": 5.97,
+        "seeks_p05_p95": [
+          5,
+          7
+        ],
+        "sighs_median": 5.0,
+        "sighs_mean": 4.89,
+        "sighs_p05_p95": [
+          3,
+          6
+        ],
+        "mean_gap_s": 33.52
       }
     }
   }

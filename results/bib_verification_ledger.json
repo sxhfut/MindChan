@@ -1,0 +1,464 @@
+{
+  "n_entries": 51,
+  "entries": {
+    "admoni2017social": {
+      "bib_title": "Social Eye Gaze in Human-Robot Interaction: A Review",
+      "bib_year": "2017",
+      "doi": "10.5898/JHRI.6.1.Admoni",
+      "status": "VERIFIED_OPENALEX",
+      "api_title": "Social Eye Gaze in Human-Robot Interaction: A Review",
+      "api_year": 2017,
+      "n_authors": 2
+    },
+    "antony2023codesigning": {
+      "bib_title": "Co-Designing with Older Adults, for Older Adults: Robots to Promote Physical Activity",
+      "bib_year": "2023",
+      "doi": "10.1145/3568162.3576995",
+      "status": "VERIFIED_OPENALEX",
+      "api_title": "Co-Designing with Older Adults, for Older Adults: Robots to Promote Physical Activity",
+      "api_year": 2023,
+      "n_authors": 3
+    },
+    "bartneck2009measurement": {
+      "bib_title": "Measurement Instruments for the Anthropomorphism, Animacy, Likeability, Perceived Intelligence, and Perceived Safety of Robots",
+      "bib_year": "2009",
+      "doi": "10.1007/s12369-008-0001-3",
+      "status": "VERIFIED_OPENALEX",
+      "api_title": "Measurement Instruments for the Anthropomorphism, Animacy, Likeability, Perceived Intelligence, and Perceived Safety of Robots",
+      "api_year": 2008,
+      "n_authors": 4
+    },
+    "belpaeme2018social": {
+      "bib_title": "Social robots for education: A review",
+      "bib_year": "2018",
+      "doi": "10.1126/scirobotics.aat5954",
+      "status": "VERIFIED_OPENALEX",
+      "api_title": "Social robots for education: A review",
+      "api_year": 2018,
+      "n_authors": 5
+    },
+    "bennett2014deriving": {
+      "bib_title": "Deriving Minimal Features for Human-Like Facial Expressions in Robotic Faces",
+      "bib_year": "2014",
+      "doi": "10.1007/s12369-014-0237-z",
+      "status": "VERIFIED_OPENALEX",
+      "api_title": "Deriving Minimal Features for Human-Like Facial Expressions in Robotic Faces",
+      "api_year": 2014,
+      "n_authors": 2
+    },
+    "breazeal2002designing": {
+      "bib_title": "Designing Sociable Robots",
+      "bib_year": "2002",
+      "doi": "10.7551/mitpress/2376.001.0001",
+      "status": "VERIFIED_OPENALEX",
+      "api_title": "Designing Sociable Robots",
+      "api_year": 2002,
+      "n_authors": 1
+    },
+    "breazeal2003emotion": {
+      "bib_title": "Emotion and sociable humanoid robots",
+      "bib_year": "2003",
+      "doi": "10.1016/S1071-5819(03)00018-1",
+      "status": "VERIFIED_OPENALEX",
+      "api_title": "Emotion and sociable humanoid robots",
+      "api_year": 2003,
+      "n_authors": 1
+    },
+    "burgoon1993interpersonal": {
+      "bib_title": "Interpersonal Expectations, Expectancy Violations, and Emotional Communication",
+      "bib_year": "1993",
+      "doi": "10.1177/0261927X93121003",
+      "status": "VERIFIED_OPENALEX",
+      "api_title": "Interpersonal Expectations, Expectancy Violations, and Emotional Communication",
+      "api_year": 1993,
+      "n_authors": 1
+    },
+    "carpinella2017robotic": {
+      "bib_title": "The Robotic Social Attributes Scale ({RoSAS}): Development and Validation",
+      "bib_year": "2017",
+      "doi": "10.1145/2909824.3020208",
+      "status": "VERIFIED_OPENALEX",
+      "api_title": "The Robotic Social Attributes Scale (RoSAS): Development and Validation",
+      "api_year": 2017,
+      "n_authors": 4
+    },
+    "dautenhahn2007socially": {
+      "bib_title": "Socially intelligent robots: dimensions of human--robot interaction",
+      "bib_year": "2007",
+      "doi": "10.1098/rstb.2006.2004",
+      "status": "VERIFIED_OPENALEX",
+      "api_title": "Socially intelligent robots: dimensions of human–robot interaction",
+      "api_year": 2007,
+      "n_authors": 1
+    },
+    "ekman1978facs": {
+      "bib_title": "Facial Action Coding System",
+      "bib_year": "1978",
+      "doi": "10.1037/t27734-000",
+      "status": "VERIFIED_OPENALEX",
+      "api_title": "Facial Action Coding System",
+      "api_year": 1978,
+      "n_authors": 2
+    },
+    "faul2007gpower": {
+      "bib_title": "{G*Power} 3: A flexible statistical power analysis program for the social, behavioral, and biomedical sciences",
+      "bib_year": "2007",
+      "doi": "10.3758/BF03193146",
+      "status": "VERIFIED_OPENALEX",
+      "api_title": "G*Power 3: A flexible statistical power analysis program for the social, behavioral, and biomedical sciences",
+      "api_year": 2007,
+      "n_authors": 4
+    },
+    "fiske2007universal": {
+      "bib_title": "Universal dimensions of social cognition: warmth and competence",
+      "bib_year": "2007",
+      "doi": "10.1016/j.tics.2006.11.005",
+      "status": "VERIFIED_OPENALEX",
+      "api_title": "Universal dimensions of social cognition: warmth and competence",
+      "api_year": 2006,
+      "n_authors": 3
+    },
+    "fong2003survey": {
+      "bib_title": "A survey of socially interactive robots",
+      "bib_year": "2003",
+      "doi": "10.1016/S0921-8890(02)00372-X",
+      "status": "VERIFIED_OPENALEX",
+      "api_title": "A survey of socially interactive robots",
+      "api_year": 2003,
+      "n_authors": 3
+    },
+    "friston2010free": {
+      "bib_title": "The free-energy principle: a unified brain theory?",
+      "bib_year": "2010",
+      "doi": "10.1038/nrn2787",
+      "status": "VERIFIED_OPENALEX",
+      "api_title": "The free-energy principle: a unified brain theory?",
+      "api_year": 2010,
+      "n_authors": 1
+    },
+    "hoffman2014designing": {
+      "bib_title": "Designing Robots With Movement in Mind",
+      "bib_year": "2014",
+      "doi": "10.5898/JHRI.3.1.Hoffman",
+      "status": "VERIFIED_OPENALEX",
+      "api_title": "Designing Robots With Movement in Mind",
+      "api_year": 2014,
+      "n_authors": 2
+    },
+    "hoffman2019evaluating": {
+      "bib_title": "Evaluating Fluency in Human--Robot Collaboration",
+      "bib_year": "2019",
+      "doi": "10.1109/THMS.2019.2904558",
+      "status": "VERIFIED_OPENALEX",
+      "api_title": "Evaluating Fluency in Human–Robot Collaboration",
+      "api_year": 2019,
+      "n_authors": 1
+    },
+    "hu2024coexpression": {
+      "bib_title": "Human-robot facial coexpression",
+      "bib_year": "2024",
+      "doi": "10.1126/scirobotics.adi4724",
+      "status": "VERIFIED_OPENALEX",
+      "api_title": "Human-robot facial coexpression",
+      "api_year": 2024,
+      "n_authors": 7
+    },
+    "kalegina2018characterizing": {
+      "bib_title": "Characterizing the Design Space of Rendered Robot Faces",
+      "bib_year": "2018",
+      "doi": "10.1145/3171221.3171286",
+      "status": "VERIFIED_OPENALEX",
+      "api_title": "Characterizing the Design Space of Rendered Robot Faces",
+      "api_year": 2018,
+      "n_authors": 5
+    },
+    "kidd2008robots": {
+      "bib_title": "Robots at home: Understanding long-term human-robot interaction",
+      "bib_year": "2008",
+      "doi": "10.1109/IROS.2008.4651113",
+      "status": "VERIFIED_OPENALEX",
+      "api_title": "Robots at home: Understanding long-term human-robot interaction",
+      "api_year": 2008,
+      "n_authors": 2
+    },
+    "kim2024understanding": {
+      "bib_title": "Understanding Large-Language Model ({LLM})-powered Human-Robot Interaction",
+      "bib_year": "2024",
+      "doi": "10.1145/3610977.3634966",
+      "status": "VERIFIED_OPENALEX",
+      "api_title": "Understanding Large-Language Model (LLM)-powered Human-Robot Interaction",
+      "api_year": 2024,
+      "n_authors": 3
+    },
+    "lasseter1987principles": {
+      "bib_title": "Principles of traditional animation applied to {3D} computer animation",
+      "bib_year": "1987",
+      "doi": "10.1145/37401.37407",
+      "status": "VERIFIED_OPENALEX",
+      "api_title": "Principles of traditional animation applied to 3D computer animation",
+      "api_year": 1987,
+      "n_authors": 1
+    },
+    "leite2013social": {
+      "bib_title": "Social Robots for Long-Term Interaction: A Survey",
+      "bib_year": "2013",
+      "doi": "10.1007/s12369-013-0178-y",
+      "status": "VERIFIED_OPENALEX",
+      "api_title": "Social Robots for Long-Term Interaction: A Survey",
+      "api_year": 2013,
+      "n_authors": 3
+    },
+    "levinson2016turn": {
+      "bib_title": "Turn-taking in Human Communication -- Origins and Implications for Language Processing",
+      "bib_year": "2016",
+      "doi": "10.1016/j.tics.2015.10.010",
+      "status": "VERIFIED_OPENALEX",
+      "api_title": "Turn-taking in Human Communication – Origins and Implications for Language Processing",
+      "api_year": 2015,
+      "n_authors": 1
+    },
+    "matuszek2026reporting": {
+      "bib_title": "Reporting Guidelines for Large Language Models in Human--Robot Interaction",
+      "bib_year": "2026",
+      "doi": "10.1145/3777552",
+      "status": "VERIFIED_OPENALEX",
+      "api_title": "Reporting Guidelines for Large Language Models in Human–Robot Interaction",
+      "api_year": 2026,
+      "n_authors": 8
+    },
+    "mehrabian1996pleasure": {
+      "bib_title": "Pleasure-arousal-dominance: A general framework for describing and measuring individual differences in temperament",
+      "bib_year": "1996",
+      "doi": "10.1007/BF02686918",
+      "status": "VERIFIED_OPENALEX",
+      "api_title": "Pleasure-arousal-dominance: A general framework for describing and measuring individual differences in Temperament",
+      "api_year": 1996,
+      "n_authors": 1
+    },
+    "miller1968response": {
+      "bib_title": "Response time in man-computer conversational transactions",
+      "bib_year": "1968",
+      "doi": "10.1145/1476589.1476628",
+      "status": "VERIFIED_OPENALEX",
+      "api_title": "Response time in man-computer conversational transactions",
+      "api_year": 1968,
+      "n_authors": 1
+    },
+    "mutlu2009footing": {
+      "bib_title": "Footing in human-robot conversations: how robots might shape participant roles using gaze cues",
+      "bib_year": "2009",
+      "doi": "10.1145/1514095.1514109",
+      "status": "VERIFIED_OPENALEX",
+      "api_title": "Footing in human-robot conversations: how robots might shape participant roles using gaze cues",
+      "api_year": 2009,
+      "n_authors": 5
+    },
+    "paiva2017empathy": {
+      "bib_title": "Empathy in Virtual Agents and Robots: A Survey",
+      "bib_year": "2017",
+      "doi": "10.1145/2912150",
+      "status": "VERIFIED_OPENALEX",
+      "api_title": "Empathy in Virtual Agents and Robots: A Survey",
+      "api_year": 2017,
+      "n_authors": 4
+    },
+    "pang2025llmification": {
+      "bib_title": "Understanding the {LLM}-ification of {CHI}: Unpacking the Impact of {LLMs} at {CHI} through a Systematic Literature Review",
+      "bib_year": "2025",
+      "doi": "10.1145/3706598.3713726",
+      "status": "VERIFIED_OPENALEX",
+      "api_title": "Understanding the LLM-ification of CHI: Unpacking the Impact of LLMs at CHI through a Systematic Literature Review",
+      "api_year": 2025,
+      "n_authors": 7
+    },
+    "pezzulo2015active": {
+      "bib_title": "Active Inference, homeostatic regulation and adaptive behavioural control",
+      "bib_year": "2015",
+      "doi": "10.1016/j.pneurobio.2015.09.001",
+      "status": "VERIFIED_OPENALEX",
+      "api_title": "Active Inference, homeostatic regulation and adaptive behavioural control",
+      "api_year": 2015,
+      "n_authors": 3
+    },
+    "picard1997affective": {
+      "bib_title": "Affective Computing",
+      "bib_year": "1997",
+      "doi": "10.7551/mitpress/1140.001.0001",
+      "status": "VERIFIED_OPENALEX",
+      "api_title": "Affective Computing",
+      "api_year": 1997,
+      "n_authors": 1
+    },
+    "ribeiro2012illusion": {
+      "bib_title": "The illusion of robotic life: principles and practices of animation for robots",
+      "bib_year": "2012",
+      "doi": "10.1145/2157689.2157814",
+      "status": "VERIFIED_OPENALEX",
+      "api_title": "The illusion of robotic life: principles and practices of animation for robots",
+      "api_year": 2012,
+      "n_authors": 2
+    },
+    "russell1980circumplex": {
+      "bib_title": "A circumplex model of affect",
+      "bib_year": "1980",
+      "doi": "10.1037/h0077714",
+      "status": "VERIFIED_OPENALEX",
+      "api_title": "A circumplex model of affect.",
+      "api_year": 1980,
+      "n_authors": 1
+    },
+    "safavi2025facial": {
+      "bib_title": "Facial Expression Recognition With an Efficient Mix Transformer for Affective Human-Robot Interaction",
+      "bib_year": "2025",
+      "doi": "10.1109/TAFFC.2025.3567966",
+      "status": "VERIFIED_OPENALEX",
+      "api_title": "Facial Expression Recognition With an Efficient Mix Transformer for Affective Human-Robot Interaction",
+      "api_year": 2025,
+      "n_authors": 3
+    },
+    "scherer2009dynamic": {
+      "bib_title": "The dynamic architecture of emotion: Evidence for the component process model",
+      "bib_year": "2009",
+      "doi": "10.1080/02699930902928969",
+      "status": "VERIFIED_OPENALEX",
+      "api_title": "The dynamic architecture of emotion: Evidence for the component process model",
+      "api_year": 2009,
+      "n_authors": 1
+    },
+    "sciutti2018humanizing": {
+      "bib_title": "Humanizing Human-Robot Interaction: On the Importance of Mutual Understanding",
+      "bib_year": "2018",
+      "doi": "10.1109/MTS.2018.2795095",
+      "status": "VERIFIED_OPENALEX",
+      "api_title": "Humanizing Human-Robot Interaction: On the Importance of Mutual Understanding",
+      "api_year": 2018,
+      "n_authors": 4
+    },
+    "sharkey2012granny": {
+      "bib_title": "Granny and the robots: ethical issues in robot care for the elderly",
+      "bib_year": "2012",
+      "doi": "10.1007/s10676-010-9234-6",
+      "status": "VERIFIED_OPENALEX",
+      "api_title": "Granny and the robots: ethical issues in robot care for the elderly",
+      "api_year": 2010,
+      "n_authors": 2
+    },
+    "skantze2021turn": {
+      "bib_title": "Turn-taking in Conversational Systems and Human-Robot Interaction: A Review",
+      "bib_year": "2021",
+      "doi": "10.1016/j.csl.2020.101178",
+      "status": "VERIFIED_OPENALEX",
+      "api_title": "Turn-taking in Conversational Systems and Human-Robot Interaction: A Review",
+      "api_year": 2020,
+      "n_authors": 1
+    },
+    "song2017expressing": {
+      "bib_title": "Expressing Emotions through Color, Sound, and Vibration with an Appearance-Constrained Social Robot",
+      "bib_year": "2017",
+      "doi": "10.1145/2909824.3020239",
+      "status": "VERIFIED_OPENALEX",
+      "api_title": "Expressing Emotions through Color, Sound, and Vibration with an Appearance-Constrained Social Robot",
+      "api_year": 2017,
+      "n_authors": 2
+    },
+    "spitale2025vita": {
+      "bib_title": "{VITA}: A Multi-Modal {LLM}-Based System for Longitudinal, Autonomous and Adaptive Robotic Mental Well-Being Coaching",
+      "bib_year": "2025",
+      "doi": "10.1145/3712265",
+      "status": "VERIFIED_OPENALEX",
+      "api_title": "VITA: A Multi-Modal LLM-Based System for Longitudinal, Autonomous and Adaptive Robotic Mental Well-Being Coaching",
+      "api_year": 2025,
+      "n_authors": 3
+    },
+    "stivers2009universals": {
+      "bib_title": "Universals and cultural variation in turn-taking in conversation",
+      "bib_year": "2009",
+      "doi": "10.1073/pnas.0903616106",
+      "status": "VERIFIED_OPENALEX",
+      "api_title": "Universals and cultural variation in turn-taking in conversation",
+      "api_year": 2009,
+      "n_authors": 11
+    },
+    "turkle2007authenticity": {
+      "bib_title": "Authenticity in the age of digital companions",
+      "bib_year": "2007",
+      "doi": "10.1075/is.8.3.11tur",
+      "status": "VERIFIED_OPENALEX",
+      "api_title": "Authenticity in the age of digital companions",
+      "api_year": 2007,
+      "n_authors": 1
+    },
+    "ulichney1987digital": {
+      "bib_title": "Digital Halftoning",
+      "bib_year": "1987",
+      "doi": "10.7551/mitpress/2421.001.0001",
+      "status": "VERIFIED_OPENALEX",
+      "api_title": "Digital Halftoning",
+      "api_year": 1987,
+      "n_authors": 1
+    },
+    "vanbreemen2004animation": {
+      "bib_title": "Animation engine for believable interactive user-interface robots",
+      "bib_year": "2004",
+      "doi": "10.1109/IROS.2004.1389845",
+      "status": "VERIFIED_OPENALEX",
+      "api_title": "Animation engine for believable interactive user-interface robots",
+      "api_year": 2005,
+      "n_authors": 1
+    },
+    "wachowiak2024explanation": {
+      "bib_title": "When Do People Want an Explanation from a Robot?",
+      "bib_year": "2024",
+      "doi": "10.1145/3610977.3634990",
+      "status": "VERIFIED_OPENALEX",
+      "api_title": "When Do People Want an Explanation from a Robot?",
+      "api_year": 2024,
+      "n_authors": 6
+    },
+    "wang2024lami": {
+      "bib_title": "{LaMI}: Large Language Models for Multi-Modal Human-Robot Interaction",
+      "bib_year": "2024",
+      "doi": "10.1145/3613905.3651029",
+      "status": "VERIFIED_OPENALEX",
+      "api_title": "LaMI: Large Language Models for Multi-Modal Human-Robot Interaction",
+      "api_year": 2024,
+      "n_authors": 8
+    },
+    "wang2026anticipating": {
+      "bib_title": "Anticipating Safety and Security Risks of Embodied {AI}: A Multidimensional Risk Framework for Foundation Models in {HRI}",
+      "bib_year": "2026",
+      "doi": "10.1145/3776734.3794552",
+      "status": "VERIFIED_OPENALEX",
+      "api_title": "Anticipating Safety and Security Risks of Embodied AI: A Multidimensional Risk Framework for Foundation Models in HRI",
+      "api_year": 2026,
+      "n_authors": 3
+    },
+    "weisz2024design": {
+      "bib_title": "Design Principles for Generative {AI} Applications",
+      "bib_year": "2024",
+      "doi": "10.1145/3613904.3642466",
+      "status": "VERIFIED_OPENALEX",
+      "api_title": "Design Principles for Generative AI Applications",
+      "api_year": 2024,
+      "n_authors": 6
+    },
+    "williams2024scarecrows": {
+      "bib_title": "Scarecrows in {Oz}: The Use of Large Language Models in {HRI}",
+      "bib_year": "2024",
+      "doi": "10.1145/3606261",
+      "status": "VERIFIED_OPENALEX",
+      "api_title": "Scarecrows in Oz: The Use of Large Language Models in HRI",
+      "api_year": 2024,
+      "n_authors": 4
+    },
+    "zahedi2025trust": {
+      "bib_title": "A Game-Theoretic Model of Trust in Human--Robot Teaming: Guiding Human Observation Strategy for Monitoring Robot Behavior",
+      "bib_year": "2025",
+      "doi": "10.1109/THMS.2024.3488559",
+      "status": "VERIFIED_OPENALEX",
+      "api_title": "A Game-Theoretic Model of Trust in Human–Robot Teaming: Guiding Human Observation Strategy for Monitoring Robot Behavior",
+      "api_year": 2024,
+      "n_authors": 3
+    }
+  }
+}

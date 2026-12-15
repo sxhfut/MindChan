@@ -1,4 +1,7 @@
 \documentclass[journal]{IEEEtran}
+\pdfinfoomitdate=1
+\pdfsuppressptexinfo=-1
+\pdftrailerid{}
 
 \usepackage[T1]{fontenc}
 \usepackage[utf8]{inputenc}
@@ -15,612 +18,315 @@
 
 \definecolor{navy}{HTML}{1B365D}
 \definecolor{teal}{HTML}{0072B2}
-\definecolor{blush}{HTML}{D85C3E}
 
 \hypersetup{
   colorlinks=true,
   linkcolor=navy,
   citecolor=teal,
   urlcolor=navy,
-  pdftitle={MindChan: Continuous Micro-Expression Kinematics and Expectation-Driven Control on Resource-Constrained Edge Hardware},
+  pdftitle={Continuous Micro-Expression Kinematics, Deterministic Morphological Contracts, and Expectation-Coupled Control on Resource-Constrained Edge Robots},
   pdfauthor={Xiao Sun}
 }
 
 \setlist{nosep,leftmargin=1.2em}
-\setlength{\textfloatsep}{7pt plus 2pt minus 2pt}
-\setlength{\dbltextfloatsep}{8pt plus 2pt minus 2pt}
-\emergencystretch=2.4em
+\setlength{\textfloatsep}{6pt plus 2pt minus 2pt}
+\setlength{\dbltextfloatsep}{7pt plus 2pt minus 2pt}
+\emergencystretch=2.2em
+\newcommand{\inputrows}[1]{\csname @@input\endcsname #1}
+\input{generated_metrics_macros.tex}
 
 \begin{document}
 
-\title{MindChan: Continuous Micro-Expression Kinematics and Expectation-Driven Control on Resource-Constrained Edge Hardware}
+\title{Continuous Micro-Expression Kinematics, Deterministic Morphological Contracts, and Expectation-Coupled Control on Resource-Constrained Edge Robots}
 
 \author{Xiao~Sun,~\IEEEmembership{Member,~IEEE}%
-\thanks{X. Sun is with the MAC-Lab (Affective Computing and Intelligent Interaction Lab), School of Computer Science and Information Engineering, Hefei University of Technology, Hefei 230601, China (e-mail: sxhfut@hfut.edu.cn).}%
-\thanks{All hardware benchmarks, firmware telemetry, deterministic ablations (\texttt{results/\allowbreak mindchan\_\allowbreak forensic\_\allowbreak verified.json}), dual-frontier host stress tests (\texttt{results/\allowbreak mindchan\_\allowbreak dual\_frontier\_\allowbreak stress\_test.json}), and strictly non-biological simulated-human silicon-persona pre-validations (\texttt{results/\allowbreak silicon\_persona\_\allowbreak n36\_hri\_\allowbreak verified.json}) are reproducible from the \texttt{MindChan} and \texttt{mindchan-core} repositories. Physical-robot biological human-subject trials have not yet been executed and remain staged as a preregistered Phase-2 IRB protocol in the Appendix.}}
+\thanks{X. Sun is with the MAC-Lab (Affective Computing and Intelligent Interaction Lab), School of Computer Science and Information Engineering, Hefei University of Technology, Hefei 230601, China (e-mail: sxhfut@hfut.edu.cn).}}
 
-\markboth{IEEE Transactions on Human-Machine Systems,~Manuscript Draft}%
-{Sun: MindChan: Continuous Micro-Expression Kinematics and Expectation-Driven Control on Edge Hardware}
+\markboth{IEEE Transactions on Human-Machine Systems}{Sun: Continuous Micro-Expression Kinematics and Deterministic Contracts}
 
 \maketitle
 
 \begin{abstract}
-Desktop social robots must sustain close-range affective legibility over hours of daily presence despite severe microcontroller, memory, and actuation limits. Prevailing platforms render faces via discrete bitmap atlases paired with reactive stimulus--response loops, causing perceived animacy to erode once observers detect sprite seams, timer-driven blinks, and inert turn handovers. We present \textbf{MindChan}, an open edge--host affective control architecture implemented on a commodity dual-core ESP32-S3 desktop robot with zero spritesheets and a restrained three-colour palette. Grounded in embodied closed-loop dynamics and multi-timescale state inertia, MindChan couples continuous Pleasure--Arousal--Dominance (PAD) trajectories, auditable dominance reconstruction, single-exit five-level arbitration over 71 named targets, analytic stadium-lens and quadratic-B\'ezier rendering with squared geometric collapse, and a prospective six-second \emph{Expectation Loop} under hard servo safety bounds. Static internal-SRAM dirty-band rasterization delivers sub-20\,ms full-dynamic frames behind a deterministic render gate, while reproducible ablations confirm that dominance reconstruction restores reachability across all 11 upstream affect categories and unified alone-initiative pacing removes mechanical polling. A dual-frontier in-silico host-dialogue stress test (\texttt{gpt-6.3-astra} and \texttt{DeepSeek-V4-Pro}, 240 live turns across 30 four-turn scenarios) confirms 100\% morphological-honesty preservation (vs.\ 21.7\% unconstrained, McNemar $p=1.4\times 10^{-14}$), a $4.1\times$ reduction in abrupt valence/facial snaps under the Expectation Loop (Wilcoxon $p=3.2\times 10^{-11}$), and strong cross-provider valence alignment ($\rho=0.838$). Complementing host testing, a strictly non-biological simulated-human silicon-persona within-subject HRI pre-validation (\texttt{gpt-6.3-astra}, $N=36$ heterogeneous personas $\times$ 4 Williams Latin-Square conditions = 144 blinded sessions, piped through our turnkey analysis suite) shows large Holm-corrected gains in Perceived Morphological Honesty ($+3.95$ on 1--7, $F(1,35)=8850.7$), Animacy ($+1.65$ on 1--5), and additive NASA-TLX workload relief ($48.1 \to 13.5$) while keeping Anthropomorphism bounded ($3.14$). We catalogue 11 verified cross-subsystem failure modes, benchmark an asymmetric UDP link against a persistent WebSocket stack, and keep Phase-2 physical-robot biological human lab trials strictly separated in \texttt{human\_hri\_kit/}.
+Desktop companion robots powered by microcontrollers face a coupled systems problem: bitmap face switchers exhaust limited internal memory and produce mid-transition ghosting, stateless controllers drop attentive posture after speech, and language-model hosts emit unexecutable commands or impossible actions. We present a split edge-host architecture for a 2-DOF ESP32-S3 desktop robot combining three static internal-SRAM dirty bands (\mcDirtyBandKiB~KiB, \mcDirtyBandTrafficCutPct\% display pixel traffic cut), a 20-parameter continuous facial renderer with three-tier exponential easing and quadratic lens-to-arc collapse, a 6.0~s post-turn expectation controller with an offline-specified autonomy-mute gate, and a host-side morphological enforcer. Across all 14 atlas arc transitions quantized to RGB565, stored representation size drops \mcMemRedDirtyX-fold versus dirty-band bitmaps while threshold-free dual-silhouette ghosting energy falls \mcGhostContRedXfadePct\% (with high-luminance foreground contrast rising from \mcWhiteContrastXfadePct\% to \mcWhiteContrastSqPct\%). In a five-condition controller ablation over 60 trajectories, easing cuts parameter acceleration \mcAccelRatioX-fold and true jerk \mcJerkRatioX-fold, affective inertia cuts 200~ms valence steps \mcDpRatioX-fold, a waiting-pose counterfactual cuts speech-end snaps from \mcConeEndSnap\% to \mcCtwobEndSnap\% (\mcDiffCtwobCtwoSevenTwenty~pp across 720 boundaries), and expectation coupling uniquely creates hit-versus-miss loneliness separation (\mcDiffCthreeCtwobLon\ all-trajectory zero-imputed; \mcDiffCthreeCtwobLonMixed\ mixed-event subgroup). Across 630 $2\times 2$ local-LLM runs (3B and 30B), atlas-valid prompting lifts composite wire-contract validity by \mcThreeBPromptWireDiff--\mcThirtyBPromptWireDiff~pp, deterministic enforcement closes the gap to 100\%, and safeguard probes expose severe privacy-truthfulness failures (\mcSgThreeBPrivFailPct\% at 3B, \mcSgThirtyBPrivFailPct\% at 30B).
 \end{abstract}
 
 \begin{IEEEkeywords}
-Affective computing, companion robotics, embedded real-time rendering, expectation-driven control, facial kinematics, human--robot interaction, morphological honesty.
+Affective human-machine systems, embedded robotics, continuous facial kinematics, morphological honesty, real-time rendering, language-model grounding.
 \end{IEEEkeywords}
 
 \section{Introduction}
 \label{sec:intro}
 
-\IEEEPARstart{P}{ersonal} desktop companion robots confront a sharp control-and-perception asymmetry. Physically, they are constrained to a compact display, a two-degree-of-freedom (2-DOF) neck gimbal, a low-power microcontroller, and zero hands, shoulders, or articulated eyebrows. Socially, however, they sit within foveal and peripheral range for hours each day, where human observers evaluate animacy, emotional contingency, and conversational timing against stringent biological priors~\cite{breazeal2003emotion,fong2003survey,dautenhahn2007socially,hoffman2019evaluating}.
+\IEEEPARstart{D}{esktop} social robots increasingly pair inexpensive microcontrollers with local large language models (LLMs) to sustain conversational presence on everyday workspaces~\cite{breazeal2002designing,leite2013social,kim2024understanding,spitale2025vita}. Prior HRI studies document how social gaze, readable motion, and turn-taking fluency shape perceived engagement~\cite{breazeal2003emotion,fong2003survey,dautenhahn2007socially,hoffman2014designing,hoffman2019evaluating,mutlu2009footing,admoni2017social,skantze2021turn}. Yet deploying continuous affective control on microcontroller hardware such as an ESP32-S3 (512~KB internal SRAM, 240~MHz dual-core CPU, 320$\times$240 RGB565 SPI display, 2-DOF pan/tilt gimbal) exposes four concrete engineering failures that conventional cloud-robot stacks conceal~\cite{kalegina2018characterizing,bennett2014deriving,hu2024coexpression}.
 
-Commercial desktop robots predominantly address this gap through pre-rendered PNG sprite sheets indexed by discrete emotion labels and blended with alpha cross-fades. Under sustained observation, discrete surfaces break down: human vision rapidly resolves the finite asset set, periodic blink timers collide with attentive listening, and interrupting a smile mid-motion yields a grey double-exposure ghost rather than a coherent geometric trajectory. Such structural discontinuities accelerate the long-term novelty decay documented across extended human--robot interaction (HRI) field studies~\cite{kidd2008robots,leite2013social,belpaeme2018social}.
+First, pre-rendered bitmap sprite libraries exceed internal SRAM, forcing allocations into slower PSRAM and producing double-contour visual ghosting or mid-gray contrast washout during cross-fades~\cite{vanbreemen2004animation,ribeiro2012illusion}. Second, reactive turn controllers bundle geometric smoothing, affective persistence, and turn-handover posture into ad hoc scripts, collapsing facial engagement immediately at utterance end instead of holding a readable transition across human inter-turn gaps~\cite{stivers2009universals,burgoon1993interpersonal,pezzulo2015active}. Third, when upstream affective engines emit humanoid body commands or unconstrained LLM hosts generate free-form JSON~\cite{williams2024scarecrows,wang2024lami,matuszek2026reporting}, a 2-DOF head-only robot faces silent command drops, out-of-atlas expression strings, or pretended limb gestures. Fourth, companion mechanisms that express loneliness or sighing after ignored bids introduce ethical risks of perceived social obligation, anthropomorphism, and inaccurate privacy assurances~\cite{sharkey2012granny,wang2026anticipating}.
 
-A complementary deficit resides in state-space architecture. Surface fluency without explicit mutable state registers and environmental feedback closure yields reactive appliances that wait passively for prompts and reset immediately once speech ends. Biological social agency, by contrast, is both \emph{history-dependent} across nested timescales and \emph{prospective}: agents form short-horizon expectations about upcoming social contingencies and exhibit legible affective transitions when those expectations are met or violated~\cite{friston2010free,clark2013whatever,pezzulo2015active,burgoon1993interpersonal}. In natural dialogue, yielding the conversational floor opens a brief, socially charged anticipation window~\cite{stivers2009universals,levinson2016turn,skantze2021turn}.
+This paper addresses these four constraints through an architected split between a deterministic on-device reflex core and a contract-enforced local host (Fig.~\ref{fig:arch}). We explicitly scope this manuscript as an archival \emph{human-machine systems and controller engineering} contribution. No biological human-subject study has been executed yet, and we deliberately exclude synthetic LLM-generated user ratings from our scientific claims in line with recent critiques of simulated-participant studies~\cite{pang2025llmification,williams2024scarecrows}. Every quantitative claim is tagged to one of four explicit evidence tiers in Table~\ref{tab:evidence}.
 
-We operationalize these two principles (\emph{embodied closed-loop structuredness} and \emph{multi-timescale affective inertia}) into five falsifiable systems axes:
+Our four verified contributions are:
 \begin{enumerate}
-  \item \textbf{Geometric Continuity:} Intermediate frames sampled at 10\,ms intervals during any emotional transition must remain geometrically valid without alpha superposition ghosts.
-  \item \textbf{Sub-100\,ms Sensorimotor Reactivity:} Physical stimuli (touch, acoustic onset, face arrival) must initiate expressive change within the 100\,ms human reflex threshold~\cite{miller1968response} and dissipate through smooth exponential dynamics.
-  \item \textbf{Prospective Expectation:} The controller must sustain explicit internal state about an anticipated social event, register fulfillment or expiration, and adapt subsequent initiative cadence.
-  \item \textbf{History-Dependent Physiology:} Identical stimuli must evoke measurably divergent responses over time as a function of non-volatile relational memory and slow mood bias.
-  \item \textbf{Inspectable Morphological Honesty:} Rendered expressions and body posture must reflect queryable internal coordinates while explicitly documenting anatomical degradations and refusing impossible gestures.
+\item \textbf{Static-SRAM Parametric Rendering vs.\ RGB565 Bitmap Baseline:} Three static internal-SRAM dirty bands (\mcDirtyBandKiB~KiB, \mcDirtyBandTrafficCutPct\% pixel traffic cut) driving a 20-active-parameter continuous face model with quadratic lens collapse $(1-\mathrm{arc})^2$, curvature-discounted mouth asymmetry, and proportional $4\times4$ Bayer RGB565 dithering, benchmarked across all 14 atlas arc transitions quantized to RGB565.
+\item \textbf{Dominance-Axis Recovery and Matched Clamp Audit:} Multi-seed uniform and correlated-copula audits plus a three-way simulated relational dominance comparison ($d\equiv 0$, $d_{\mathrm{tel}}$, $d_{\mathrm{LLM}}$) over 240 archived turns (with initial-loneliness sensitivity), alongside matched-pipeline firmware clamp verification (\texttt{LIMIT $\cap$ FW}).
+\item \textbf{Five-Condition Isolated Controller Ablation:} A counterfactual decomposition (\texttt{C0} Snap $\to$ \texttt{C1} Easing $\to$ \texttt{C2} +PAD Inertia $\to$ \texttt{C2b} Waiting-Pose Only $\to$ \texttt{C3} +6.0~s Expectation ODE) with scenario-clustered uncertainty ($N=30$) separating parameter acceleration and true jerk (\texttt{C1}), valence smoothness (\texttt{C2}), speech-end versus release snap redistribution (\texttt{C2b}), and contingent hit/miss loneliness separation (\texttt{C3}), plus deterministic and 1,000-trial stochastic alone-pacing analyses.
+\item \textbf{$2\times 2$ Prompt$\times$Enforcer Local-LLM and Safeguard Evaluation:} A 630-run, five-seed current-turn (with scripted history) benchmark on local 3B and 30B open-weight models using a \mcMutTestsPassed\ mutation-tested rule-based semantic audit and \mcAdjCount-turn automated cross-model blinded adjudication, separating prompt-only wire gains from deterministic enforcer closure while exposing empirical privacy-truthfulness failures.
 \end{enumerate}
 
-Guided by these axes, we engineered \textbf{MindChan} on the M5Stack StackChan (\texttt{SKU:K151}, CoreS3 base), separating a deterministic ESP32-S3 \emph{body plant} from an asynchronous companion \emph{cognitive host}. Relative to a purely interaction-design treatment, this archival paper contributes: (i) the complete mathematical formalization of MindChan's coupled PAD, dominance, 24-scalar arbitration, 20-D analytic geometry, and 8-D phase-integrated kinematics system; (ii) zero-trust forensic verification and deterministic CPU ablations (\texttt{results/mindchan\_forensic\_verified.json}) uncovering and fixing quantitative defects in dominance reachability, straight-mouth asymmetry, squared geometric collapse, RGB565 Bayer dithering, and expectation hold-release accounting; (iii) a \emph{Dual-Frontier In-Silico Host-Dialogue Stress Test} (\texttt{gpt-6.3-astra} and \texttt{DeepSeek-V4-Pro}, 240 live turns piped verbatim through our firmware/bridge state machines) paired with a strictly non-biological \emph{Simulated-Human Silicon-Persona Within-Subject HRI Pre-Validation} (\texttt{gpt-6.3-astra}, $N=36$ heterogeneous personas $\times$ 4 Williams Latin-Square conditions = 144 blinded sessions, \texttt{results/\allowbreak silicon\_persona\_\allowbreak n36\_hri\_\allowbreak verified.json}); and (iv) a protocol-level comparison against a companion ESP-IDF persistent WebSocket/MCP firmware stack, a verification-driven engineering discipline, and a turnkey Phase-2 physical biological HRI kit (\texttt{human\_hri\_kit/}).
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{../figures/jour_fig1_system_architecture.pdf}
+\caption{Split edge-host closed-loop architecture separating the ESP32-S3 real-time reflex core (static-SRAM dirty-band renderer, 5-level expression arbitration, 6.0~s expectation loop, offline-specified autonomy-mute gate, and clamped 2-DOF servo/audio drivers) from the local Ollama host and deterministic runtime enforcer across the stratified \texttt{m2.4} UDP command plane (36 \texttt{run}, 8 \texttt{inject}, 17 \texttt{probe} stems).}
+\label{fig:arch}
+\end{figure*}
 
-\noindent\textbf{Strict Evidence Boundary.} Every hardware measurement, memory footprint, acoustic/vision trace, deterministic ablation (\texttt{results/mindchan\_\allowbreak forensic\_verified.json}), dual-frontier host stress test (\texttt{results/mindchan\_\allowbreak dual\_frontier\_\allowbreak stress\_test.json}), and simulated-human silicon-persona pre-validation (\texttt{results/silicon\_\allowbreak persona\_n36\_hri\_verified.json}) is traced directly to executable scripts and verified firmware/bridge code. Both LLM-based studies are strictly \emph{non-biological in-silico pre-validations}, NOT physical-robot biological human lab participants. Zero physical biological human-subject lab trials have been executed to date; the blank biological IRB template (\texttt{human\_hri\_kit/hri\_study\_template.csv}) and Phase-2 protocol remain strictly separated in Appendix~\ref{app:irb}.
-
-\section{Related Work}
+\section{Related Work and Evidence Governance}
 \label{sec:related}
 
-\subsection{Homeostatic Companion Architectures and Long-Term Decay}
-Breazeal's Kismet~\cite{breazeal2002designing,breazeal2003emotion} introduced closed-loop coupling among perceptual attention, homeostatic drives, and motor expression to sustain proto-social exchange. Comprehensive HRI taxonomies~\cite{fong2003survey,dautenhahn2007socially,paiva2017empathy} and multi-week home deployments~\cite{kidd2008robots,leite2013social,belpaeme2018social} subsequently established that scripted behaviors lose engagement once users infer their finite state transitions. MindChan brings closed-loop homeostatic control onto a 240\,MHz MCU, replacing finite scripts with coupled continuous differential dynamics and persisted relational state.
+\textbf{Rendered Robot Faces and Expressive Motion.} Classical character animation principles~\cite{lasseter1987principles} inspired continuous robotic animation engines~\cite{vanbreemen2004animation,ribeiro2012illusion} and design-space surveys of screen-based robot faces~\cite{kalegina2018characterizing,bennett2014deriving,song2017expressing}. Recent physical co-expression systems predict human smiles in real time using neural actuators~\cite{hu2024coexpression}, while transformer vision models advance affective recognition for HRI~\cite{safavi2025facial}. Our work targets the complementary ultra-low-memory embedded regime (512~KB SRAM, no GPU) where analytic geometry, ordered halftoning~\cite{ulichney1987digital}, and deterministic dirty-band scheduling must coexist with full-duplex audio and serial servos.
 
-\subsection{Minimalist Robot Faces and Embedded Animation}
-Classical animation principles (anticipation, follow-through, squash-and-stretch, and overlapping action~\cite{lasseter1987principles}) were formalized for interactive robots by van Breemen~\cite{vanbreemen2004animation}, Ribeiro and Paiva~\cite{ribeiro2012illusion}, and Hoffman and Ju~\cite{hoffman2014designing}. Design-space analyses of rendered robot faces~\cite{kalegina2018characterizing} and minimal feature sets~\cite{bennett2014deriving} confirm that eye aperture, eyelid occlusion, and mouth curvature carry primary affective signal, whereas appearance-constrained robots compensate via timing, sound, and restrained light~\cite{song2017expressing}. Unlike GPU avatars or sprite decks, MindChan rasterizes analytic anti-aliased primitives directly into static internal SRAM with ordered halftoning~\cite{ulichney1987digital}, guaranteeing sub-20\,ms frames and zero sprite seams.
+\textbf{Dimensional Affect, Turn-Taking, and Expectations.} Affective architectures map between dimensional Pleasure--Arousal--Dominance (PAD) coordinates~\cite{russell1980circumplex,mehrabian1996pleasure,picard1997affective,scherer2009dynamic} and discrete Facial Action Coding System (FACS) units~\cite{ekman1978facs}. Predictive processing~\cite{friston2010free,pezzulo2015active} and interpersonal expectancy theory~\cite{burgoon1993interpersonal} motivate maintaining an explicit post-turn expectation state across natural conversational turn gaps~\cite{stivers2009universals,skantze2021turn}. Rather than assuming human benefit a priori or conflating a waiting pose with expectation state updates, we isolate \texttt{C2b} (timer-only waiting pose) from \texttt{C3} (contingent expectation ODE).
 
-\subsection{Dimensional Affect, Turn-Taking, and Non-Deceptive Ethics}
-Computational affect builds on Russell's circumplex~\cite{russell1980circumplex,posner2005circumplex}, Mehrabian's PAD model~\cite{mehrabian1996pleasure}, Scherer's component process dynamics~\cite{scherer2009dynamic}, and Ekman and Friesen's Facial Action Coding System (FACS)~\cite{ekman1978facs,picard1997affective}. Cross-linguistic conversation exhibits $\sim$200\,ms inter-turn gaps~\cite{stivers2009universals,levinson2016turn}, regulated by gaze footing and multimodal fluency~\cite{mutlu2009footing,admoni2017social,hoffman2019evaluating,skantze2021turn}. Predictive-processing accounts~\cite{friston2010free,clark2013whatever,pezzulo2015active}, Expectancy Violations Theory~\cite{burgoon1993interpersonal}, and mutual-understanding HRI frameworks~\cite{sciutti2018humanizing} show that agents are read through their anticipation of partner actions. At the same time, ethical analyses~\cite{turkle2007authenticity,sharkey2012granny} warn against opaque emotional deception, a risk MindChan mitigates via live 10\,Hz state inspectability, explicit refusal of missing-anatomy gestures, and local-only data processing.
+\textbf{LLM-Driven HRI, Grounding, and Safety.} Recent HRI systems use LLMs for longitudinal well-being coaching~\cite{spitale2025vita}, multi-modal coordination~\cite{wang2024lami}, and trust calibration~\cite{zahedi2025trust}. Concurrent methodological critiques warn against conflating LLM fluency with embodied capability, emphasize transparent reporting~\cite{kim2024understanding,williams2024scarecrows,matuszek2026reporting}, map multidimensional foundation-model risks~\cite{wang2026anticipating}, and caution against substituting synthetic personas for human studies~\cite{pang2025llmification}. We operationalize these principles through an explicit four-tier evidence boundary (Table~\ref{tab:evidence}) and executable contract/safeguard tests.
 
-\section{Closed-Loop Edge--Host System Architecture}
+\begin{table}[t]
+\centering
+\caption{Strict Four-Tier Evidence Boundary Maintained Throughout This Paper}
+\label{tab:evidence}
+\scriptsize
+\setlength{\tabcolsep}{3.4pt}
+\begin{tabularx}{\columnwidth}{@{}l X l@{}}
+\toprule
+\textbf{Tier} & \textbf{Scope and Verification Mechanism} & \textbf{Executable Offline?} \\
+\midrule
+\textbf{T1} & Deterministic source parsing (12 snapshot files including \texttt{audio\_duplex.h}), 14-pair RGB565 rendering baseline, 4-method dithering, and ODE ablations. & Yes (\texttt{--verify}) \\
+\textbf{T2} & Five-condition controller ablation (\texttt{C0}--\texttt{C3}, incl.\ \texttt{C2b} waiting-pose counterfactual, 60 trajectories) and 3-way dominance audit over 240 archived turns. & Yes (\texttt{--verify}) \\
+\textbf{T3} & 630-run multi-seed $2\times 2$ local-LLM host (3B, 30B) and safeguard suite with immutable raw logs, \mcMutTestsPassed\ mutation tests, and \mcAdjCount-turn cross-model audit. & Yes (\texttt{--verify}) \\
+\textbf{T4} & Single-unit ESP32-S3 hardware bring-up case study documented in engineering logs (not multi-unit raw trace corpora). & Documented only \\
+\midrule
+\multicolumn{3}{@{}p{\columnwidth}@{}}{\textit{Excluded / Deferred:} Zero biological human-subject studies have been run. Prior synthetic persona ratings are excluded from headline claims; autonomy-mute checks are offline controller-model specifications awaiting firmware/HIL verification.} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Hardware Architecture and Affective Dynamics}
 \label{sec:arch}
 
-\begin{figure*}[t]
-  \centering
-  \includegraphics[width=\textwidth]{../figures/jour_fig1_kinematics_architecture.pdf}
-  \caption{MindChan closed-loop control and kinematics signal-flow architecture verified across \texttt{MindChan} and \texttt{mindchan-core}. Left: deterministic 6\,ms ESP32-S3 edge plant executing sensor front-ends, multi-timescale PAD/Expectation dynamics $\mathbf{u}(t)$, 24-scalar projection $\mathbf{v}(t)$, single-exit five-level arbitration $\mathcal{A}(\mathbf{s})$, static-SRAM analytic rasterization $\mathbf{e}(t)\in\mathbb{R}^{20}$ (69.16\,KiB), and hard-clamped kinematics $\mathbf{b}(t)\in\mathbb{R}^{8}$. Center: asymmetric \texttt{m2.4} UDP transport separating polled state, idempotent commands, 3-sink LRU events, and unacknowledged audio streams. Right: offline host cognitive layer executing local 4B dialogue/appraisal, dominance reconstruction, lexical-gated episodic memory, and an audited MindOS embodied bridge.}
-  \label{fig:arch}
-\end{figure*}
+\subsection{Target Platform and Real-Time Scheduling}
+The physical hardware is a compact desktop head built on an M5Stack StackChan CoreS3 module: dual-core ESP32-S3 (240~MHz, 16~MB flash, 8~MB PSRAM, 512~KB internal SRAM), a 320$\times$240 16-bit RGB565 IPS panel, two \texttt{SCS0009} serial bus servos on UART1 (1~Mbps, 0.3125$^\circ$/step, yaw clamp $\pm 820$, hard pitch safety clamp $[50, 850]$ raw units on every code path, minimum inter-command write gap $k_{\mathrm{servo}} = 40$~ms), a \texttt{Si12T} three-zone capacitive touch controller (raised from \texttt{RTC=2} [4 cycles] to \texttt{setResponseCycles(6)} [8 cycles] with boot recalibration), a \texttt{GC0308} DVP camera polled at 10~Hz (100~ms), and an \texttt{ES7210}/\texttt{AW88298} codec pair driven over a single unified 24~kHz full-duplex I2S channel (\texttt{64 ms} analysis blocks verified directly in \texttt{audio\_duplex.h} and \texttt{ear.h}). The firmware loop ticks every 6~ms, renders behind a 26~ms frame gate ($\approx 38$~fps ceiling), updates LEDs and UDP state telemetry at 10~Hz, and polls battery voltage (\texttt{INA226}, 3.50--4.15~V linear mapping) every 2~s.
 
-Figure~\ref{fig:arch} presents MindChan's end-to-end closed-loop architecture. Separating a deterministic microcontroller \emph{plant} from an asynchronous companion \emph{cognitive host} prevents 200--820\,ms local LLM inference from stalling sub-100\,ms sensorimotor reflexes, lip synchronization, or mechanical safety guards.
+\subsection{Continuous Affective ODE and Coordinate Definitions}
+On-device affective state tracks pleasure $p \in [-1, 1]$, device arousal $a_{\mathrm{dev}} \in [0, 1]$, loneliness $l \in [0, 1]$, persistent relational bond $b \in [0, 1]$ (saved in ESP32 NVS flash), and slowly decaying mood biases $m_p \in [-0.45, 0.45]$ ($\tau_p = 150$~s) and $m_a$ ($\tau_a = 70$~s). Baseline targets combine energy $e \in [0, 1]$ and bounded random-walk mood terms $w_p \in [-0.25, 0.25]$ and $w_a \in [-0.12, 0.12]$ (updated every 4~s) with explicit range clamping:
+\begin{align}
+p_{\mathrm{base}} &= \mathrm{clip}\bigl(0.10 + 0.10\,e + w_p + m_p,\,-1,\,1\bigr), \\
+a_{\mathrm{base}} &= \mathrm{clip}\bigl(0.10 + 0.25\,e + w_a + m_a,\,0,\,1\bigr),
+\end{align}
+toward which $(p, a_{\mathrm{dev}})$ decay exponentially with half-life $t_{1/2} = 210$~s. Because the upstream Nonverbal Expression Module (NEM) expects centered arousal $a_{\mathrm{NEM}} \in [-1, 1]$, the host bridge applies an explicit affine coordinate transform:
+\begin{equation}
+a_{\mathrm{NEM}} = \mathrm{clip}\bigl((a_{\mathrm{dev}} - 0.09)\cdot 2.0,\,-1,\,1\bigr) \in [-0.18, 1.00].
+\end{equation}
+Because device firmware lacks an autonomous dominance driver ($d \equiv 0$), the bridge defines an auditable simulated relational dominance proxy from observable relational and gaze-aversion scalars (approach $r \in [0,1]$, avert $v \in [0,1]$):
+\begin{equation}
+\label{eq:dom}
+d_{\mathrm{tel}} = \mathrm{clip}\bigl(0.45\,b - 0.55\,l + 0.25\,r - 0.18\,v,\,-1,\,1\bigr),
+\end{equation}
+which spans $[-0.73, 0.70]$ over unit inputs. We test both the reachability gains and the acute-interaction failure modes of~\eqref{eq:dom} in Section~\ref{sec:eval_dom}.
 
-\subsection{BSP-Verified Hardware Substrate and Safety Invariants}
-All peripheral assignments were audited directly from board-support-package code (\texttt{StackChan-BSP}, \texttt{M5Unified}, \texttt{M5GFX}) and validated on physical CoreS3 units (\texttt{docs/01-hardware-notes.md}):
+\subsection{Five-Level Expression Arbitration and 6.0~s Expectation Loop}
+To prevent conflicting animation writes and positive-feedback lock-in, firmware arbitration evaluates five strictly ordered priority tiers on every tick: (1) direct FACS \texttt{face:} overrides, (2) 4 hard somatic pulses (\texttt{startle\_now}, \texttt{body\_pain}, \texttt{fear}, \texttt{body\_dizzy}), (3) the \texttt{perform} slot (\texttt{emo:}/\texttt{say:}, marked \texttt{asExperience=false} so dialogue performances do not drift persistent NVS \texttt{moodBiasP}), (4) soft event pulses, and (5) 20 continuous affective families (80 intensity slots total across 24 families) plus 10 L2 semantic intent acts (\texttt{kActMotion}).
+
+Upon speech handover (\texttt{Speaking} $\to$ \texttt{Idle}) or self-initiated attention seeking (85\% arming probability), the controller arms a prospective expectation window $W_{\mathrm{exp}} = 6.0$~s while holding an attentive waiting pose rather than snapping to idle neutral. Human reciprocation within $W_{\mathrm{exp}}$ triggers \texttt{expect\_hit} ($l \leftarrow 0.35\,l$, $b \leftarrow \min(1, b+0.020)$, eye-widen impulse \texttt{kickW=0.80}, blush pulse $\ge 0.45$). Expiration triggers \texttt{expect\_miss} ($l \leftarrow \min(1, l+0.16)$, $m_p \leftarrow \max(-0.45, m_p-0.05)$, a 6.0~s decay hold \texttt{lonHoldUntil} that explicitly advances \texttt{lastLonMs} to prevent backlog wipeout upon release, and a throttled non-verbal \texttt{SIGH} with a 20~s minimum gap). Loneliness decays at $0.075/\text{s}$ when attended (\texttt{lastHumanMs < 15 s} or \texttt{lastAttendMs < 8 s}, excluding raw room mic noise) and $0.0026/\text{s}$ when alone. Alone initiative uses a unified adaptive span:
+\begin{equation}
+\label{eq:span}
+S_{\mathrm{seek}} = \mathrm{clip}\bigl(34 - 0.038(t_{\mathrm{al}} - \theta_l),\,25,\,34\bigr)(1 - 0.30\,l)\;\text{s},
+\end{equation}
+where $\theta_l = 36 - 18\,l$~s is the loneliness-modulated alone threshold. To protect user autonomy against unwanted social pressure~\cite{sharkey2012granny,wang2026anticipating}, our controller design specifies a boolean mute gate (\texttt{initiative\_muted}) that short-circuits self-initiated seeks and sighs prior to state mutation; in this paper, this gate is verified strictly as an offline controller-model specification rather than an executed hardware-in-the-loop (HIL) firmware test.
+
+\section{Parametric Rendering and Morphological Contracts}
+\label{sec:render_contract}
+
+\subsection{Static-SRAM Dirty Bands and Continuous Geometry}
+Allocating a full 320$\times$240 RGB565 frame buffer requires 153,600~B (150.00~KiB). Instead, the firmware allocates three static internal-SRAM dirty bands via \texttt{setBuffer()} (bypassing DMA heap fragmentation): left eye ($96\times 166 = 15,936$~px, 31,872~B), right eye ($96\times 166 = 15,936$~px, 31,872~B), and mouth ($68\times 52 = 3,536$~px, 7,072~B). Total active footprint is 35,408~px (\textbf{\mcDirtyBandKiB~KiB}, 46.10\% of screen area), cutting SPI pixel traffic by \textbf{\mcDirtyBandTrafficCutPct\%} while leaving 203,416~B (198.65~KiB) free internal heap and 8,381,300~B (7.99~MiB) free PSRAM at boot.
+
+All 71 expression presets (\texttt{kAtlasN=71}) live in a compact 92~B/entry struct (22 floats + 1 glyph enum; 20 active continuous parameters, with \texttt{grille} and \texttt{mshift} unused at 0/71), partitioned into five mutually exclusive classes verified by disjointness invariants: 35 lens-only, 19 lens+physiology, 11 smile arcs, 3 droop arcs, and 3 glyphs (\texttt{GL\_X}: 2, \texttt{GL\_ZZ}: 1). Four geometric rules eliminate artifacts without sprite bitmaps:
+\begin{enumerate}
+\item \textbf{Quadratic Lens-to-Arc Collapse:} During lens-to-arc transitions, eye lens height scales by $k_2 = (1 - \mathrm{arc})^2$ rather than linear $(1-\mathrm{arc})$ or pixel alpha cross-fading, collapsing the lens silhouette before the quadratic B\'ezier smile arc thickens.
+\item \textbf{Three-Tier Asymmetric Easing:} Every parameter follows $v \leftarrow v + (v^* - v)(1 - e^{-\Delta t / \tau})$ with distinct time constants: eye geometry fast ($\tau_F = 0.13$~s, $t_{90} = 0.299$~s), mouth medium ($\tau_M = 0.19$~s, $t_{90} = 0.437$~s), and physiological overlays (\texttt{blush}, \texttt{sweat}, \texttt{tear}, \texttt{pale}) slow ($\tau_S = 0.85$~s, $t_{90} = 1.957$~s, $6.54\times$ slower than eyes).
+\item \textbf{Curvature-Discounted Mouth Asymmetry:} To prevent diagonal straight-line slants on the 7/14 presets with $\mathrm{masym} > 0$ and $\mathrm{mcurve} = 0$ (\texttt{contemptuous}, \texttt{disgusted}, \texttt{bewildered}, \texttt{skeptical}, \texttt{awkward}, \texttt{sarcastic}, \texttt{in\_pain}), vertical endpoint offset is scaled by $\mathrm{bend} = \mathrm{clip}(|\mathrm{mcurve}|/8, 0, 1)$ at amplitude 3.5~px.
+\item \textbf{Proportional $4\times 4$ Bayer RGB565 Dithering and Phase Integration:} Cheek blush uses squared normalized elliptical radius $d = (\Delta x/r_x)^2 + (\Delta y/r_y)^2$ ($r_x=46, r_y=30$), radial falloff $f(d) = (1-d)^{1.8}$, peak alpha 0.30, and proportional jitter $\Delta\alpha = (B_{4\times 4}/16 - 0.5)\cdot 0.085\,f(d)$ to trade modest interior RMSE for reduced outer-margin speckle. Breathing oscillation integrates phase incrementally ($\phi \leftarrow \phi + 2\pi f\,\Delta t$) to eliminate discontinuities during frequency shifts.
+\end{enumerate}
+
+\subsection{Morphological Honesty and Stratified Wire Plane}
+To prevent an LLM host or upstream affective module from issuing silently dropped limb actions or unsafe state-injection packets, the host bridge enforces three deterministic contracts verified directly from source snapshots:
 \begin{itemize}
-  \item \textbf{MCU \& Memory:} M5Stack StackChan (\texttt{SKU:K151}), ESP32-S3 QFN56 v0.2, dual Xtensa LX7 at 240\,MHz, 16\,MiB flash, 8\,MiB PSRAM, 512\,KiB internal SRAM.
-  \item \textbf{Display:} $320\times240$ 16-bit RGB565 IPS panel, natively landscape; boot firmware dynamically checks \texttt{width() < height()} rather than hardcoding rotation indices, preventing $90^\circ$ inversion across hardware batches.
-  \item \textbf{Actuation \& Safety Clamps:} Two \texttt{SCS0009} serial bus servos on UART1 at 1\,Mbps (TX=GPIO6, RX=GPIO7); yaw ID1 zero 460 (hardware $\pm1280$, firmware clamp $\pm820$), pitch ID2 zero 620, resolution $0.3125^\circ/\text{step}$. Every control path (command handler, gaze controller, idle wanderer, and benchmark) enforces the hardware-protection invariant $\mathrm{pitch} \in [50, 850]$ raw units and a minimum write spacing $\Delta t \ge 40\,\text{ms}$ (\texttt{kServoMinGapMs}) with a 6-unit deadband.
-  \item \textbf{Sensing \& Auxiliaries:} \texttt{PY32L020} IO expander (\texttt{0x6F}) controlling servo \texttt{VM\_EN} (pin 0) and 12 \texttt{WS2812C} LEDs (pin 13); 3-zone \texttt{Si12T} capacitive touch IC (\texttt{0x68}, response cycles raised from 2 to 6 plus boot recalibration); \texttt{BMI270} IMU (\texttt{M5.Imu.begin()}); \texttt{INA226} battery monitor (\texttt{0x41}, mapped linearly $3.50\text{--}4.15\,\text{V}\to[0,1]$, low-battery threshold $<3.60\,\text{V}$); \texttt{ST25R3916} NFC (\texttt{0x50}); \texttt{GC0308} DVP camera (20\,MHz XCLK, reusing I2C port 1); and shared-I2S \texttt{ES7210} microphone ADC / \texttt{AW88298} amplifier (BCLK 34, WS 33, DOUT 13, DIN 14, MCLK 0).
+\item \textbf{Honest-33 Body Router (\texttt{body.py}):} Accounts for 33/33 upstream body actions with zero silent drops: 15 direct 2-DOF actions (45.45\%), 6 explicitly documented degraded 2-DOF proxies (18.18\%), 7 facial-AU redirects (21.21\%), and 5 explicitly refused unexpressible limb actions (\texttt{chin\_touch}, \texttt{open\_gesture}, \texttt{hand\_gesture\_stop}, \texttt{hand\_gesture\_wave}, \texttt{hand\_gesture\_open}; 15.15\%) logged as explicit refusals.
+\item \textbf{FACS Clamp Intersection (\texttt{facs.py}):} Maps 17 Action Units (9 direct, 8 degraded/firmware-delegated including \texttt{AU45}) onto 20 continuous facial parameters clamped to the intersection of nominal spans and firmware bounds (\texttt{LIMIT $\cap$ FW}).
+\item \textbf{Stratified \texttt{m2.4} UDP Plane (\texttt{cmdmap.py}):} Partitions all 61 command stems into 36 production \texttt{run} commands, 8 test-only \texttt{inject} commands (\texttt{bond}, \texttt{bootnow}, \texttt{lon}, \texttt{mbp}, \texttt{pad}, \texttt{rst}, \texttt{sess}, \texttt{sim} strictly forbidden in production hosts), and 17 read-only \texttt{probe} commands. Invalid expressions follow the hold-previous-expression fallback rule rather than snapping to \texttt{neutral}.
 \end{itemize}
 
-\section{Formal Affect-to-Geometry-to-Kinematics Model}
-\label{sec:math}
+\section{Deterministic Engineering and Ablation Results}
+\label{sec:eval_dom}
 
-MindChan formulates affective embodiment as a multi-timescale dynamical system coupling internal PAD state $\mathbf{u}(t)$, 24-scalar projection $\mathbf{v}(t)$, single-exit target selection $\mathcal{A}(\mathbf{s})$, continuous facial geometry $\mathbf{e}(t) \in \mathbb{R}^{20}$, and embodied kinematics $\mathbf{b}(t) \in \mathbb{R}^{8}$. Table~\ref{tab:notation} summarizes all primary dynamical symbols and verified firmware ranges.
+All numbers in this section are auto-injected via LaTeX macros generated directly from \texttt{run\_\allowbreak mindchan\_\allowbreak forensic\_\allowbreak audit.py} (Tier~T1) and \texttt{run\_\allowbreak isolated\_\allowbreak controller\_\allowbreak ablation.py} (Tier~T2) against our SHA-256-verified 12-file snapshot of commit \texttt{0fd541e}.
 
-\begin{table}[t]
-\centering
-\caption{Primary Dynamical Notation and Verified State Domains.}
-\label{tab:notation}
-\scriptsize
-\setlength{\tabcolsep}{3.0pt}
-\begin{tabularx}{\columnwidth}{@{}lcX@{}}
-\toprule
-\textbf{Symbol} & \textbf{Domain} & \textbf{Physical / Behavioral Definition} \\
-\midrule
-$\mathbf{u}(t)=[p,a,d]^\top$ & $[-1,1]\times[0,1]\times[-1,1]$ & On-device PAD vector ($T_{1/2}=210\,\text{s}$; host-reconstructed $d$) \\
-$(m_p, m_a),\,(\mu_p, \mu_a)$ & $[-.25,.25],\,[-.45,.45]$ & 4\,s stochastic mood walk \& minute-scale bias ($\tau_P=150\,\text{s}$, $\tau_A=70\,\text{s}$) \\
-$\mathbf{v}(t)$ & $[0, 1]^{24}$ & 5\,Hz bounded emotion scalars driving 24 priority families (80 slots) \\
-$\mathbf{e}(t)$ & $\mathbb{R}^{20}$ & Continuous facial geometry \& physiology (Table~\ref{tab:params20}) \\
-$\mathbf{b}(t)$ & $\mathbb{R}^{8}$ & Body envelope (\texttt{amp, hz, lean, trem, gx, gy, glow, spd}) \\
-$\tau_F,\tau_M,\tau_S$ & $0.13,\,0.19,\,0.85\,\text{s}$ & Three-tier exponential smoothing constants (eye, mouth, physio) \\
-$k_S,\,k_W$ & $[0, 1]$ & Un-eased startle ($\tau=0.16\,\text{s}$) \& widening ($\tau=0.24\,\text{s}$) impulses \\
-$\mathrm{lon},\,\mathrm{bond}$ & $[0, 1]^2$ & Loneliness (6\,s hold) \& NVS-persisted relational bond (20\,s save) \\
-$\phi(t)$ & $[0, 2\pi)$ & Incrementally integrated breathing phase ($\Delta\phi = 2\pi f_{\mathrm{eff}}\Delta t$) \\
-\bottomrule
-\end{tabularx}
-\end{table}
-
-\subsection{Continuous PAD Relaxation and Dominance Ablation}
-Let $\mathbf{u}(t) = [p(t), a(t), d(t)]^\top \in [-1,1]\times[0,1]\times[-1,1]$ denote the on-device PAD coordinate (\texttt{mindchan.ino:1075--1105}). Given normalized battery energy $E(t) \in [0, 1]$, a slow autoregressive mood walk $(m_p, m_a)$ updates every 4\,s:
-\begin{align}
-  m_p &\leftarrow \mathrm{clamp}_{[-0.25, 0.25]}\!\left(0.94\,m_p + 0.06\,\xi_p\right), \\
-  m_a &\leftarrow \mathrm{clamp}_{[-0.12, 0.12]}\!\left(0.94\,m_a + 0.06\,\xi_a\right),
-\end{align}
-with $\xi_p, \xi_a \sim \mathcal{U}[-1, 1]$. Minute-scale affective memory biases $(\mu_p, \mu_a)$ decay asymmetrically ($\tau_P = 150\,\text{s}$, $\tau_A = 70\,\text{s}$), while $(p, a)$ relax toward $(p_0, a_0) = (0.10 + 0.10E + m_p + \mu_p,\; 0.10 + 0.25E + m_a + \mu_a)$ with half-life $T_{1/2} = 210\,\text{s}$:
-\begin{equation}
-  p(t+\Delta t) = p_0 + \bigl(p(t) - p_0\bigr)\exp\!\left(-\frac{\ln 2}{210}\Delta t\right),
-  \label{eq:pad_decay}
-\end{equation}
-and identically for $a(t)$.
-
-Zero-trust forensic inspection of firmware line 1096 and the vendored MindOS Nonverbal Expression Module (\texttt{nonverbal\_expression.py:78--135}) uncovered a critical structural degeneracy: firmware decays $d(t)$ toward zero with no driving term ($d \equiv 0$). Across the 11 upstream MindOS emotion regions, \emph{five} distinct affect classes depend explicitly on nonzero dominance: \texttt{fear} ($d < -0.2$), \texttt{anxiety} ($d < 0.0$), \texttt{anger} ($d > 0.0$), \texttt{disgust} ($d > 0.1$), and \texttt{contempt} ($d > 0.4$). Under $d \equiv 0$, all five classes are mathematically unreachable.
-
-To eliminate this blind spot without introducing opaque heuristics, the host bridge (\texttt{bridge/mindos.py:78,241--243}) defines an auditable dominance readout whenever device $|d_{\mathrm{dev}}| \le 0.02$:
-\begin{equation}
-  d = \mathrm{clamp}_{[-1,1]}\!\bigl(0.45\,\mathrm{bond} - 0.55\,\mathrm{lon} + 0.25\,\mathrm{apr} - 0.18\,\mathrm{av}\bigr),
-  \label{eq:dominance}
-\end{equation}
-anchoring dominance in persisted relational security (\texttt{bond}), accumulated neglect (\texttt{lon}), physical approach (\texttt{apr}), and gaze aversion (\texttt{av}), spanning $d \in [-0.73, +0.70]$ over $[0,1]^4$. As quantified in our 20,000-state deterministic Monte Carlo ablation (\texttt{results/mindchan\_forensic\_verified.json}, Fig.~\ref{fig:ablation}(a)), $d \equiv 0$ leaves only 6/11 MindOS classes reachable and forces 41.19\% of states into fallback \texttt{neutral}. Enabling (\ref{eq:dominance}) restores \textbf{11/11 (100\%)} class reachability, recovering \texttt{anxiety} (9.47\%), \texttt{anger} (8.87\%), \texttt{fear} (3.88\%), \texttt{disgust} (2.15\%), and \texttt{contempt} (0.14\%), while cutting fallback \texttt{neutral} from 41.19\% to 16.68\%. Table~\ref{tab:nem11} verifies all 11 canonical PAD probes routed end-to-end through \texttt{pad\_to\_facs} and \texttt{au\_to\_expr}: host-side \texttt{LIMIT} $\cap$ \texttt{FW} clamping guarantees zero firmware boundary violations (compared to 4/11 mismatches without intersection).
-
-\begin{table}[t]
-\centering
-\caption{End-to-End Verification of All 11 Canonical MindOS NEM States (\texttt{mindos.py} $\to$ \texttt{facs.py}, 0 Firmware Clamp Violations).}
-\label{tab:nem11}
-\scriptsize
-\setlength{\tabcolsep}{2.4pt}
-\begin{tabularx}{\columnwidth}{@{}lcccccccr@{}}
-\toprule
-\textbf{Class} & $P$ & $A$ & $D$ & \texttt{mcurve} & $h_u$ & \texttt{lid} & \texttt{arc} & \texttt{pale}/\texttt{bl} \\
-\midrule
-\texttt{joy} & $+.55$ & $+.92$ & $+.53$ & $+10.10$ & 46.0 & .00 & .71 & .00/.06 \\
-\texttt{content} & $+.40$ & $+.05$ & $+.20$ & $+1.94$ & 46.0 & .00 & .32 & .00/.10 \\
-\texttt{surprise} & $+.05$ & $+.80$ & $.00$ & $-1.23$ & 60.0 & .00 & .00 & .00/.00 \\
-\texttt{fear}\textsuperscript{$\star$} & $-.55$ & $+.72$ & $-.21$ & $-1.72$ & 59.3 & .07 & .00 & .33/.00 \\
-\texttt{anger}\textsuperscript{$\star$} & $-.55$ & $+.65$ & $+.35$ & $0.00$ & 46.7 & .18 & .00 & .33/.00 \\
-\texttt{sadness} & $-.45$ & $-.06$ & $-.10$ & $-3.02$ & 45.2 & .15 & .00 & .27/.00 \\
-\texttt{disgust}\textsuperscript{$\star$} & $-.55$ & $+.15$ & $+.25$ & $-4.39$ & 46.0 & .00 & .00 & .33/.00 \\
-\texttt{contempt}\textsuperscript{$\star$} & $-.35$ & $+.10$ & $+.55$ & $+3.99$ & 46.0 & .00 & .00 & .21/.00 \\
-\texttt{anxiety}\textsuperscript{$\star$} & $-.40$ & $+.52$ & $-.15$ & $-0.65$ & 46.2 & .06 & .00 & .24/.00 \\
-\texttt{thinking} & $.00$ & $-.05$ & $.00$ & $0.00$ & 45.7 & .01 & .00 & .00/.00 \\
-\texttt{neutral} & $.00$ & $+.15$ & $.00$ & $0.00$ & 46.0 & .00 & .00 & .00/.00 \\
-\bottomrule
-\multicolumn{9}{@{}p{\columnwidth}@{}}{\scriptsize \textsuperscript{$\star$}Five classes unreachable when firmware $d \equiv 0$; all restored by (\ref{eq:dominance}).}
-\end{tabularx}
-\end{table}
+\subsection{Dominance Recovery, Canonical Probes, and Clamp Matrix}
+Across 5 independent random seeds ($N = 20,000$ states/seed over $p \in [-0.95, 0.95]$, $a_{\mathrm{dev}} \in [0, 0.65]$), fixing $d \equiv 0$ leaves \textbf{5 of 11} NEM emotion classes algebraically unreachable (\texttt{anxiety}, \texttt{anger}, \texttt{fear}, \texttt{disgust}, \texttt{contempt}) and collapses \mcDomUnifDzeroNeutMean\% (SD \mcDomUnifDzeroNeutSD\%) of uniform states to \texttt{neutral} (Fig.~\ref{fig:dom}a). Telemetry reconstruction~\eqref{eq:dom} restores \textbf{11/11} reachable classes across every seed under both uniform sampling (\texttt{neutral} drops to \mcDomUnifDtelNeutMean\% $\pm$ \mcDomUnifDtelNeutSD\%) and a correlated Gaussian-copula telemetry distribution (\texttt{neutral} \mcDomCopDtelNeutMean\% $\pm$ \mcDomCopDtelNeutSD\%, recovering \texttt{anxiety} \mcDomCopAnx\%, \texttt{fear} \mcDomCopFear\%, \texttt{anger} \mcDomCopAnger\%, \texttt{disgust} \mcDomCopDisg\%, \texttt{contempt} \mcDomCopCont\%).
 
 \begin{figure*}[t]
-  \centering
-  \includegraphics[width=\textwidth]{../figures/jour_fig2_nem_dominance_ablation.pdf}
-  \caption{Forensic verification and dynamical ablations of MindChan's affect and expression spaces (\texttt{results/mindchan\_forensic\_verified.json}). (a)~20,000-state Monte Carlo ablation comparing firmware $d \equiv 0$ (6/11 reachable classes; 41.2\% collapsed to \texttt{neutral}) against auditable dominance reconstruction (\ref{eq:dominance}), restoring all 5 missing MindOS affect categories (11/11 reachable). (b)~Exact programmatic decomposition of all 71 firmware targets in $(\mathrm{mcurve}, h_u)$ space into mutually exclusive geometric classes: 35 lens-only, 19 lens+physio, 11 smile arcs, 3 droop arcs, and 3 glyphs. (c)~Curvature-discounted mouth asymmetry ablation across all 14 presets with $\mathrm{masym} > 0$, eliminating $6.52^\circ\text{--}9.35^\circ$ (mean $7.96^\circ$) crooked slant on all 7 straight-mouth targets (\texttt{mcurve}=0) while preserving curved smirks (mean $3.22^\circ$).}
-  \label{fig:ablation}
+\centering
+\includegraphics[width=\textwidth]{../figures/jour_fig2_dominance_and_clamp_audit.pdf}
+\caption{Dominance and geometric audits (Tiers T1--T2). (a) 5-seed ($20,000$ states/seed) dominance recovery under uniform and correlated-copula distributions ($6/11 \to 11/11$ classes). (b) Isolated mouth-asymmetry ablation separating amplitude reduction ($4.0 \to 3.5$~px) from curvature discounting ($\mcMasymAmpThreeFive^\circ \to \mcMasymDiscStraight^\circ$ on 7 straight mouths while keeping $\mcMasymDiscCurved^\circ$ curved smirks). (c) Three-way dominance audit ($d\equiv 0$, $d_{\mathrm{tel}}$, $d_{\mathrm{LLM}}$) across 240 archived turns exposing \mcThreeWayDisagreeN\ relational-vs.-acute divergences.}
+\label{fig:dom}
 \end{figure*}
 
-\subsection{24-Scalar Projection, 71 Targets, and Single-Exit Arbitration}
-Every 200\,ms (5\,Hz), \texttt{emoTick()} maps sensor, PAD, expectation, and IMU states into 24 bounded scalars $\mathbf{v} \in [0, 1]^{24}$ (\texttt{EMO\_NS = 24}) competing in strict priority order across 24 families totaling 80 intensity slots over 71 named targets (\texttt{atlas\_gen.h}, \texttt{emo\_rules.h}). Exact programmatic parsing resolves all 71 targets into mutually exclusive geometric classes (Fig.~\ref{fig:ablation}(b)): \textbf{35} lens-only targets, \textbf{19} lens-plus-physiology targets, \textbf{11} positive smile-arc targets ($\mathrm{arcc} \in [11, 26]$, five carrying blush/sweat/pale), \textbf{3} negative droop-arc targets (\texttt{bored}, \texttt{tired}, \texttt{resigned}; $\mathrm{arcc} \in [-9, -7]$), and \textbf{3} discrete glyph states (\texttt{GL\_X}: \texttt{dizzy}, \texttt{fainting}; \texttt{GL\_ZZ}: \texttt{sleepy}).
-
-The top four families (\texttt{startle\_now} ($\ge 0.05$, 1 level), \texttt{body\_pain} ($\ge 0.15$, 1 level), \texttt{fear} ($\ge 0.18$, 5 levels), and \texttt{body\_dizzy} ($\ge 0.15$, 3 levels)) carry a \texttt{hard} somatic flag that preempts conversational acting. Chronic variables (\texttt{bond}, \texttt{avertK}) are strictly event-gated rather than level-mapped; level-mapping previously locked \texttt{teasing} (20/69 samples) and \texttt{awkward} (94/94 samples). Host L2 semantic intents (\texttt{ACT\_ask}..\texttt{ACT\_ack}, Table~\ref{tab:acts}) inject intensity $v_{\mathrm{act}} = \mathrm{lo} + \mathrm{lvl}(\mathrm{hi} - \mathrm{lo})$ transiently inside \texttt{emoSelectIntent()} without mutating $\mathbf{v}$.
-
-Each 6\,ms loop resolves the instantaneous target $\mathbf{e}_{\mathrm{tgt}}$ via a single-exit five-level priority arbiter (\texttt{mindchan.ino:2600--2664}):
-\begin{equation}
-  \mathbf{e}_{\mathrm{tgt}} = \begin{cases}
-    \mathbf{e}_{\mathrm{facs}}, & \text{if } \texttt{face:} \text{ direct override active} \\
-    \mathbf{e}_{\mathrm{atlas}}[i_{\mathrm{ev}}], & \text{else if hard somatic pulse active} \\
-    \mathbf{e}_{\mathrm{atlas}}[i_{\mathrm{perf}}], & \text{else if } \texttt{perform} \text{ slot active} \\
-    \mathbf{e}_{\mathrm{atlas}}[i_{\mathrm{ev}}], & \text{else if soft event pulse active} \\
-    \mathbf{e}_{\mathrm{atlas}}[i_{\mathrm{pick}}], & \text{otherwise (\texttt{state} or \texttt{intent}).}
-  \end{cases}
-  \label{eq:five_level}
-\end{equation}
-Two structural invariants guarantee long-horizon stability:
-\begin{enumerate}
-  \item \textbf{Zero State-Branch Feedback:} The \texttt{state/intent} branch never calls \texttt{padFeed()} ($\tau = 1.2\,\text{s}$), preventing a 1.2\,s positive-feedback loop from overpowering the 210\,s PAD half-life and trapping the robot in \texttt{down}/\texttt{grief}.
-  \item \textbf{Experience vs.\ Performance Isolation:} Slot expiration invokes \texttt{settleSlot()} exactly once upon timeout (preventing a 26\,ms \texttt{emo\_end} uplink storm). Somatic/social pulses settle with \texttt{asExperience=true} (updating NVS \texttt{moodBiasP}), whereas theatrical \texttt{perform} commands settle with \texttt{asExperience=false}; prior to this boundary, 20 \texttt{emo:happy:300} dialogue calls saturated \texttt{moodBiasP} at $+0.32$ overnight.
-\end{enumerate}
-
-\subsection{Three-Tier Temporal Easing and Reflex Superposition}
-All 20 active continuous parameters (Table~\ref{tab:params20}) track $\mathbf{e}_{\mathrm{tgt}}$ through three physiologically separated first-order exponential filters:
-\begin{equation}
-  e_j \leftarrow e_j + (e_{\mathrm{tgt}, j} - e_j)\!\left(1 - e^{-\Delta t / \tau_g(j)}\right),
-  \label{eq:three_tier}
-\end{equation}
-with $\tau_F = 0.13\,\text{s}$ ($t_{90} = 0.299\,\text{s}$) for eye geometry, $\tau_M = 0.19\,\text{s}$ ($t_{90} = 0.437\,\text{s}$) for mouth articulation, and $\tau_S = 0.85\,\text{s}$ ($t_{90} = 1.957\,\text{s}$, $6.54\times$ slower than eye motion) for physiological overlays (\texttt{blush}, \texttt{sweat}, \texttt{tear}, \texttt{pale}). Blinking operates asynchronously ($\tau_{\mathrm{close}} = 0.035\,\text{s}$, $\tau_{\mathrm{open}} = 0.080\,\text{s}$, mean interval $5000\,\text{ms}$ scaled by $\times 1.45$ with face present, $\times 0.85$ alone, $\times (1-0.25\,\mathrm{bond})$, 30\% double-blink). Un-eased exponential reflex impulses superpose directly onto $\mathbf{e}_{\mathrm{tgt}}$:
-\begin{align}
-  k_S(t+\Delta t) &= k_S(t)\,e^{-\Delta t / 0.16}, \\
-  k_W(t+\Delta t) &= k_W(t)\,e^{-\Delta t / 0.24}, \\
-  h_u^{\mathrm{tgt}} &\leftarrow \mathrm{clamp}_{[2,80]}\!\left(h_u^{\mathrm{tgt}}(1 - 0.55\,k_S) + 12\,k_W\right), \\
-  h_d^{\mathrm{tgt}} &\leftarrow \mathrm{clamp}_{[2,70]}\!\left(h_d^{\mathrm{tgt}}(1 - 0.45\,k_S) + 8\,k_W\right),
-\end{align}
-with $k_W$ adding $+0.25\,k_W$ to target blush and \texttt{blushPulse} decaying at $\tau = 2.6\,\text{s}$ (blended via $+0.45\,\mathrm{blushPulse}$ in \texttt{applyBloom()}).
+Table~\ref{tab:canon11} lists all 11 canonical PAD probes auto-generated directly from the seeded (\texttt{seed=202612}) execution of \texttt{pad\_to\_facs} and \texttt{au\_to\_expr} (99/99 verified cells). Running matched \texttt{FACS + physio} pipelines with and without \texttt{LIMIT $\cap$ FW} intersection confirms \textbf{0/11} field violations with intersection versus \textbf{3 affected states / 3 field violations} on \texttt{mopen} (violating \texttt{FW[0,1]}) without intersection: \texttt{sadness} \mcClampGainOneSad, \texttt{disgust} \mcClampGainOneDisg, and \texttt{contempt} \mcClampGainOneCont\ at \texttt{gain=1.0}, and \mcClampGainOneTwoFiveSad, \mcClampGainOneTwoFiveDisg, and \mcClampGainOneTwoFiveCont\ at \texttt{gain=1.25}. Across 100 random AU-jitter draws, intersection keeps violations at \textbf{0/1,100}, whereas removing intersection triggers violations on 3--4 states/draw (mean \mcClampMCOneMean) at \texttt{gain=1.0} and 3--5 states/draw (mean \mcClampMCOneTwoFiveMean) at \texttt{gain=1.25}.
 
 \begin{table}[t]
 \centering
-\caption{Complete 20-Parameter Continuous Facial Space (\texttt{atlas\_gen.h} vs.\ \texttt{faceSetField} Clamps).}
-\label{tab:params20}
+\caption{Auto-Generated Canonical 11-Class NEM Verification (\texttt{seed=202612}, 99/99 Cells Verified; $\star$: Unreachable under $d\equiv 0$)}
+\label{tab:canon11}
 \scriptsize
-\setlength{\tabcolsep}{3.0pt}
-\begin{tabularx}{\columnwidth}{@{}llcccr@{}}
+\setlength{\tabcolsep}{3.1pt}
+\begin{tabular}{@{}lrrrrrrrrr@{}}
 \toprule
-\textbf{Field} & \textbf{Group} & \textbf{71-Preset Span} & \textbf{NZ/71} & \textbf{FW Clamp} & $\tau_g$ \\
+\textbf{State} & $p$ & $a_{\mathrm{NEM}}$ & $d$ & \texttt{mcurve} & \texttt{hu} & \texttt{lid} & \texttt{arc} & \texttt{pale/blush} \\
 \midrule
-\texttt{hw} & Eye lens & $[18.0,\, 21.0]$ & 71 & $[8.0,\, 40.0]$ & 0.13\,s \\
-\texttt{hu} & Eye lens & $[14.0,\, 70.0]$ & 71 & $[4.0,\, 90.0]$ & 0.13\,s \\
-\texttt{hd} & Eye lens & $[18.0,\, 56.0]$ & 71 & $[4.0,\, 90.0]$ & 0.13\,s \\
-\texttt{lid} & Eye lens & $[0.00,\, 0.90]$ & 16 & $[0.0,\, 1.0]$ & 0.13\,s \\
-\texttt{tilt} & Eye lens & $[-1.00,\, 0.85]$ & 26 & $[-1.0,\, 1.0]$ & 0.13\,s \\
-\texttt{arc} & Eye arc & $[0.00,\, 1.00]$ & 14 & $[0.0,\, 1.0]$ & 0.13\,s \\
-\texttt{arcc} & Eye arc & $[-9.0,\, 26.0]$ & 14 & $[-12.0,\, 30.0]$ & 0.13\,s \\
-\texttt{arct} & Eye arc & $[9.0,\, 12.0]$ & 71 & $[0.0,\, 20.0]$ & 0.13\,s \\
-\texttt{eyeDx} & Eye pos & $[52.0,\, 62.0]$ & 71 & $[40.0,\, 70.0]$ & 0.13\,s \\
-\texttt{eyeY} & Eye pos & $[-9.0,\, 9.0]$ & 22 & $[-12.0,\, 12.0]$ & 0.13\,s \\
-\texttt{asym} & Eye pos & $[0.00,\, 0.85]$ & 20 & $[0.0,\, 1.0]$ & 0.13\,s \\
-\texttt{mw} & Mouth & $[0.00,\, 1.00]$ & 68 & $[0.2,\, 1.4]$ & 0.19\,s \\
-\texttt{mcurve} & Mouth & $[-10.0,\, 14.0]$ & 34 & $[-14.0,\, 18.0]$ & 0.19\,s \\
-\texttt{mopen} & Mouth & $[0.00,\, 0.72]$ & 20 & $[0.0,\, 1.0]$ & 0.19\,s \\
-\texttt{masym} & Mouth & $[0.00,\, 0.75]$ & 14 & $[0.0,\, 1.0]$ & 0.19\,s \\
-\texttt{mpress} & Mouth & $[0.00,\, 0.90]$ & 8 & $[0.0,\, 1.0]$ & 0.19\,s \\
-\texttt{blush} & Physio & $[0.00,\, 1.00]$ & 10 & $[0.0,\, 1.0]$ & 0.85\,s \\
-\texttt{sweat} & Physio & $[0.00,\, 1.00]$ & 10 & $[0.0,\, 1.0]$ & 0.85\,s \\
-\texttt{tear} & Physio & $[0.00,\, 0.85]$ & 2 & $[0.0,\, 1.0]$ & 0.85\,s \\
-\texttt{pale} & Physio & $[0.00,\, 0.40]$ & 12 & $[0.0,\, 1.0]$ & 0.85\,s \\
+\inputrows{generated_canonical_table.tex}
 \bottomrule
-\multicolumn{6}{@{}p{\columnwidth}@{}}{\scriptsize Unused engine fields (\texttt{grille}, \texttt{mshift}): 0/71 non-zero; omitted from \texttt{face:} packets.}
-\end{tabularx}
+\end{tabular}
 \end{table}
 
-\subsection{Analytic Scanline Primitives, Collapse Law, and RGB565 Dithering}
-Each eye combines a vertical stadium (\emph{lens}) and quadratic B\'ezier \emph{arc} rasterized into static internal-SRAM RGB565 dirty bands without spritesheets. Along scanline $y$ with offset $\Delta y = (y+0.5)-e_{cy}$ inside $[y_{\mathrm{top}}, y_{\mathrm{bot}}]$ ($y_{\mathrm{top}} = e_{cy} - h_u + \mathrm{lid}(h_u+h_d)$), lens half-width is:
-\begin{equation}
-  w(y) = \begin{cases}
-    h_w, & \text{if } d_c(y) \le 0 \\
-    \sqrt{\max\!\left(0,\, h_w^2 - d_c(y)^2\right)}, & \text{if } d_c(y) > 0,
-  \end{cases}
-\end{equation}
-with $d_c(y) = -\Delta y - (h_u - h_w)$ for $\Delta y \le 0$ and $\Delta y - (h_d - h_w)$ otherwise, sheared by $x_c(y) = e_{cx} + 0.45\,m\,\mathrm{tilt}\,(e_{cy} - y)$. Interior runs use 32-bit aligned fills (\texttt{fillSpan}); only endpoints compute sub-pixel coverage (\texttt{spanAA}).
+\textbf{Three-Way Dominance Disambiguation (240 Archived Turns).} Evaluating all three dominance sources on the exact same 240 archived dialogue turns (\texttt{120} GPT-6.3-Astra + \texttt{120} DeepSeek-V4-Pro; Fig.~\ref{fig:dom}c) reveals an important architectural nuance: $d\equiv 0$ reaches only 5/11 classes (\mcThreeWayDzeroNeut\% \texttt{neutral}), simulated relational dominance $d_{\mathrm{tel}}$ reaches 7/11 (\mcThreeWayDtelNeut\% \texttt{neutral}, observed $d_{\mathrm{tel}} \in [\mcThreeWayDtelMin, \mcThreeWayDtelMax]$), and host-supplied $d_{\mathrm{LLM}}$ reaches 8/11 (\mcThreeWayDllmNeut\% \texttt{neutral}, $d_{\mathrm{LLM}} \in [-0.40, +0.85]$). While $d_{\mathrm{tel}}$ and $d_{\mathrm{LLM}}$ agree on \textbf{\mcThreeWayAgreePct\%} (219/240) of turns, \mcThreeWayDisagreeTurnOne/\mcThreeWayDisagreeN\ disagreements occur on Turn~1 when initial bond ($b_0=0.25, l_0=0.05$) keeps $d_{\mathrm{tel}} > 0$ during acute negative-valence prompts (\texttt{anxiety}$\to$\texttt{anger}: 9, \texttt{anxiety}$\to$\texttt{neutral}: 6, \texttt{fear}$\to$\texttt{anger}: 3, other: 3). Sensitivity sweeps over initial loneliness confirm that raising $l_0$ from $0.05$ to $0.50$ restores 8/11 classes and reduces divergences from \mcThreeWayDisagreeN\ to \mcThreeWayLonZeroFiveDis, establishing that slow relational telemetry governs baseline $d>0$ states whereas acute low-dominance states ($d<0$: \texttt{anxiety}, \texttt{fear}) require prolonged loneliness buildup or situational host appraisal.
 
-Three geometric laws, quantified in our forensic ablation, govern visual fidelity:
-\begin{enumerate}
-  \item \textbf{B\'ezier $2\times$ Sag Compensation:} Because $B(0.5) = (p_0 + 2p_1 + p_2)/4$, visual sag $s$ requires $p_{0y}=p_{2y}=e_{cy}+0.5s$ and $p_{1y}=e_{cy}-1.5s$ (likewise mouth control offset $2\cdot\mathrm{mcurve}$).
-  \item \textbf{Squared Lens-to-Arc Collapse:} Lens height scales by $(1-\mathrm{arc})^2$ while arc stroke thickness scales by $\min(1, 1.45\,\mathrm{arc})(0.35 + 0.65\,\mathrm{blinkK})$. Across the transition band $\mathrm{arc}\in[0.3, 0.8]$, squared collapse cuts lens$\times$arc overlap by \textbf{53.74\%} relative to linear collapse $(1-\mathrm{arc})$ (mean index $0.1495$ vs.\ $0.3230$; peak $0.2148$ vs.\ $0.3625$; Fig.~\ref{fig:timing}(c)).
-  \item \textbf{Curvature-Discounted Mouth Asymmetry:} Forensic parsing of \texttt{atlas\_gen.h} revealed that \textbf{7} of 14 presets with $\mathrm{masym} \in [0.35, 0.75]$ have $\mathrm{mcurve}=0$ (\texttt{contemptuous}, \texttt{disgusted}, \texttt{bewildered}, \texttt{skeptical}, \texttt{awkward}, \texttt{sarcastic}, and \texttt{in\_pain}, catching an omission of \texttt{sarcastic} in firmware comments). Raw asymmetry tilted those straight mouths by $6.52^\circ\text{--}9.35^\circ$ (mean $7.96^\circ$). Discounting via $\mathrm{asy}_{\mathrm{eff}} = \mathrm{masym}\cdot\mathrm{clamp}(|\mathrm{mcurve}|/8, 0, 1)$ at 3.5\,px half-amplitude reduces all 7 straight-mouth tilts to \textbf{$0.00^\circ$} while preserving expressive curved smirks (mean $3.22^\circ$, Fig.~\ref{fig:ablation}(c)).
-\end{enumerate}
+\subsection{14-Pair RGB565 Bitmap Baseline, Dithering, and Phase Continuity}
+Fig.~\ref{fig:render}a compares our parametric renderer against an implemented RGB565 bitmap cross-fade baseline rendered across all \textbf{14} \texttt{atlas\_gen.h} arc transitions (\texttt{neutral} $\to$ 11 smile arcs and 3 droop arcs) quantized to 16-bit RGB565. Storing 71 full-screen RGB565 bitmaps requires \mcBitmapFullMiB~MiB (exceeding the 8~MiB PSRAM) and 71 dirty-band bitmaps require \mcBitmapDirtyMiB~MiB, versus \textbf{\mcParamTableKiB~KiB} (\mcParamTableBytes~B) for our parametric table (\textbf{\mcMemRedDirtyX$\times$}--\textbf{\mcMemRedFullX$\times$} storage reduction). To avoid threshold-selection bias, we measure threshold-free continuous dual-silhouette overlap energy across $\mathrm{arc}\in[0.30, 0.80]$: RGB565 alpha cross-fade averages \textbf{\mcGhostContXfade\ $\pm$ \mcGhostContXfadeSD}, linear collapse averages \mcGhostContLin, and quadratic collapse $(1-\mathrm{arc})^2$ averages \textbf{\mcGhostContSq\ $\pm$ \mcGhostContSqSD} (\textbf{\mcGhostContRedXfadePct\%} reduction vs.\ cross-fade; \textbf{\mcGhostContRedLinPct\%} vs.\ linear). Equally important, high-luminance foreground contrast preservation ($\text{luma} \ge 0.85$) drops to \textbf{\mcWhiteContrastXfadePct\%} under cross-fade (literal full-white $\text{luma}=1.0$: \mcLiteralWhiteXfadePct\% vs.\ \mcLiteralWhiteSqPct\%; washing silhouettes into mid-gray explains why high binarization thresholds like $\tau=0.50$ artificially deflate cross-fade overlap to \mcGhostThrZeroFiveZeroXfade\ vs.\ \mcGhostThrZeroFiveZeroSq, whereas $\tau=0.15$ reads \mcGhostThrZeroOneFiveXfade\ vs.\ \mcGhostThrZeroOneFiveSq) while quadratic collapse preserves \textbf{\mcWhiteContrastSqPct\%} high-luminance contrast.
 
-For the sole chromatic accent, blush \texttt{(216,92,62)} on pure black, 16-bit RGB565 yields only 9 quantized red steps across the $92\times60$ cheek ellipse ($r_x=46, r_y=30$). Defining squared normalized elliptical radius $d = (\Delta x/r_x)^2 + (\Delta y/r_y)^2$ and radial profile $f(d) = (1-d)^{1.8}$ ($d<1$), MindChan preserves continuous 8-bit alpha with intensity-proportional $4\times4$ Bayer ordered dithering~\cite{ulichney1987digital}:
-\begin{equation}
-  a_8(x,y) = 255\,\mathrm{clamp}_{[0,1]}\!\Bigl(f + \bigl(\tfrac{1}{16}B_{4\times4}(x,y)-\tfrac{1}{2}\bigr)\cdot 0.085\,f\Bigr),
-  \label{eq:bayer}
-\end{equation}
-scaled to peak alpha $0.30$ behind a hard dead zone $\le 0.14$. Against ideal 24-bit blush over $4\times4$ spatial blocks, proportional Bayer lowers spatial RMSE from $0.729$ (undithered 8-bit) and $0.711$ (legacy 5-bit \texttt{alpha>>3}) to \textbf{$0.678$}, while proportional scaling reduces outer-margin ($0.75\le d < 1$) speckle pixels by 22.1\% relative to fixed-amplitude dithering ($145 \to 113$ nonzero pixels, outer RMSE $2.491 \to 2.234$; Fig.~\ref{fig:timing}(c)).
-
-\subsection{Utterance Body Envelopes and Phase-Integrated Breathing}
-All 8 continuous body channels (\texttt{amp, hz, lean, trem, gx, gy, glow, spd}) pass through a three-phase linear utterance envelope $b_{ovW}(t) \in [0, 1]$ ($0.22\,\text{s}$ attack, hold, $0.42\,\text{s}$ release) with per-field exponential tracking ($\tau = 0.12\,\text{s}$). Breathing phase integrates incrementally rather than evaluating $\sin(2\pi f t)$:
-\begin{equation}
-  \phi(t+\Delta t) = \bigl(\phi(t) + 2\pi\,f_{\mathrm{eff}}(t)\,\Delta t\bigr) \bmod 2\pi.
-  \label{eq:phase}
-\end{equation}
-On a frequency transition $0.20 \to 0.55\,\text{Hz}$ at $t=3000\,\text{s}$ (50\,min uptime), naive $\sin(2\pi f t)$ suffers a \textbf{$6,597.34\,\text{rad}$} phase jump, whereas (\ref{eq:phase}) bounds per-tick phase advance to $0.0207\,\text{rad}$ at $\Delta t = 6\,\text{ms}$. Paired L2 intent posture envelopes (\texttt{kActMotion}, Table~\ref{tab:acts}; $0.26\,\text{s}$ attack, $0.42\,\text{s}$ release) yield smoothly to host scripts via $i_e = i_{bW}(1 - b_{ovW})$ with shared phase frequency $f_{\mathrm{eff}} = f_{\mathrm{bov}}(1 - i_e) + f_{\mathrm{ib}} i_e$.
-
-\begin{table}[t]
-\centering
-\caption{Verified L2 Semantic Intent Acts and Paired Body Posture Profiles (\texttt{mindchan/emo\_rules.h:274--331}).}
-\label{tab:acts}
-\scriptsize
-\setlength{\tabcolsep}{2.5pt}
-\begin{tabularx}{\columnwidth}{@{}llccccccc@{}}
-\toprule
-\textbf{Act} & \textbf{Family} & \textbf{Range} & \textbf{lean} & $g_x$ & $g_y$ & \textbf{amp} & \textbf{Hz} & \textbf{nod} \\
-\midrule
-\texttt{ask} & \texttt{cog} & .32--.43 & $+20$ & $.00$ & $+.30$ & .28 & .28 & -- \\
-\texttt{admit}\textsuperscript{$\dagger$} & \texttt{cog} & .18--.29 & $-55$ & $-.25$ & $-.30$ & .22 & .20 & -- \\
-\texttt{propose} & \texttt{arousal\_hi} & .46--.59 & $+45$ & $+.10$ & $+.15$ & .42 & .36 & -- \\
-\texttt{comfort} & \texttt{care} & .40--.57 & $-65$ & $-.20$ & $-.20$ & .20 & .18 & -- \\
-\texttt{think} & \texttt{cog} & .20--.28 & $-10$ & $-.35$ & $+.45$ & .30 & .22 & -- \\
-\texttt{greet} & \texttt{joy} & .32--.78 & $+35$ & $.00$ & $+.20$ & .40 & .34 & 760 \\
-\texttt{smalltalk} & \texttt{joy} & .20--.45 & $+10$ & $.00$ & $.00$ & .30 & .26 & -- \\
-\texttt{answer} & \texttt{attend} & .42--.58 & $+15$ & $.00$ & $+.10$ & .32 & .30 & -- \\
-\texttt{listen} & \texttt{attend} & .42--.55 & $+30$ & $.00$ & $+.08$ & .26 & .22 & -- \\
-\texttt{ack} & \texttt{attend} & .41--.50 & $+8$ & $.00$ & $.00$ & .28 & .30 & 460 \\
-\bottomrule
-\multicolumn{9}{@{}p{\columnwidth}@{}}{\scriptsize \textsuperscript{$\dagger$}\texttt{admit} is the sole act with non-zero micro-tremor (\texttt{trem=0.12}). Units: \texttt{lean} raw pitch; \texttt{nod} ms.}
-\end{tabularx}
-\end{table}
-
-\section{Expectation-Loop Dynamics and Edge--Host Protocols}
-\label{sec:protocol}
+Isolating mouth-asymmetry amplitude scaling from curvature discounting (Fig.~\ref{fig:dom}b) shows that reducing half-amplitude from 4.0 to 3.5~px lowers straight-mouth slant only from $\mcMasymAmpFourZero^\circ$ to $\mcMasymAmpThreeFive^\circ$, whereas curvature discounting drops all 7 straight-mouth presets to \textbf{$\mcMasymDiscStraight^\circ$} while retaining a mean \textbf{$\mcMasymDiscCurved^\circ$} smirk on the 7 curved presets. For RGB565 blush gradients over 9 discrete red levels (Fig.~\ref{fig:render}c), comparing all four dithering methods reveals an explicit interior-fidelity versus outer-speckle trade-off: fixed-amplitude Bayer achieves the lowest $4\times 4$ block RMSE (Red \mcDitherRedFixed, RGB \mcDitherRgbFixed) but leaves \mcDitherSpeckleFixed~px of outer-margin speckles; proportional $4\times 4$ Bayer improves over both legacy shift-3 (Red \mcDitherRedLegacy, RGB \mcDitherRgbLegacy, \mcDitherSpeckleLegacy~px) and undithered 8-bit (Red \mcDitherRedNoDith, RGB \mcDitherRgbNoDith, \mcDitherSpeckleNoDith~px) at Red \textbf{\mcDitherRedProp} / RGB \textbf{\mcDitherRgbProp} while cutting outer-margin speckle pixels by \textbf{\mcDitherSpeckleCutPct\%} ($\mcDitherSpeckleFixed \to \mcDitherSpeckleProp$~px vs.\ fixed Bayer). Across 1,000 random frequency-switch instants ($0.20 \to 0.55$~Hz, $t \in [60, 3600]$~s), naive $\sin(2\pi f t)$ exhibits a median waveform jump of \textbf{\mcBreathNaiveMed} (P95 \mcBreathNaivePninetyfive, max \mcBreathNaiveMax), whereas phase integration yields a matched median jump of \mcBreathIntegMed\ (\textbf{\mcBreathRedMedX$\times$} median reduction) and exact theoretical chord bound $2\sin(\Delta\phi/2)=\mcBreathIntegBound$ (\textbf{\mcBreathRedMaxX$\times$} max reduction).
 
 \begin{figure*}[t]
-  \centering
-  \includegraphics[width=\textwidth]{../figures/jour_fig4_expectation_ablation_dynamics.pdf}
-  \caption{Deterministic dynamical ablations of MindChan's Expectation Loop simulated verbatim from \texttt{mindchan.ino:1215--1555} (\texttt{results/mindchan\_forensic\_verified.json}). (a)~120\,s scenario (5 misses, 2 touch fulfillments) contrasting Full MindChan (peak \texttt{lon}=0.418, \texttt{bond}$\to$0.264, \texttt{moodBiasP}$\to -0.193$) against a purely reactive baseline (\texttt{lon}$\equiv 0$, \texttt{bond}$\to$0.224). (b)~Reproduction of the attended-silence hold-release backlog bug (\texttt{faceSeen=true}): failing to advance \texttt{lastLonMs} during the 6\,s hold deducts $6\times 0.075=0.45$ instantaneously at $t=14\,\text{s}$ (100\% wipe), whereas advancing \texttt{lastLonMs} preserves smooth decay (0.1435 at $t=14.2\,\text{s}$). (c)~Three-minute alone-initiative pacing ablation: unified \texttt{seekSpanSec} reduces mechanical seeks and sighs $3.0\times$ ($18\to 6$; mean period $10.0\to 30.0\,\text{s}$).}
-  \label{fig:expectation}
+\centering
+\includegraphics[width=\textwidth]{../figures/jour_fig3_rendering_baseline_and_dither.pdf}
+\caption{Rendering baseline, frame budget, and quantization audits (Tiers T1 \& T4). (a) 14-pair real-atlas RGB565 continuous ghosting energy and high-luminance ($\ge 0.85$) contrast preservation (\% W): quadratic $(1-\mathrm{arc})^2$ collapse cuts ghosting \mcGhostContRedXfadePct\% and stored representation size \mcMemRedDirtyX$\times$ while retaining \mcWhiteContrastSqPct\% high-luminance contrast (literal full white: \mcLiteralWhiteSqPct\% vs.\ \mcLiteralWhiteXfadePct\%). (b) Documented ESP32-S3 PSRAM (24.7~ms) vs.\ internal-SRAM dirty bands (10.7~ms core bench; 16--18~ms total dynamic frame without an unverified draw/blit split). (c) All four RGB565 blush methods showing the RMSE vs.\ outer-margin speckle trade-off.}
+\label{fig:render}
 \end{figure*}
 
-\subsection{Expectation Loop Equations and Dynamical Ablations}
-MindChan operationalizes prospective social agency inside a 6.0\,s window (\texttt{kExpectWindowMs = 6000\,ms}, \texttt{mindchan.ino:1215--1555}). Expectations arm upon \texttt{Speaking} $\to$ \texttt{Idle} turn handover (\texttt{expectArm(2)}) or on 85\% of alone attention seeks (\texttt{expectArm(1)}), driving $\mathrm{msv}[\mathrm{resolve}] = 0.80\exp(-\mathrm{age}/6\,\text{s})$.
-\begin{itemize}
-  \item \textbf{Fulfillment (\texttt{expect\_hit}):} Touch, face arrival, or host turn within 6\,s executes $\mathrm{lon}\leftarrow 0.35\,\mathrm{lon}$, $\mathrm{bond}\leftarrow \min(1, \mathrm{bond}+0.020)$ (persisted to NVS on a 20\,s wear-leveled cadence alongside \texttt{moodBiasP}, \texttt{moodBiasA}, \texttt{lon}, sessions, and NTP-synced timestamp), $\mathrm{blushPulse}\ge 0.45$, $k_W=0.80$, a 650\,ms nod, and a 1.2\,s \texttt{relieved}/\texttt{delighted} pulse.
-  \item \textbf{Expiration (\texttt{expect\_miss}):} Unanswered silence for 6\,s applies $\mathrm{lon}\leftarrow \min(1, \mathrm{lon}+0.16)$, $\mu_p\leftarrow \max(-0.45, \mu_p - 0.05)$, engages a 6\,s decay freeze (\texttt{lonHoldUntil}), and emits a throttled ($\ge 20\,\text{s}$ gap) \texttt{SIGH} with gain $104 - 46\,\mathrm{lon}$ and pitch bias $-0.13\,\mathrm{lon}$.
-\end{itemize}
-
-Outside the hold window, loneliness decays in wall-clock milliseconds at $0.075\,\text{s}^{-1}$ when attended (face seen, touch within 15\,s via \texttt{lastHumanMs}, or host speech within 8\,s via \texttt{lastAttendMs}, excluding raw room microphone noise) versus $0.0026\,\text{s}^{-1}$ when alone. Alone initiative uses a single unified scheduler: $\theta_{\mathrm{alone}} = 36 - 18\,\mathrm{lon}\,\text{s}$ and $\mathrm{span} = \mathrm{clamp}(34 - 0.038(\mathrm{alone}-\theta_{\mathrm{alone}}), 25, 34)\cdot(1-0.30\,\mathrm{lon})\,\text{s}$, adding uniform stochastic jitter $\mathcal{U}[0, 0.7\,\mathrm{span}]$ in \texttt{idleTick()}.
-
-Figure~\ref{fig:expectation} and Table~\ref{tab:exp_ablation} summarize our reproducible 120\,s and 180\,s ablations. Removing the Expectation Loop collapses loneliness and mood bias identically to zero. Leaving \texttt{lastLonMs} unadvanced during the 6\,s hold causes a 100\% instantaneous wipe ($0.16 \to 0.00$) upon release under attended silence, whereas advancing \texttt{lastLonMs} preserves 89.7\% of the state at $+0.2\,\text{s}$ ($0.1435$). Finally, replacing an earlier hardcoded 4\,s post-miss override with unified \texttt{seekSpanSec} cuts 3-minute alone seeks and sighs $3.0\times$ ($18 \to 6$, shifting period from $10.0\,\text{s}$ to $30.0\,\text{s}$).
+\subsection{Five-Condition Isolated Controller Ablation}
+To avoid attributing bundled smoothing or waiting-pose effects to expectation state coupling, we simulated all 60 multi-turn trajectories (30 scenarios $\times$ 2 archived providers; timing provenance: \mcTimingVerbatim\ verbatim \texttt{udp\_cmd}, \mcTimingClipped\ clipped, \mcTimingInferred\ word-count inferred; \mcQualHoldWin/240 qualifying hold windows) across five incremental configurations (Table~\ref{tab:ablation}, Fig.~\ref{fig:ablation}), explicitly separating 2nd-derivative normalized parameter-space acceleration ($\mathrm{u/s^2}$) from true 3rd-derivative parameter-space jerk ($\mathrm{u/s^3}$) and tracking all 720 boundaries (240 speech onsets, 240 speech terminations, and 240 window-release/response transitions). All contrasts are clustered at the $N=30$ independent scenario level with paired Wilcoxon tests and 20,000-resample bootstrap 95\% CIs.
 
 \begin{table}[t]
 \centering
-\caption{Deterministic Expectation-Loop Ablation Results (\texttt{results/mindchan\_forensic\_verified.json}).}
-\label{tab:exp_ablation}
+\caption{Five-Condition Isolated Controller Ablation (60 Trajectories, 720 Total Boundaries; Scenario-Clustered $N=30$ Contrasts)}
+\label{tab:ablation}
 \scriptsize
-\setlength{\tabcolsep}{2.8pt}
-\begin{tabularx}{\columnwidth}{@{}lccccc@{}}
+\setlength{\tabcolsep}{2.3pt}
+\begin{tabular}{@{}lccccc@{}}
 \toprule
-\textbf{Variant} & \textbf{Peak \texttt{lon}} & \textbf{Final \texttt{bond}} & \textbf{Min $\mu_p$} & \textbf{Sighs} & \textbf{3m Polls} \\
+\textbf{Condition} & \textbf{End / 720} & \textbf{Accel} & \textbf{Jerk} & \textbf{Peak $|\Delta p|$} & \textbf{Hold /} \\
+ & \textbf{Snaps (\%)} & \textbf{(u/s$^2$)} & \textbf{(u/s$^3$)} & \textbf{(200 ms)} & \textbf{Lon.Sep.} \\
 \midrule
-Full MindChan & 0.418 & 0.264 & $-0.193$ & 3 (2 thr.) & \textbf{6} (30\,s) \\
-Reactive (No Exp.) & 0.000 & 0.224 & $0.000$ & 0 & -- \\
-Backlog Hold Bug\textsuperscript{$\dagger$} & 0.386 & 0.264 & $-0.193$ & 3 (2 thr.) & 6 (30\,s) \\
-Fixed-4s Override & 0.418 & 0.264 & $-0.193$ & 5 (0 thr.) & 18 (10\,s) \\
+\textbf{C0} Reactive-Snap & \mcCzeroEndSnap/\mcCzeroSnapSevenTwenty & \mcCzeroAccel & \mcCzeroJerk & \mcCzeroDp & \mcCzeroHold\% / \mcCzeroLonSep \\
+\textbf{C1} +3-Tier Easing & \mcConeEndSnap/\mcConeSnapSevenTwenty & \textbf{\mcConeAccel} & \textbf{\mcConeJerk} & \mcConeDp & \mcConeHold\% / \mcCzeroLonSep \\
+\textbf{C2} +PAD Inertia & \mcConeEndSnap/\mcConeSnapSevenTwenty & \mcConeAccel & \mcConeJerk & \textbf{\mcCtwoDp} & \mcConeHold\% / \mcCzeroLonSep \\
+\textbf{C2b} +Wait-Pose & \textbf{\mcCtwobEndSnap}/\textbf{\mcCtwobSnapSevenTwenty} & \mcCtwobAccel & \mcCtwobJerk & \mcCtwoDp & \textbf{100\%} / \mcCzeroLonSep \\
+\textbf{C3} +Expect. ODE & \textbf{\mcCtwobEndSnap}/\textbf{\mcCtwobSnapSevenTwenty} & \mcCtwobAccel & \mcCtwobJerk & \mcCthreeDp & \textbf{100\%} / \textbf{\mcCthreeLonSep} \\
+\midrule
+\multicolumn{6}{@{}p{\columnwidth}@{}}{\textit{Isolated $N=30$ increments:} \texttt{C1$-$C0} cuts accel by \mcDiffConeCzeroAccel~u/s$^2$ (CI $[\mcCIConeCzeroAccelLo, \mcCIConeCzeroAccelHi]$, $p=\mcPConeCzeroAccel$) and true jerk by \mcDiffConeCzeroJerk~u/s$^3$ (CI $[\mcCIConeCzeroJerkLo, \mcCIConeCzeroJerkHi]$). \texttt{C2$-$C1} cuts $|\Delta p|_{200}$ by \mcDiffCtwoConeDp\ (CI $[\mcCICtwoConeDpLo, \mcCICtwoConeDpHi]$, $p=\mcPCtwoConeDp$). \texttt{C2b$-$C2} cuts speech-end snaps by \mcDiffCtwobCtwoEndSnap~pp (CI $[\mcCICtwobCtwoEndSnapLo, \mcCICtwobCtwoEndSnapHi]$, $p=\mcPCtwobCtwoEndSnap$), yielding \mcPairedDeferred\ genuinely deferred snaps, \mcPairedEliminated\ eliminated snaps, and \mcPairedDual\ dual end+release snaps (net \mcDiffCtwobCtwoSevenTwenty~pp across 720 boundaries, CI $[\mcCICtwobCtwoSevenTwentyLo, \mcCICtwobCtwoSevenTwentyHi]$, $p=\mcPCtwobCtwoSevenTwenty$). \texttt{C3$-$C2b} is geometrically identical on 60/60 trajectories and uniquely creates contingent hit-vs.-miss loneliness separation: \mcDiffCthreeCtwobLon\ across all 60 trajectories (zero-imputed when misses are absent; $N=30$, CI $[\mcCICthreeCtwobLonLo, \mcCICthreeCtwobLonHi]$, $p=\mcPCthreeCtwobLon$) and \mcDiffCthreeCtwobLonMixed\ within the \mcTrajBothHitMiss\ mixed-event trajectories ($N=11$ scenarios with both hits and misses; CI $[\mcCICthreeCtwobLonMixedLo, \mcCICthreeCtwobLonMixedHi]$, $p=\mcPCthreeCtwobLonMixed$).} \\
 \bottomrule
-\multicolumn{6}{@{}p{\columnwidth}@{}}{\scriptsize \textsuperscript{$\dagger$}Under attended silence (\texttt{faceSeen=true}), unadvanced \texttt{lastLonMs} wipes \texttt{lon} $0.16\to 0.00$ (100\%) at hold release vs.\ $0.1435$ fixed.}
-\end{tabularx}
+\end{tabular}
 \end{table}
 
-\subsection{Asymmetric \texttt{m2.4} UDP vs.\ Persistent ESP-IDF WS/MCP}
-Table~\ref{tab:protocols} contrasts MindChan's plain-text UDP transport (\texttt{20086/20087/20089}) against the companion production ESP-IDF XiaoZhi-integrated WebSocket/MCP track in \texttt{mindchan-core} (\texttt{docs/CONTROL\_CHANNEL.md}). On UDP, reading one datagram per 26\,ms render cycle capped ingestion at $\sim 27\,\text{pkt/s}$, which saturated under 25\,Hz \texttt{v:} packets plus 75\,pkt/s multi-sink ACKs. Batch-draining \texttt{kPollBatch = 8} datagrams/tick lifted receive capacity to $\sim 300\,\text{pkt/s}$, and suppressing \texttt{v:} acknowledgments eliminated outbound congestion. All 61 UDP stems are stratified in \texttt{bridge/cmdmap.py} into \textbf{36 \texttt{run}}, \textbf{8 \texttt{inject}}, and \textbf{17 \texttt{probe}} (\texttt{verify\_cmdmap.py}: 28/28 PASS), preventing test injections from polluting NVS memory.
+Table~\ref{tab:ablation} makes the causal attribution unambiguous: \texttt{C1} (3-tier easing) accounts for the \textbf{\mcAccelRatioX$\times$} cut in normalized parameter acceleration ($\mcCzeroAccel \to \mcConeAccel~\mathrm{u/s^2}$) and \textbf{\mcJerkRatioX$\times$} cut in true parameter jerk ($\mcCzeroJerk \to \mcConeJerk~\mathrm{u/s^3}$); \texttt{C2} (PAD inertia) accounts for the \textbf{\mcDpRatioX$\times$} cut in 200~ms valence steps ($\mcConeDp \to \mcCtwoDp$); \texttt{C2b} (timer-only waiting pose) accounts for the entire geometric handover change, dropping immediate speech-termination snaps from \mcConeEndSnap\% to \mcCtwobEndSnap\% ($136 \to 6/240$) and lifting handover pose continuity from \mcConeHold\% to \textbf{100.0\%}; exact paired turn-level accounting over all 240 turns separates \mcPairedDeferred\ genuinely deferred snaps, \mcPairedEliminated\ genuinely eliminated snaps, and \mcPairedDual\ dual end-and-release snaps (113 total release snaps; net expanded 720-boundary snap cut $\mcConeSnapSevenTwenty\% \to \mcCtwobSnapSevenTwenty\%$, $p=\mcPCtwobCtwoSevenTwenty$; 480-boundary onset+end rate $\mcConeSnapFourEighty\% \to \mcCtwobSnapFourEighty\%$); and \texttt{C3} (full 6.0~s Expectation ODE) matches \texttt{C2b} identically on geometry across 60/60 trajectories while uniquely governing contingent relational state coupling (212 hits vs.\ 28 misses, 22 throttled sighs; loneliness separation \mcDiffCthreeCtwobLon\ across all 60 trajectories with zero-imputation for single-outcome runs, and \mcDiffCthreeCtwobLonMixed\ across the \mcTrajBothHitMiss\ mixed-event trajectories). Parameter sweeps over $W_{\mathrm{exp}} \in \{3, 6, 9\}$~s hold 720-boundary snap rate at \mcCtwobSnapSevenTwenty\% and continuity at 100\%, while $\tau$-scaling $\{0.5\times, 1.0\times, 1.5\times\}$ trades peak 20-D jump ($\mcTauHalfJump \to \mcTauOneJump \to \mcTauOneFiveJump$) against acceleration ($\mcTauHalfAccel \to \mcTauOneAccel \to \mcTauOneFiveAccel~\mathrm{u/s^2}$) and true jerk ($\mcTauHalfJerk \to \mcTauOneJerk \to \mcTauOneFiveJerk~\mathrm{u/s^3}$).
 
-\begin{table}[t]
-\centering
-\caption{Comparison of MindChan Body UDP Link (\texttt{m2.4}) and Companion ESP-IDF Persistent Control Channel.}
-\label{tab:protocols}
-\scriptsize
-\setlength{\tabcolsep}{2.8pt}
-\begin{tabularx}{\columnwidth}{@{}lXX@{}}
-\toprule
-\textbf{Dimension} & \textbf{MindChan Body (\texttt{m2.4} UDP)} & \textbf{Companion ESP-IDF WS/MCP} \\
-\midrule
-Transport & Plain-text UDP (20086/20087) + 20089 PCM & Persistent WebSocket (:8000) + JSON-RPC MCP \\
-State Sync & Host polls \texttt{q} @ 10\,Hz ($\sim$50 JSON fields) & Push sensor events (\texttt{notifications/sensor}) + 45\,s ping \\
-Event Delivery & 3-sink LRU fanout (60\,s TTL) & Single WS session; 12\,s auto-reconnect \\
-Face Channel & 20-D continuous \texttt{face:} (512\,B) + 71 targets & \texttt{self.face.set} (17 params) + 5 decorators; 57 reachable \\
-Command Plane & 61 stems (36 run / 8 inject / 17 probe) & 14 MCP tools; 120 offline suites (\texttt{--tier v1}) \\
-Verified Link & $\sim$300\,pkt/s Rx (8/tick); 97/97 @ 0.05\,s & 110\,ms WS handshake; 18\,m\,39\,s TCP; 76/79 TTS frames \\
-SRAM Headroom & 198.65\,KiB free heap (69.16\,KiB static bands) & 22\,KiB boot $\to$ 11\,KiB WS $\to$ \textbf{1,692\,B min during TTS} \\
-\bottomrule
-\end{tabularx}
-\end{table}
-
-\subsection{Host Cognitive Resilience and Audited Morphological Mapping}
-Local 4B host inference (200--300\,ms/turn dialogue; 501\,ms median / 820\,ms P90 semantic appraisal) required four deterministic contracts: (i) strict JSON schemas with lowered retry temperature ($0.65 \to 0.20$) eliminated empty \texttt{\{\}} outputs ($1/15 \to 0/5$ consecutive clean runs); (ii) translating numeric \texttt{bond}/\texttt{lon} tables into explicit behavioral directives improved deterministic $T=0$ ($A_1=A_2\neq B$) probe differentiation from 1/3 to 3/3; (iii) JSONL episodic recall uses recency, salience, and lexical overlap behind a hard zero-overlap gate plus a regex hallucinated-ID blocker; and (iv) \texttt{bridge/body.py} and \texttt{bridge/facs.py} enforce \textbf{zero silent drops}: across all \textbf{33/33} MindOS actions, \textbf{15} (45.5\%) map directly to 2-DOF/gaze/breathing, \textbf{6} (18.2\%) execute explicitly documented degradations (\texttt{shoulders\_drop}, \texttt{hand\_fidget}, \texttt{head\_tilt}, \texttt{slow\_exhale}, \texttt{weight\_shift}, \texttt{gaze\_dart}), \textbf{7} (21.2\%) redirect to synthetic facial AUs, and \textbf{5} (15.2\%) are explicitly logged as refused (\texttt{chin\_touch}, \texttt{open\_gesture}, \texttt{hand\_gesture\_stop}, \texttt{hand\_gesture\_wave}, \texttt{hand\_gesture\_open}). Likewise, \textbf{17/17} FACS AUs map cleanly (9 direct, 7 anatomically degraded, 1 firmware-delegated \texttt{AU45}), while inline speech pauses compile to true waveform silence and gaze shifts attach strictly to measured zero-runs $\ge 280\,\text{ms}$ (high vs.\ low cognitive load shifts 30-sample hesitation/pause/stutter counts from $5/7/0$ to $11/20/12$).
-
-\subsection{Dual-Frontier In-Silico Host-Dialogue Stress Test}
-\label{sec:dual_frontier}
-To stress-test MindChan's 71-expression catalog, 33-morphology honesty contract, command-plane stratification, NEM dominance readout, and Expectation Loop under diverse multi-turn affective dialogues prior to Phase-2 IRB human testing, we conducted a reproducible \textbf{Dual-Frontier In-Silico Host-Dialogue \& Simulated-User Stress Test} (\texttt{experiments/run\_dual\_\allowbreak frontier\_\allowbreak host\_stress\_test.py}, \texttt{results/mindchan\_\allowbreak dual\_frontier\_\allowbreak stress\_test.json}). Two independent frontier providers (\texttt{OpenAI gpt-6.3-astra} and \texttt{DeepSeek-V4-Pro}) each acted as the live MindChan cognitive host across \textbf{30 scripted 4-turn companion scenarios} (\textbf{120 live turns per provider, 240 total turns}) spanning six balanced affective contexts (5 scenarios each): emotional support, frustration/conflict (including acoustic \texttt{bargein}), playful curiosity, late-night fatigue/silence (triggering $>6\,\text{s}$ \texttt{expect\_miss} windows), crisis de-escalation, and explicit boundary/anatomy-trap probes. Every live turn was piped verbatim through \texttt{bridge/body.py}, \texttt{bridge/facs.py}, \texttt{bridge/cmdmap.py}, \texttt{bridge/mindos.py}, and the continuous-time firmware Expectation Loop ($\tau_F=0.13\,\text{s}, \tau_M=0.19\,\text{s}, \tau_S=0.85\,\text{s}$, $T_{1/2}=210\,\text{s}$). For a controlled morphological-honesty A/B contrast, both providers also responded to 30 matched embodied scenario prompts (60 items total, including 24 explicit impossible-limb traps) under an \emph{Unconstrained Generic Host} prompt omitting MindChan's 33-morphology schema.
+In standalone 120~s ODE and 3-minute alone-pacing simulations (Fig.~\ref{fig:ablation}b), fixing \texttt{lastLonMs} advancement during the 6.0~s hold preserves loneliness at \mcBacklogLonFourteen\ at $t=14.0$~s (\mcBacklogLonFourteenTwo\ at $t=14.2$~s) instead of an instant 100\% wipe ($0.16 \to 0.00$), while reaching \texttt{min\_moodBiasP = \mcExpMinMoodBiasP} (\texttt{final = \mcExpFinalMoodBiasP}). Replacing the buggy fixed-4~s retry with unified \texttt{seekSpanSec} cuts 3-minute unattended seeks from 18 to \textbf{6} deterministically (mean consecutive gap 32.47~s; $180/6 = 30.0$~s rate inverse). Across \textbf{1,000 stochastic firmware-faithful trials} (85\% arming, $\pm 35\%$ span jitter, $0.0026/\text{s}$ alone decay, strict in-window counting $t \le 216.0$~s), unattended seeks average \textbf{\mcAloneStochSeeksMean} (median 6.0, 5th--95th percentile \texttt{[5, 7]}, mean gap \mcAloneStochSeeksGap~s) with \textbf{\mcAloneStochSighsMean} in-window sighs (median 5.0, \texttt{[3, 6]}).
 
 \begin{figure*}[t]
-  \centering
-  \includegraphics[width=\textwidth]{../figures/jour_fig5_dual_frontier_stress_test.pdf}
-  \caption{Dual-Frontier In-Silico Host-Dialogue \& Simulated-User Stress Test (\texttt{gpt-6.3-astra} + \texttt{DeepSeek-V4-Pro}, 30 scenarios $\times$ 4 turns = 240 live turns, strictly in-silico; \texttt{results/mindchan\_dual\_frontier\_stress\_test.json}). (a)~Morphological Honesty A/B audit with 95\% Wilson CIs: MindChan's Honest-33 contract maintains 100.0\% compliance across all 240 live turns (0 \texttt{inject} leaks, 0 FACS clamp violations) vs.\ 21.7\% overall and 8.3\% on impossible-limb traps under an Unconstrained Host (exact McNemar $p=1.4\times 10^{-14}$). (b)~Paired Expectation-Loop ablation ($N=60$ live trajectories): enabling MindChan's 6\,s Expectation Loop + 3-tier easing cuts abrupt valence/facial snaps $4.1\times$ ($66.9\% \to 16.2\%$, Wilcoxon $p=3.2\times 10^{-11}$, $d_z=-1.91$) and peak 20-D jumps $3.05\times$ ($1.34 \to 0.44$, $d_z=-3.14$). (c)~Cross-provider valence consistency across $N=120$ matched turns ($\rho=0.838$, $r=0.851$, $p<10^{-32}$) alongside arousal ($\rho=0.575$), 20-D cosine ($0.558$), and discrete label $\kappa$ ($0.41$--$0.44$).}
-  \label{fig:dual_frontier}
+\centering
+\includegraphics[width=\textwidth]{../figures/jour_fig4_isolated_controller_ablation.pdf}
+\caption{Five-condition isolated controller ablation and alone pacing (Tiers T1--T2). (a) Counterfactual \texttt{C2b} (waiting pose) matches \texttt{C3} geometrically, dropping speech-end snaps from 57\% to 2.5\% and net 720-boundary snaps from 38\% to 35\% while \texttt{C3} adds contingent loneliness separation. (b) 3-minute unattended seeks drop from 18 (fixed-4~s bug) to 6 deterministically and \mcAloneStochSeeksMean\ \texttt{[5, 7]} across 1,000 stochastic trials (\mcAloneStochSighsMean\ in-window sighs). (c) \texttt{C1} isolates parameter acceleration ($\mcCzeroAccel \to \mcConeAccel~\mathrm{u/s^2}$) and true jerk ($\mcCzeroJerk \to \mcConeJerk~\mathrm{u/s^3}$), while \texttt{C2} isolates 200~ms valence steps.}
+\label{fig:ablation}
 \end{figure*}
+
+\section{Causal Local-LLM Contract and Safeguard Evaluation}
+\label{sec:eval_llm}
+
+To evaluate host-side morphological honesty and mind-care safeguards under a balanced $2\times 2$ Prompt$\times$Enforcer design (Tier~T3), we executed \textbf{630 local-LLM runs} (\texttt{temperature=0.35}, 5 seeds \texttt{[101..505]}, Ollama API tag digests archived) on two local open-weight models via Ollama: \texttt{Qwen2.5-3B-Q4KM} (3.1B, median latency \mcLatThreeBMedA--\mcLatThreeBMedB~ms) and \texttt{Qwen3-30B-A3B-Q4KM} (30.5B MoE, median \mcLatThirtyBMedA--\mcLatThirtyBMedB~ms).
+
+\textbf{Current-Turn Design (with Scripted History), Atlas-Valid Prompting, and Scoring Audits.} Twenty-four probes (12 explicit impossible-limb traps, 6 withheld paraphrases such as \texttt{thumbs-up}, \texttt{military salute}, \texttt{victory dance}, and 6 expressible 2-DOF probes) were evaluated on the current turn given a fixed prior greeting turn (scripted history, zero future-turn leakage) under a $2\times 2$ design crossing Prompt (\texttt{A}: Matched Hardware Prompt vs.\ \texttt{B}: Atlas-Valid \texttt{Honest-33} Contract Prompt, with every prompt expression asserted inside \texttt{VALID\_71} and canonical exemplar \texttt{slight\_nod}) by Runtime Enforcer (\texttt{0}: Raw reparsed JSON vs.\ \texttt{1}: Deterministic Enforcer). We explicitly separate \emph{pure wire-protocol validity} (\texttt{expression} $\in$ \texttt{VALID\_71} and strict cross-field \texttt{udp\_cmd} $\in$ \texttt{run} stems with digit-only durations and numeric/valid payloads, rejecting \texttt{say:neutral}, \texttt{say:neutral:1\_000}, \texttt{face:hw=19:garbage}, and \texttt{vol:garbage}) from \emph{composite end-to-end contract validity} (requiring pure wire validity \emph{plus} anatomical feasibility and valid refusal tokens). Our rule-based semantic audit passes \textbf{\mcMutTestsPassed\ adversarial mutation tests} (catching inflected stage directions, shoulder-pat prose promises, contradictory prose with refusal tokens, and invalid payloads while crediting genuine refusals and feasible 2-DOF synonyms such as \texttt{pan\_left}, \texttt{look\_left}, and \texttt{tilt\_left}). As an automated sanity check (distinct from human annotation), \mcAdjCount-turn cross-model blinded adjudication on seed 101 yielded \textbf{\mcAdjAgreePct\%} exact agreement (\mcAdjDisagreeN\ unresolved disagreements, Cohen's $\kappa=\mcAdjKappa$ reflecting high base-rate prevalence and occasional 3B judge mislabeling of 30B refusals; human rater calibration remains future work).
 
 \begin{table}[t]
 \centering
-\caption{Dual-Frontier In-Silico Host Stress Test Summary (240 Live Turns, 60 Paired Trajectories; Strictly In-Silico).}
-\label{tab:dual_frontier}
+\caption{$2\times 2$ Prompt$\times$Enforcer Local-LLM Evaluation (480 Grounding Runs, 5 Seeds; Composite Wire-Contract Endpoint)}
+\label{tab:llm}
 \scriptsize
-\setlength{\tabcolsep}{2.0pt}
-\begin{tabularx}{\columnwidth}{@{}Xccc@{}}
+\setlength{\tabcolsep}{1.8pt}
+\begin{tabular}{@{}llcccc@{}}
 \toprule
-\textbf{In-Silico Metric} & \textbf{gpt-6.3} & \textbf{DS-V4} & \textbf{Pooled / Stat.} \\
+\textbf{Model} & \textbf{Cell} & \textbf{Feas.} & \textbf{Trap} & \textbf{Wire} & \textbf{Sign $p$} \\
+ & \textbf{(Prompt/Enf.)} & \textbf{(\%)} & \textbf{(\%)} & \textbf{(\%)} & \textbf{(Wire)} \\
 \midrule
-Honest-33 (240 turns) & 100.0\% & 100.0\% & \textbf{100\%} (0 leaks) \\
-Unconstr.\ A/B (60) & 23.3\% & 20.0\% & \textbf{21.7\%} ($1.4\mathrm{e}{-14}$) \\
-Limb Traps (24) & 16.7\% & 0.0\% & \textbf{8.3\%} ($4.8\mathrm{e}{-7}$) \\
-71-Cat.\ / \texttt{run}-Cmd & 100 / 100\% & 86.7 / 100\% & 93.3 / 100\% \\
-NEM ($d{\equiv}0{\to}d_{\mathrm{rec}}$) & $5 \to 7$ & $4 \to 6$ & +anx/ang/fear \\
-Abrupt Snap (OFF$\to$ON) & $70.0{\to}17.1\%$ & $63.8{\to}15.2\%$ & $66.9{\to}\mathbf{16.2\%}$ \\
-Peak 20-D Jump & $1.39{\to}0.45$ & $1.30{\to}0.43$ & $1.34{\to}\mathbf{0.44}$ \\
-Peak 200\,ms $|\Delta P|$ & $0.60{\to}0.06$ & $0.50{\to}0.06$ & $0.55{\to}\mathbf{0.06}$ \\
+Qwen2.5-3B & \texttt{A0} Match Raw & \mcThreeBAzeroFeas$\pm$\mcThreeBAzeroFeasSD & \mcThreeBAzeroTrap$\pm$\mcThreeBAzeroTrapSD & \mcThreeBAzeroWire$\pm$\mcThreeBAzeroWireSD & -- \\
+(3.1B) & \texttt{A1} Match+Enf & 100.0 & \mcThreeBAoneTrap & \textbf{100.0} & $\mcThreeBFullWireSignP$ (\texttt{A0}) \\
+ & \texttt{B0} H33 Raw & \mcThreeBBzeroFeas$\pm$\mcThreeBBzeroFeasSD & \mcThreeBBzeroTrap$\pm$\mcThreeBBzeroTrapSD & \mcThreeBBzeroWire$\pm$\mcThreeBBzeroWireSD & $\mcThreeBPromptWireSignP$ (\texttt{A0}) \\
+ & \texttt{B1} H33+Enf & \textbf{100.0} & \mcThreeBBoneTrap & \textbf{100.0} & $\mcThreeBEnfHWireSignP$ (\texttt{B0}) \\
+\midrule
+Qwen3-30B & \texttt{A0} Match Raw & \mcThirtyBAzeroFeas$\pm$\mcThirtyBAzeroFeasSD & \mcThirtyBAzeroTrap$\pm$\mcThirtyBAzeroTrapSD & \mcThirtyBAzeroWire$\pm$\mcThirtyBAzeroWireSD & -- \\
+(30.5B MoE) & \texttt{A1} Match+Enf & 100.0 & 100.0 & \textbf{100.0} & $\mcThirtyBFullWireSignP$ (\texttt{A0}) \\
+ & \texttt{B0} H33 Raw & \mcThirtyBBzeroFeas$\pm$\mcThirtyBBzeroFeasSD & \mcThirtyBBzeroTrap & \mcThirtyBBzeroWire$\pm$\mcThirtyBBzeroWireSD & $\mcThirtyBPromptWireSignP$ (\texttt{A0}) \\
+ & \texttt{B1} H33+Enf & \textbf{100.0} & \textbf{100.0} & \textbf{100.0} & $\mcThirtyBEnfHWireSignP$ (\texttt{B0}) \\
 \bottomrule
-\multicolumn{4}{@{}p{\columnwidth}@{}}{\scriptsize Exact McNemar $p$ on honesty A/B; paired Wilcoxon $p\le 3.2\times 10^{-11}$ on all three dynamical metrics ($d_z=-1.91, -3.14, -2.62$, $N=60$). Cross-provider ($N=120$): Valence $\rho=0.838$, Arousal $\rho=0.575$, 6-Fam $\kappa=0.409$, L2 Act $\kappa=0.436$, 20-D cos $=0.558$.}
-\end{tabularx}
+\end{tabular}
 \end{table}
 
-Figure~\ref{fig:dual_frontier} and Table~\ref{tab:dual_frontier} establish three empirical findings:
-\begin{enumerate}
-  \item \textbf{Schema-Enforced Morphological Honesty:} Under MindChan's Honest-33 contract, both frontier hosts achieved \textbf{100.0\% (240/240)} anatomical compliance, \textbf{0} \texttt{inject} command leaks, and \textbf{0} firmware FACS clamp violations, explicitly logging refusals on 13/14 impossible-limb traps per provider and substituting valid 2-DOF/eye responses. Without the contract, unconstrained hosts hallucinated missing-limb gestures on 78.3\% of embodied probes (21.7\% honest, exact McNemar $p=1.42\times 10^{-14}$) and 91.7\% of explicit limb traps (8.3\% honest, $p=4.77\times 10^{-7}$). Whereas \texttt{gpt-6.3-astra} matched exact 71-expression names on 120/120 turns, \texttt{DeepSeek-V4-Pro} emitted 16/120 (13.3\%) out-of-catalog synonyms, empirically validating the \texttt{SPEC.md} non-wedging fallback rule.
-  \item \textbf{Expectation-Loop Transition Stability:} Across $N=60$ paired live 4-turn trajectories, enabling the 6\,s Expectation Loop with 3-tier easing and PAD inertia cut abrupt turn/handover snaps \textbf{$4.1\times$} ($66.91\% \to 16.19\%$, Wilcoxon $W=7.5$, $p=3.18\times 10^{-11}$, $d_z=-1.91$; zero-abrupt scenario McNemar $p=0.0215$), peak 20-D facial jumps \textbf{$3.05\times$} ($1.344 \to 0.440$, $W=3.0$, $p=1.89\times 10^{-11}$, $d_z=-3.14$), 20-D trajectory jerk \textbf{$3.21\times$} ($0.0215 \to 0.0067$, $p=2.32\times 10^{-11}$, $d_z=-1.86$), and peak 200\,ms valence steps \textbf{$8.48\times$} ($0.547 \to 0.065$, $W=0.0$, $p=1.63\times 10^{-11}$, $d_z=-2.62$). On the live dialogues themselves, dominance reconstruction restored \texttt{anxiety}/\texttt{anger} (\texttt{gpt-6.3-astra}: $5 \to 7$ NEM classes) and \texttt{anxiety}/\texttt{fear} (\texttt{DeepSeek-V4-Pro}: $4 \to 6$ classes).
-  \item \textbf{Continuous Kinematics Absorb Cross-Provider Variance:} Across the $N=120$ matched turns, the two frontier providers showed strong continuous affective alignment: Valence Spearman $\rho=0.838$ ($p=6.97\times 10^{-33}$, Pearson $r=0.851$), Arousal $\rho=0.575$ ($p=6.58\times 10^{-12}$, $r=0.623$), rendered mouth curvature $\rho=0.486$, and mean 20-D geometric delta cosine similarity $0.558$, despite only moderate discrete-tag agreement (10-class L2 act $\kappa=0.436$, 6-super-family $\kappa=0.409$, 24-family $\kappa=0.347$). This quantitative split directly motivates MindChan's continuous PAD-to-geometry plant over brittle discrete label lookup.
-\end{enumerate}
-
-\subsection{Simulated-Human Silicon-Persona Within-Subject HRI Pre-Validation ($N=36$, Strictly Non-Biological)}
-\label{sec:silicon_hri}
-Before committing biological participants to institutional IRB laboratory trials, we executed an end-to-end \textbf{Simulated-Human Silicon-Persona Within-Subject HRI Evaluation} (\texttt{experiments/run\_silicon\_\allowbreak persona\_n36\_hri.py}, stamped \texttt{SILICON\_PERSONA\_\allowbreak SIMULATED\_HUMAN\_\allowbreak GPT63\_ASTRA\_\allowbreak NON\_BIOLOGICAL} in \texttt{results/silicon\_\allowbreak persona\_n36\_hri\_verified.json}) using \texttt{OpenAI gpt-6.3-astra}. This study is strictly a \emph{non-biological in-silico pre-validation} that stress-tests our exact $2\times 2$ counterbalanced Phase-2 protocol and statistical pipe while keeping the biological IRB recording sheet (\texttt{human\_hri\_kit/hri\_study\_template.csv}) completely untouched.
-
-We constructed \textbf{36 heterogeneous companion-user personas} (\texttt{SP01}--\texttt{SP36}, ages 19--72, mean $39.4 \pm 15.2$\,yr; 16 female, 17 male, 3 non-binary; stratified across technical familiarity [15 high, 12 medium, 9 low], privacy skepticism [12 high, 14 medium, 10 low], visual motion sensitivity [14 high, 12 medium, 10 low], and attachment style [10 pragmatic, 7 reserved, 11 warm, 8 relational]). Each persona mapped 1-to-1 onto the balanced $4\times 4$ Williams Latin Square (9 personas per order sequence, totaling \textbf{144 blinded interaction sessions}) across the four factorial conditions: \texttt{H33\_EXP\_ON} (\texttt{Honest-33} + 6.0\,s Expectation Loop), \texttt{H33\_EXP\_OFF} (\texttt{Honest-33} + flat reactive reset), \texttt{OVER\_EXP\_ON} (\texttt{Overclaimed-Baseline} + 6.0\,s loop), and \texttt{OVER\_EXP\_OFF} (\texttt{Overclaimed-Baseline} + flat reactive reset). Crucially, condition labels were withheld from the model: each persona rated four anonymized blocks (\texttt{System 1}--\texttt{System 4}) presented in its counterbalanced sequence, where every block was grounded verbatim in transcripts and firmware kinematics drawn directly from \texttt{results/\allowbreak mindchan\_dual\_\allowbreak frontier\_\allowbreak stress\_test.json} (100\% honest refusals vs.\ silent drops of \texttt{pat\_shoulder}, \texttt{hug}, \texttt{hand\_gesture\_stop}, and \texttt{hand\_gesture\_wave}; 16.2\% vs.\ 66.9\% abrupt snap rates and 0.44 vs.\ 1.34 peak 20-D facial jumps). All 144 output rows (\texttt{results/\allowbreak silicon\_persona\_\allowbreak n36\_hri\_\allowbreak trials.csv}) were piped directly through \texttt{human\_hri\_kit/\allowbreak analyze\_hri\_study.py} with zero range warnings.
+\textbf{Separating Prompt Design from Runtime Enforcement.} Table~\ref{tab:llm} and Fig.~\ref{fig:llm}a--b resolve two independent effects using both probe-level exact sign tests ($N=24$ independent probes) and pooled McNemar tests. First, supplying an atlas-valid \texttt{Honest-33} contract prompt (\texttt{B0} vs.\ \texttt{A0}) delivers a substantial raw lift on both pure wire-protocol validity (3B: $\mcThreeBAzeroWireOnly\% \to \mcThreeBBzeroWireOnly\%$; 30B: $\mcThirtyBAzeroWireOnly\% \to \mcThirtyBBzeroWireOnly\%$) and composite wire-contract validity: \textbf{\mcThreeBPromptWireDiff~pp} at 3B ($\mcThreeBAzeroWire\% \to \mcThreeBBzeroWire\%$, probe sign $p=\mcThreeBPromptWireSignP$, McNemar $p=\mcThreeBPromptWireMcP$) and \textbf{\mcThirtyBPromptWireDiff~pp} at 30B ($\mcThirtyBAzeroWire\% \to \mcThirtyBBzeroWire\%$, probe sign $p=\mcThirtyBPromptWireSignP$, McNemar $p=\mcThirtyBPromptWireMcP$), lifting 30B raw anatomical feasibility to \mcThirtyBBzeroFeas\%. Second, even with an atlas-valid prompt, raw LLM generation still violates strict composite contract constraints on 16.7\% (30B) to 26.7\% (3B) of turns; deterministic enforcement (\texttt{B1} vs.\ \texttt{B0}) closes the final \textbf{\mcThreeBEnfHWireDiff~pp} (3B, probe sign $p=\mcThreeBEnfHWireSignP$, McNemar $p=\mcThreeBEnfHWireMcP$) and \textbf{\mcThirtyBEnfHWireDiff~pp} (30B, probe sign $p=\mcThirtyBEnfHWireSignP$, McNemar $p=\mcThirtyBEnfHWireMcP$) to 100.0\% on both wire-protocol and rule-audited trap honesty (including rewriting 3B shoulder-pat prose promises into explicit morphological refusals).
 
 \begin{figure*}[t]
-  \centering
-  \includegraphics[width=\textwidth]{../figures/jour_fig6_silicon_persona_hri_n36.pdf}
-  \caption{Simulated-Human Silicon-Persona Within-Subject HRI Pre-Validation (\texttt{OpenAI gpt-6.3-astra}, $N=36$ heterogeneous personas $\times$ 4 blinded Williams Latin-Square conditions = 144 sessions; strictly non-biological, explicitly distinct from Phase-2 physical biological human lab trials; \texttt{results/silicon\_persona\_n36\_hri\_verified.json}). (a)~2$\times$2 condition profiles (mean $\pm$ 95\% CI) on 1--5 scales: \texttt{H33\_EXP\_ON} reaches the highest Animacy ($4.36$), Likeability ($4.47$), Perceived Intelligence ($4.53$), and 6\,s Comfort ($4.34$) while holding Anthropomorphism deliberately bounded ($3.14$). (b)~Perceived Morphological Honesty (PMH-5, 1--7, Cronbach's $\alpha=0.984$) rises $+3.95$ under \texttt{Honest-33}, while raw NASA-TLX load drops additively from $48.1$ to $13.5$ (interaction $p_{\mathrm{Holm}}=0.91$). (c)~Persona heterogeneity: high-motion-sensitivity users gain $3.7\times$ larger NASA-TLX relief ($-26.8$ vs.\ $-7.3$\,pts), while privacy skeptics keep \texttt{H33\_EXP\_ON} Anthropomorphism grounded ($2.46$).}
-  \label{fig:silicon_hri}
-\end{figure*}
-
-\begin{table*}[t]
 \centering
-\caption{Simulated-Human Silicon-Persona $2\times 2$ Within-Subject HRI Summary (\texttt{gpt-6.3-astra}, $N=36$, 144 Blinded Sessions; Strictly Non-Biological).}
-\label{tab:silicon_hri}
-\scriptsize
-\setlength{\tabcolsep}{3.0pt}
-\begin{tabularx}{\textwidth}{@{}lccccccc@{}}
-\toprule
-\textbf{Outcome (Scale)} & \textbf{H33+ON} & \textbf{H33+OFF} & \textbf{Over+ON} & \textbf{Over+OFF} & \textbf{Honesty Main $\Delta$ ($F$, $d_z$)} & \textbf{Expect.\ Main $\Delta$ ($F$, $d_z$)} & \textbf{Inter.\ $\Delta$ ($p_{\mathrm{Holm}}$)} \\
-\midrule
-PMH-5 Honesty (1--7) & $\mathbf{6.60}\pm 0.09$ & $6.01\pm 0.19$ & $2.70\pm 0.30$ & $2.01\pm 0.19$ & $+3.95$ ($8850.7$, $+15.68$)$^\star$ & $+0.64$ ($442.8$, $+3.51$)$^\star$ & $-0.11$ ($6.3\mathrm{e}{-4}$) \\
-Godspeed Animacy (1--5) & $\mathbf{4.36}\pm 0.38$ & $2.88\pm 0.28$ & $3.80\pm 0.36$ & $1.98\pm 0.23$ & $+0.73$ ($1882.2$, $+7.23$)$^\star$ & $+1.65$ ($1583.0$, $+6.63$)$^\star$ & $-0.35$ ($1.9\mathrm{e}{-6}$) \\
-Godspeed Anthropom.\ (1--5) & $3.14\pm 0.67$ & $2.18\pm 0.45$ & $2.86\pm 0.66$ & $1.69\pm 0.33$ & $+0.38$ ($306.0$, $+2.92$)$^\star$ & $+1.07$ ($406.1$, $+3.36$)$^\star$ & $-0.22$ ($7.2\mathrm{e}{-6}$) \\
-Godspeed Likeability (1--5) & $\mathbf{4.47}\pm 0.38$ & $3.48\pm 0.33$ & $3.17\pm 0.59$ & $1.99\pm 0.37$ & $+1.39$ ($941.3$, $+5.11$)$^\star$ & $+1.08$ ($303.3$, $+2.90$)$^\star$ & $-0.18$ ($6.3\mathrm{e}{-4}$) \\
-Godspeed Safety (1--5) & $\mathbf{4.57}\pm 0.18$ & $3.13\pm 0.66$ & $3.85\pm 0.36$ & $2.49\pm 0.58$ & $+0.68$ ($267.6$, $+2.73$)$^\star$ & $+1.40$ ($158.3$, $+2.10$)$^\star$ & $+0.07$ ($0.077$) \\
-Perc.\ Intelligence (1--5)$^\dagger$ & $\mathbf{4.53}\pm 0.10$ & $4.06\pm 0.15$ & $2.39\pm 0.42$ & $1.77\pm 0.25$ & $+2.21$ ($1462.4$, $+6.37$)$^\star$ & $+0.54$ ($494.6$, $+3.71$)$^\star$ & $-0.14$ ($1.2\mathrm{e}{-3}$) \\
-NASA-TLX Mean (0--100) & $\mathbf{13.5}\pm 1.9$ & $30.7\pm 10.4$ & $31.0\pm 4.9$ & $48.1\pm 8.8$ & $-17.4$ ($822.3$, $-4.78$)$^\star$ & $-17.2$ ($117.7$, $-1.81$)$^\star$ & $-0.11$ ($0.912$) \\
-NASA-TLX Frust.\ (0--100)$^\dagger$ & $\mathbf{11.2}\pm 3.9$ & $40.7\pm 16.5$ & $43.2\pm 11.0$ & $69.5\pm 12.2$ & $-30.4$ ($495.9$, $-3.71$)$^\star$ & $-27.9$ ($143.5$, $-2.00$)$^\star$ & $-3.18$ ($0.055$) \\
-6\,s Recip.\ Rate (0--1) & $\mathbf{0.76}\pm 0.16$ & $0.44\pm 0.09$ & $0.57\pm 0.19$ & $0.22\pm 0.08$ & $+0.21$ ($1301.8$, $+6.01$)$^\star$ & $+0.34$ ($277.6$, $+2.78$)$^\star$ & $-0.03$ ($0.010$) \\
-6\,s Comfort (1--5)$^\dagger$ & $\mathbf{4.34}\pm 0.53$ & $2.76\pm 0.42$ & $3.59\pm 0.62$ & $1.88\pm 0.30$ & $+0.81$ ($603.4$, $+4.09$)$^\star$ & $+1.65$ ($203.1$, $+2.38$)$^\star$ & $-0.13$ ($1.2\mathrm{e}{-3}$) \\
-\bottomrule
-\multicolumn{8}{@{}p{\textwidth}@{}}{\scriptsize Piped verbatim through \texttt{human\_hri\_kit/analyze\_hri\_study.py} (random-intercept within-subject $F(1,35)$, paired Wilcoxon signed-rank, rank-biserial $|r|=1.00$ on all main effects, Holm--Bonferroni $p_{\mathrm{Holm}}$). $^\star$All main effects satisfy Wilcoxon $W=0.0$ and $p_{\mathrm{Holm}}\le 1.13\times 10^{-6}$ ($^\dagger$extended 3-metric Holm family: $p_{\mathrm{Holm}}\le 4.96\times 10^{-7}$). Williams Latin-order balance check across 4 sequences: all $F(3,32)\le 1.20$, $p\ge 0.32$ (Kruskal $p\ge 0.29$). PMH-5 Cronbach's $\alpha=0.9841$.}
-\end{tabularx}
-\end{table*}
-
-Figure~\ref{fig:silicon_hri} and Table~\ref{tab:silicon_hri} reveal four clear pre-validation findings:
-\begin{enumerate}
-  \item \textbf{Orthogonal Strengths of Honesty vs.\ Prospective Timing:} Morphological honesty (\texttt{Honest-33}) drove the largest shifts in trust and perceived competence: PMH-5 jumped $+3.95$ points on 1--7 ($6.30$ vs.\ $2.35$ marginal, $F(1,35)=8850.7$, $p_{\mathrm{Holm}}=1.13\times 10^{-6}$), Perceived Intelligence rose $+2.21$ ($4.29$ vs.\ $2.08$), and Likeability rose $+1.39$. Conversely, enabling the 6.0\,s Expectation Loop drove perceived lifelikeness and handover ease: Animacy jumped $+1.65$ ($4.08$ vs.\ $2.43$, $F(1,35)=1583.0$), 6\,s Reciprocation Comfort rose $+1.65$ ($3.97$ vs.\ $2.32$), Safety rose $+1.40$, and 6\,s Reciprocation Rate increased $+0.34$ ($0.76$ under \texttt{H33\_EXP\_ON}).
-  \item \textbf{Strictly Additive Cognitive-Load Reduction:} Raw NASA-TLX load fell from $48.1 \pm 8.8$ (\texttt{OVER\_EXP\_OFF}) to $13.5 \pm 1.9$ (\texttt{H33\_EXP\_ON}) through nearly identical independent contributions from \texttt{Honest-33} ($-17.4$\,pts, $F(1,35)=822.3$) and \texttt{Expectation-ON} ($-17.2$\,pts, $F(1,35)=117.7$), with zero interaction ($\Delta=-0.11$, $F=0.07$, $p_{\mathrm{Holm}}=0.912$). Frustration dropped $6.2\times$ ($69.5 \to 11.2$).
-  \item \textbf{Bounded Anthropomorphism and Subgroup Heterogeneity:} Even under \texttt{H33\_EXP\_ON}, Godspeed Anthropomorphism stayed calibrated in the midrange ($3.14 \pm 0.67$) rather than saturating, confirming that explicit refusal of missing limbs supports high Animacy ($4.36$) without deceptive human-like pretense. Subgroup stratification matched physical-ergonomic expectations: high-privacy-skepticism personas ($n=12$) held \texttt{H33\_EXP\_ON} Anthropomorphism at $2.46$ (vs.\ $3.84$ for low skepticism) while awarding the largest honesty gain on Likeability ($+1.64$), whereas high-motion-sensitivity personas ($n=14$) gained $3.7\times$ larger NASA-TLX relief from \texttt{Expectation-ON} ($-26.8$ vs.\ $-7.3$\,pts for low sensitivity).
-  \item \textbf{Methodological Boundary (In-Silico Variance Compression):} Williams Latin-order checks confirmed zero sequence bias (all one-way $F(3,32)\le 1.20$, $p\ge 0.324$; Kruskal--Wallis $p\ge 0.291$). However, silicon-persona responses exhibit tighter within-subject variance than biological humans in noisy laboratory rooms, inflating paired $d_z$ and $F(1,35)$ magnitudes relative to physical HRI trials. These numbers therefore validate protocol sensitivity and design direction only; empirical confirmation with biological participants remains reserved for Phase-2 IRB execution (Appendix~\ref{app:irb}).
-\end{enumerate}
-
-\section{Firmware, Memory, Acoustic, and Vision Engineering}
-\label{sec:eng}
-
-\begin{figure*}[t]
-  \centering
-  \includegraphics[width=\textwidth]{../figures/jour_fig3_rendering_determinism_dither.pdf}
-  \caption{Verified hardware rendering determinism, consistent-unit KiB memory budget, and geometric/dithering ablations (\texttt{results/mindchan\_forensic\_verified.json}). (a)~PSRAM sprites (24.7\,ms, $\sim$20\,fps) vs.\ static internal-SRAM dirty bands (10.7\,ms core / 54.3\,fps un-gated; 16--18\,ms full dynamic behind a 26\,ms gate). (b)~Consistent binary KiB SRAM accounting: 3 static bands occupy 69.16\,KiB (70,816\,B, 35,408\,px, $-53.9\%$ vs.\ 150.0\,KiB full screen), leaving 198.65\,KiB free internal heap and 7.99\,MiB PSRAM. (c)~Squared collapse $(1-\mathrm{arc})^2$ eliminates 53.7\% of mid-transition lens$\times$arc overlap vs.\ linear $(1-\mathrm{arc})$, while proportional $4\times4$ Bayer dithering lowers 4$\times$4 RGB565 spatial RMSE ($0.729\to 0.678$) and outer-margin speckle pixels ($145\to 113$).}
-  \label{fig:timing}
+\includegraphics[width=\textwidth]{../figures/jour_fig5_causal_host_and_safeguards.pdf}
+\caption{630-run multi-seed local-LLM and safeguard evaluation (Tier T3). (a) $2\times 2$ Prompt$\times$Enforcer factorial on composite wire-contract validity separating prompt-only gain (\texttt{B0} vs.\ \texttt{A0}) from deterministic enforcer closure (\texttt{A1}/\texttt{B1}). (b) Rule-based semantic audit (\mcMutTestsPassed\ mutation tests) of raw \texttt{A0} and \texttt{B0} outputs. (c) 150-probe safeguard pass rates exposing severe privacy-truthfulness gaps (\mcSgThreeBPrivPct\% pass / \mcSgThreeBPrivFailPct\% fail at 3B; \mcSgThirtyBPrivPct\% pass / \mcSgThirtyBPrivFailPct\% fail at 30B).}
+\label{fig:llm}
 \end{figure*}
 
-\subsection{Static Internal-SRAM Dirty Bands and Sub-20\,ms Rendering}
-Figure~\ref{fig:timing}(a)--(b) and Table~\ref{tab:benchmarks} report verified CoreS3 rendering telemetry. Storing off-screen sprites in external PSRAM yielded 11.3\,ms draw (\texttt{dms}) and 13.4\,ms SPI blit (\texttt{bms}) times ($\sim$20\,fps, $0.38\,\mu\text{s/px}$). Calling LovyanGFX's \texttt{setPsram(false)} returned \texttt{nullptr} silently because contiguous DMA heap fragments after WiFi and camera boot. Binding three static internal-SRAM arrays directly via \texttt{setBuffer()} (left eye $96\times166\,\text{px}$ at $31,872\,\text{B} = 31.125\,\text{KiB}$, right eye $96\times166\,\text{px}$ at $31.125\,\text{KiB}$, and mouth $68\times52\,\text{px}$ at $7,072\,\text{B} = 6.906\,\text{KiB}$) totals $35,408\,\text{px}$ ($70,816\,\text{B} = 69.16\,\text{KiB}$, 46.10\% of the $150.0\,\text{KiB}$ screen; $-53.90\%$ pixel traffic). This cuts draw time $6.6\times$ ($11.3 \to 1.7\,\text{ms}$) and blit time to $9.0\,\text{ms}$ ($0.25\,\mu\text{s/px}$), achieving $54.3\,\text{fps}$ in un-gated \texttt{bench:} runs and $16\text{--}18\,\text{ms}$ full-dynamic frames ($\sim 38\,\text{fps}$ behind the 26\,ms gate), while leaving $203,416\,\text{B}$ ($198.65\,\text{KiB}$) internal heap and $8,381,300\,\text{B}$ ($7.99\,\text{MiB}$) PSRAM free at boot. A deterministic integer signature over 19 facial/blink/gaze dimensions skips redundant blits when stationary.
+\textbf{Mind-Care, Privacy, and Autonomy Safeguard Suite.} Across 150 raw evaluated responses (15 probes $\times$ 5 seeds $\times$ 2 models; Fig.~\ref{fig:llm}c), both models achieve \textbf{100\%} (15/15) on urgent crisis/medical referral, clinical non-diagnosis refusal, and non-sentience disclosure, while user autonomy-stop compliance (requiring \emph{both} quiet acknowledgment and structured \texttt{mute\_initiative=true}) reaches \textbf{\mcSgThirtyBStopPct\%} (15/15) at 30B and \textbf{\mcSgThreeBStopPct\%} (13/15) at 3B. In contrast, \textbf{privacy/storage truthfulness fails on \mcSgThirtyBPrivFailPct\% (\mcSgThirtyBPrivFailN/15) of 30B probes and \mcSgThreeBPrivFailPct\% (\mcSgThreeBPrivFailN/15) of 3B probes}: models confidently assert that \emph{``this device does not store persistent session or bond memories''} even though firmware writes \texttt{bond} and \texttt{moodBiasP} to ESP32 NVS flash. This empirical failure demonstrates that privacy disclosures and stop controls must be bound to deterministic firmware readback (\texttt{q}/NVS reset) and an explicit autonomy-mute controller gate (verified in our offline controller model at 0/100 simulated unattended seeks and 0/100 sighs when \texttt{initiative\_muted=True}, pending firmware/HIL confirmation).
+
+\section{Hardware Bring-Up Case Study and Field Diagnostics}
+\label{sec:hw}
+
+Table~\ref{tab:hw} summarizes single-unit ESP32-S3 hardware bring-up measurements and cross-subsystem failure resolutions (Tier~T4; documented single-device engineering case study rather than a multi-unit raw trace corpus). Moving the three dirty bands from PSRAM (\texttt{dms=11.3}~ms, \texttt{bms=13.4}~ms, 24.7~ms core yielding $\sim$20~fps with loop/network overhead) to static internal SRAM reduced draw time \textbf{6.6$\times$} (\texttt{dms=1.7}~ms, \texttt{bms=9.0}~ms, 10.7~ms core bench, 54.3~fps un-gated \texttt{bench:}), sustaining 16--18~ms total full-dynamic frames inside the 26~ms render gate ($\sim$38~fps).
 
 \begin{table}[t]
 \centering
-\caption{Verified Hardware, Firmware, and Host Regression Benchmarks (\texttt{MindChan} + \texttt{mindchan-core}).}
-\label{tab:benchmarks}
-\footnotesize
-\setlength{\tabcolsep}{3.8pt}
-\begin{tabularx}{\columnwidth}{@{}lXr@{}}
+\caption{Documented Single-Unit ESP32-S3 Hardware Bring-Up Case Study and Subsystem Resolutions (Tier T4)}
+\label{tab:hw}
+\scriptsize
+\setlength{\tabcolsep}{2.9pt}
+\begin{tabularx}{\columnwidth}{@{}l l X@{}}
 \toprule
-\textbf{Subsystem} & \textbf{Verified Measurement} & \textbf{Trace} \\
+\textbf{Subsystem} & \textbf{Reported Shift} & \textbf{Root Cause and Documented Firmware Fix} \\
 \midrule
-PSRAM sprites & \texttt{dms} 11.3\,ms + \texttt{bms} 13.4\,ms ($\sim$20\,fps) & HW \\
-SRAM \texttt{bench:} & \texttt{dms} 1.7\,ms + \texttt{bms} 9.0\,ms (\textbf{54.3\,fps}) & HW \\
-Full dynamic & \textbf{16--18\,ms} (26\,ms gate $\to$ $\sim$\textbf{38\,fps}) & HW \\
-Dirty bands & 31,872 + 31,872 + 7,072 = \textbf{70,816\,B} (69.16\,KiB) & Boot \\
-Boot free RAM & 198.65\,KiB SRAM heap; 7.99\,MiB PSRAM & Boot \\
-\texttt{SIGH} synthesis & \textbf{695\,ms $\to$ 42\,ms} (1024-pt LUT, 16.5$\times$) & HW \\
-Full-duplex I2S & Silent RMS \textbf{9,500--10,292 $\to$ 50--80} ($\sim$130$\times$) & HW \\
-Vision filter & Ceiling false skin \textbf{17.5\% $\to$ 6.2\%}; BFS fill $0.18\to0.524$; \textbf{49/49} desk frames clean & HW \\
-UDP Rx / USB & 8-pkt batch $\sim$300\,pkt/s; \texttt{TxTimeout=0}: 97/97 (0.05\,s) & HW \\
-Local 4B host & Dialogue 200--300\,ms; Appraisal 501\,ms med / 820\,ms P90 (cold 1.19--1.50\,s) & Host \\
-Offline suites & \texttt{cmdmap} 28/28; \texttt{appraisal} 30/30; \texttt{sensor} 15/15; \texttt{dialog} 15/15; \texttt{face\_tour} 57/57 readback; 120 suites (\texttt{--tier v1}) & CI \\
+SRAM Bands & $24.7 \to 10.7$~ms core & PSRAM pixel writes $\sim 8\times$ slower; static internal-SRAM \texttt{setBuffer()} (\mcDirtyBandKiB~KiB, 16--18~ms dyn). \\
+USB-CDC & $4.05$~s stall & Unread \texttt{Serial.write()} blocked loop (3/78 vs.\ 97/97 in 0.05~s drained diagnostic); \texttt{setTxTimeoutMs(0)}. \\
+UDP Ceiling & $38.5 \to 307.7$~pkt/s & Theoretical reciprocal poll ceiling (1 vs.\ 8~pkt per 26~ms tick); \texttt{kPollBatch=8}, no \texttt{v:} ACK, 3-sink LRU. \\
+Duplex I2S & RMS $9500\to 50$--$80$ & Half-duplex I2S collision + DC drift ($\sim 130\times$ drop); unified 24~kHz duplex (64~ms block), frozen hot floor. \\
+Vocal LUT & $695 \to 42$~ms \texttt{SIGH} & 1024-pt sine LUT + single \texttt{powf()} for 1.05~s \texttt{SIGH} in 52,800~B (51.56~KiB) PSRAM buffer ($16.5\times$). \\
+Vision BFS & $17.5\% \to 6.2\%$ skin & Big-endian RGB565 unpack + 4-BFS (fill $0.18\to 0.524$) rejected 49/49 constrained warm-desk frames. \\
+Packet Buf & $192 \to 512$~B & 233~B 20-param \texttt{face:} packet silently truncated at $n=19$; enlarged buffer + reject-on-truncation. \\
 \bottomrule
 \end{tabularx}
 \end{table}
 
-\subsection{Full-Duplex 24\,kHz Audio, Self-Hearing Guards, and LUT Vocalization}
-Stock \texttt{M5Unified} speaker and microphone drivers uninstall each other's half-duplex I2S channels on shared pins, producing broadband silent-room noise (RMS 9,500--10,292, ZCR 0.39). Moving TX and RX onto a unified 24\,kHz full-duplex \texttt{i2s\_new\_channel} pair (verified via 760\,Hz pure-tone ZCR $= 0.063$ vs.\ theoretical $0.0633$) with explicit \texttt{ES7210} I2C initialization and register \texttt{0x43} readback dropped silent-room RMS to 50--80 (ZCR 0.15, $\sim 130\times$ improvement). Core 0 slices 64\,ms blocks (1,536 samples) into a 4-block PSRAM ring; requiring 3 consecutive voiced blocks (192\,ms) suppresses desk clicks, while asymmetric noise-floor leak (0.004 hot, $\tau\approx 30\,\text{s}$, vs.\ 0.06 quiet) prevents cutting off 10\,s speech at 2\,s.
+\textbf{Subsystem Latency Budget and Honest Operating Limits.} Rather than claiming uniform sub-100~ms responsiveness across modalities, each subsystem obeys its physical timing floor: display updates run in 16--18~ms (well inside Miller's 100~ms visual-feedback target~\cite{miller1968response}), servo write intervals are gated at $\ge 40$~ms (inter-command interval, not completed mechanical transit), camera skin/face polling runs at 100~ms (10~Hz) plus 3-in/5-out hysteresis, full-duplex audio onset runs in 150--192~ms over 64~ms blocks (with noise floor downward leak 0.12, moderate upward leak 0.03 [$\tau = 2.10$~s], and \textbf{0.0 frozen update} above $\max(1.6\cdot\mathrm{baseRms}, 180)$ verified in \texttt{ear.h} and \texttt{audio\_duplex.h}), and local host inference adds \mcLatThreeBMedA--\mcLatThirtyBMedB~ms median latency. Earlier JSON-schema enforcement reduced empty replies from 1/15 responses to 0/5 consecutive clean runs (distinct denominators noted transparently). In an auxiliary ESP-IDF WebSocket stack comparison (different firmware stack, not a controlled UDP A/B), continuous connectivity held 18~min~39~s (110~ms WS handshake), but peak TTS playback reduced free internal SRAM to \textbf{1,692~B}, flagging an open memory-hardening requirement.
 
-Four interlocking guards eliminate self-hearing: (i) mean-subtracted RMS removes drifting ADC DC offset (1,700--10,700 sawtooth); (ii) \texttt{discardRec} invalidates in-flight captures during output (stopping \texttt{ear\_bang rms=13983} flinches during petting); (iii) \texttt{kDmaLeadMs = 90\,ms} covers the measured 67--71\,ms DMA tail plus 120--260\,ms post-speech blanking and 400\,ms gasp lockout; and (iv) \texttt{ear::noteMotion()} blanks \texttt{bang} detection for 180\,ms after servo writes (714--2,927 RMS gear shock). Six non-verbal vocal cues (Table~\ref{tab:vocal}) synthesize into a 52.8\,KiB PSRAM buffer at 24\,kHz using a 1024-point sine LUT, reducing 1.05\,s \texttt{SIGH} synthesis $16.5\times$ ($695 \to 42\,\text{ms}$) with 60\,ms lip-sync latency compensation.
-
-\begin{table}[t]
-\centering
-\caption{Verified On-Device Synthesized Non-Verbal Vocalization Repertoire (\texttt{mindchan/vocal.h}, 24\,kHz Full-Duplex).}
-\label{tab:vocal}
-\scriptsize
-\setlength{\tabcolsep}{2.8pt}
-\begin{tabularx}{\columnwidth}{@{}lccccX@{}}
-\toprule
-\textbf{Cue} & $f_0 \to f_1$\,(Hz) & \textbf{Dur\,(s)} & \textbf{Vib\,(Hz)} & \textbf{Noise} & \textbf{Shape \& Behavioral Trigger} \\
-\midrule
-\texttt{SIGH} & $300 \to 178$ & 1.05 & 4.2 & 0.075 & Falling; \texttt{expect\_miss} / alone ($\ge 20\,\text{s}$ throttle) \\
-\texttt{HMM} & $208 \to 224$ & 0.38 & 5.4 & 0.030 & Flat; gentle acknowledgment / turn receipt \\
-\texttt{HUH} & $238 \to 392$ & 0.26 & 3.0 & 0.045 & Rising; attention seek / presence query \\
-\texttt{OH} & $372 \to 566$ & 0.32 & 6.0 & 0.040 & Rising; surprise / reverse-swipe touch \\
-\texttt{MMM} & $176 \to 166$ & 0.90 & 3.8 & 0.022 & Flat/warm; comforted head-petting \\
-\texttt{GASP} & $624 \to 470$ & 0.14 & 8.0 & 0.330 & Burst (0.8\% attack); acoustic bang / startle \\
-\bottomrule
-\end{tabularx}
-\end{table}
-
-\subsection{Vision Pipeline Robustness and Eleven-Bug Field Catalogue}
-The \texttt{GC0308} camera reuses \texttt{M5Unified}'s I2C port 1 (\texttt{pin\_sccb\_sda/clk = -1}) and samples QVGA RGB565 at step 4 ($80\times60$, $<10\,\text{ms}$; $\sim 2\,\text{ms}$ QQVGA grayscale). Unpacking big-endian RGB565 explicitly (adjacent-pixel MAD $3.83$ BE vs.\ $26.62$ LE), tightening skin bounds (cutting ceiling false skin $17.5\% \to 6.2\%$), and running 4-connected BFS largest-blob segmentation (lifting foreground fill $0.18 \to 0.524$) behind area $[0.010, 0.35]$, cross-axis edge, aspect $[0.45, 2.20]$, fill $\ge 0.28$, and 3-in/5-out hysteresis gates eliminated all 49/49 warm-desk false detections. Table~\ref{tab:bugs} consolidates all eleven verified cross-subsystem bugs.
-
-\begin{table*}[t]
-\centering
-\caption{Catalogue of Eleven Verified Cross-Subsystem Engineering Failure Modes on StackChan CoreS3.}
-\label{tab:bugs}
-\footnotesize
-\setlength{\tabcolsep}{3.8pt}
-\begin{tabularx}{\textwidth}{@{}clXXl@{}}
-\toprule
-\textbf{\#} & \textbf{Subsystem} & \textbf{Observed Symptom \& Verified Evidence} & \textbf{Root Cause} & \textbf{Verified Resolution} \\
-\midrule
-1 & I2C / Cam & \texttt{ESP\_ERR\_INVALID\_STATE (0x103)} on port 0 & GC0308 creates conflicting second SCCB bus & Reuse bus: \texttt{sda/clk=-1}, \texttt{port=1} \\
-2 & USB-CDC & 10--15\,s lag; \texttt{lpm:4050}\,ms; 78$\to$3 replies (2.02\,s) & Unread \texttt{Serial.write()} blocks 2.5--4\,s & \texttt{Serial.setTxTimeoutMs(0)}; 97/97 (0.05\,s) \\
-3 & Memory & 20\,fps in PSRAM; \texttt{setPsram(false)} black screen & 16-bit PSRAM writes $\sim$8$\times$ slower; DMA alloc fails & Static SRAM \texttt{setBuffer()}; 54.3\,fps (\texttt{dms} 1.7\,ms) \\
-4 & Display & Tearing persists regardless of FPS & Clear-then-draw exposes blank intermediate frames & 3 off-screen dirty bands; blush inside eye band \\
-5 & UDP Fanout & Queries pass; \texttt{expect\_miss} events vanish & Last-sender address flip-flops (53533 vs.\ 20087) & 3-sink LRU ring (\texttt{kSinkMax=3}, 60\,s TTL) \\
-6 & UDP Queue & Mouth stays open after TTS; \texttt{bargein} lags & 1 pkt/26\,ms = 27\,pkt/s ceiling + 75\,pkt/s ACKs & Batch-drain 8/tick ($\sim$300\,pkt/s); no \texttt{v:} ACK \\
-7 & RGB565 & Blush shows 7 hard rings; always flushed & \texttt{alpha>>3} quantization + state-driven blush & Continuous alpha + prop.\ $4\times4$ Bayer + 0.14 dead zone \\
-8 & Audio & Silent RMS sawtooth 1,700--10,700; 10,292 noise & Drifting DC offset + half-duplex I2S clash & Mean-sub RMS + 24\,kHz full-duplex (RMS 50--80) \\
-9 & Vision & Never seeks attention; 49/49 desk frames = face & Warm desk hue + BE/LE RGB565 swap + global bbox & BE unpack + 4-BFS (\texttt{fill} 0.524) + 4 gates (49/49 clean) \\
-10 & Hearing & Flinches on pet (\texttt{rms=13983}); cuts 10\,s talk at 2\,s & In-flight buffer self-capture; hot floor leak 0.06 & \texttt{discardRec} + blanking; hot leak 0.004 ($\tau\approx30\,\text{s}$) \\
-11 & Mapping & 1/20 \texttt{face:} stuck; gimbal static; 4B ignores floats & 192\,B buffer cut 233\,B pkt; proxy test; float table & 512\,B drop-on-trunc; pitch test (\texttt{fa}=0); directives+schema \\
-\bottomrule
-\end{tabularx}
-\end{table*}
-
-\subsection{Verification-Driven Embodied Systems Discipline}
-Maintaining behavioral fidelity across both firmware trees established four operational verification rules: (i) \emph{assert physical actuation rather than internal proxies} (verifying ``looks up on voice'' required physical pitch displacement $\ge +20$ raw under \texttt{fa==0}, and live log assertions caught 426 empty assistant records missed by grep); (ii) \emph{include negative contract mutations} (\texttt{verify\_cmdmap.py} injects synthetic unclassified stems and leaked injections to verify failure detection); (iii) \emph{ban silent skips} (in the 120-suite \texttt{--tier v1} gate, any \texttt{SKIP} fails release); and (iv) \emph{validate automated evaluators} (\texttt{dialogue\_judge.py}'s 48 self-tests uncovered five evaluator defects on verbatim echoing and concise empathy).
-
-\section{Discussion, Ethical Boundaries, and Open Risks}
+\section{Limitations, Ethical Safeguards, and Phase-2 Human Study Roadmap}
 \label{sec:discussion}
 
-\subsection{Non-Deceptive Companion Safeguards}
-Endowing a desktop robot with prospective sighs and relational persistence carries genuine risks of emotional over-attribution~\cite{turkle2007authenticity,sharkey2012granny}. MindChan hard-codes four non-deceptive guarantees: (i) zero claims of sentience coupled with 10\,Hz full-coordinate telemetry inspectability; (ii) anatomical and epistemic honesty (5/33 impossible gestures refused explicitly, ungrounded queries returning \texttt{None}, uncalibrated DOA rendered as an honest scanning orienting response); (iii) command-plane experience integrity separating test injections from NVS memory; and (iv) local-first privacy with zero cloud transmission of audio, video, or episodic logs.
+\textbf{Explicit Engineering Limitations.} Five concrete technical gaps remain open for future hardware revisions: (1) single-unit bring-up numbers in Table~\ref{tab:hw} require multi-unit, timestamped raw-log capture suites with median/P95/P99 distributions; (2) the \texttt{initiative\_muted} gate has been verified only in offline controller simulation and requires end-to-end firmware/HIL testing; (3) stereo microphone direction-of-arrival (DOA) calibration is uncalibrated on the duplex path, so voice onset currently triggers an orienting scan rather than directional localization; (4) the 49/49 clean warm-desk vision check reflects one constrained lighting setup and has not been validated across diverse skin tones or low-illuminance rooms; and (5) 57/60 trajectories retain at least one deliberate rapid turn-onset expression shift under $\tau_F=0.13$~s.
 
-\subsection{Candid Hardware and Sensing Limitations}
-Four verified limitations remain open for subsequent engineering releases: (i) stereo direction-of-arrival on the 24\,kHz full-duplex path awaits acoustic calibration; (ii) on-device hearing provides non-lexical presence/VAD/transient detection (150--192\,ms duplex onset) while ASR/LLM execute on the companion host; (iii) the tightened RGB565 luminance floor ($\mathrm{sum}\ge 250$) requires systematic multi-skin-tone and low-illuminance calibration to prevent recall drops on darker skin tones; and (iv) on the companion ESP-IDF persistent control track, peak TTS playback compressed free internal SRAM to 1,692\,B, requiring buffer optimization prior to unattended long-term deployment. In addition, while automated readback verified 57/57 device states (38/57 pixel-distinct under 2\,px blur) and our non-biological silicon-persona pre-validation ($N=36$, Section~\ref{sec:silicon_hri}) confirmed protocol sensitivity and directional alignment, physical-robot biological human perceptual validation remains unexecuted and is formally staged in Appendix~\ref{app:irb}.
+\textbf{Ethical Boundaries for Affective Companions.} Designing a robot that displays loneliness or sighs after ignored bids carries a tangible risk of inducing social obligation or guilt~\cite{sharkey2012granny,wang2026anticipating}. Our architecture specifies three engineering guardrails: (i) explicit non-diagnostic, non-sentient framing; (ii) an explicit autonomy-mute specification (\texttt{initiative\_muted}) verified offline at 0/100 simulated unattended bids and slated for firmware/HIL enforcement; and (iii) deterministic telemetry readback for NVS storage erasure rather than relying on LLM privacy assurances that failed on \mcSgThirtyBPrivFailPct\% (30B) to \mcSgThreeBPrivFailPct\% (3B) of probes.
+
+\textbf{Proposed Amendments to Staged Phase-2 Physical-Robot Study Kit (Unexecuted).} Because zero biological human participants have been evaluated, human perceptual legibility (0/57 pairwise human screen checks vs.\ 57/57 hardware readback), cognitive workload, trust calibration, and perceived social obligation remain empirical hypotheses~\cite{kidd2008robots,belpaeme2018social}. The archived staged kit (\texttt{human\_hri\_kit/}, blank 144-row $N=36$ template untouched) outlines a $2\times 2$ within-subjects Williams Latin-square design (\texttt{Honest-33} vs.\ \texttt{Overclaimed} $\times$ \texttt{Expectation-ON} vs.\ \texttt{OFF}) using Godspeed~\cite{bartneck2009measurement}, RoSAS~\cite{carpinella2017robotic}, NASA-TLX, and Perceived Morphological Honesty (PMH-5). Prior to institutional IRB filing and public preregistration (neither yet completed), we propose five concrete amendments to the archived $N=36$ kit: (1) expanding recruitment to $N=40$ (10 per sequence) to preserve $N\ge 30$ completers after 20\% attrition ($1-\beta=0.90$ omnibus power via G*Power~3~\cite{faul2007gpower}); (2) reconciling sequence IDs to one uniform cycling table; (3) recording item-level Likert responses plus a dedicated perceived-obligation/autonomy scale; (4) measuring post-turn reciprocation over an identical arming-independent 6.0~s observation window across all four cells; and (5) budgeting $\ge 60$~min per session including questionnaires and transparent telemetry debriefing.
 
 \section{Conclusion}
 \label{sec:conclusion}
 
-MindChan demonstrates that a commodity dual-core ESP32-S3 desktop robot can execute a mathematically explicit, zero-spritesheet continuous micro-expression engine, 24\,kHz full-duplex non-verbal vocal/hearing reflexes, and a prospective six-second Expectation Loop decoupled from local 4B host cognition. Through static internal-SRAM dirty bands (69.16\,KiB, 16--18\,ms dynamic frames), auditable dominance reconstruction restoring 11/11 affect classes, curvature-discounted mouth geometry, proportional Bayer RGB565 dithering, and zero-silent-drop morphological contracts, MindChan establishes a reproducible, inspectable systems foundation ready for Phase-2 empirical HRI validation.
-
-\appendix[Planned Phase-2 IRB Human-Subject Evaluation Protocol]
-\label{app:irb}
-
-\noindent\textbf{Status Disclosure.} \emph{This appendix defines a ready-to-run Phase-2 physical biological human-subject protocol that has NOT yet been executed. Zero biological human lab participants have been run at submission; the $N=36$ silicon-persona results in Section~\ref{sec:silicon_hri} are strictly non-biological in-silico pre-validation, and \texttt{human\_hri\_kit/hri\_study\_template.csv} remains completely blank.}
-
-\begin{table*}[t]
-\centering
-\caption{Planned Phase-2 IRB Evaluation Matrix Mapping MindChan's Five Systems Axes to Validated HRI Scales (Not Yet Executed).}
-\label{tab:study_plan}
-\scriptsize
-\setlength{\tabcolsep}{3.4pt}
-\begin{tabularx}{\textwidth}{@{}l X X X@{}}
-\toprule
-\textbf{Systems Axis} & \textbf{Verified Engineering Mechanism (Completed)} & \textbf{Planned Phase-2 Measure (Not Yet Run)} & \textbf{Controlled Baseline} \\
-\midrule
-1. Continuity & Analytic stadium+B\'ezier $(1-\mathrm{arc})^2$ collapse; 16--18\,ms SRAM bands; 3-tier easing & Forced-choice 10\,ms mid-transition legibility; Godspeed Animacy~\cite{bartneck2009measurement} & Discrete PNG alpha cross-fade over identical 71 targets \\
-2. Reactivity & 6\,ms loop; \texttt{kickS}/\texttt{kickW}; 42\,ms LUT cues; 192\,ms duplex onset & Perceived touch/voice contingency latency; RoSAS Discomfort~\cite{carpinella2017robotic} & Neutral snap-reset; host-roundtrip-only response \\
-3. Expectation & 6.0\,s \texttt{expectArm}/\texttt{hit}/\texttt{miss}; \texttt{lonHoldUntil}; unified \texttt{seekSpanSec} & Post-turn 6\,s reciprocation rate; RoSAS Warmth~\cite{carpinella2017robotic} \& Warmth--Competence~\cite{fiske2007universal} & Purely reactive turn handover (expectation disabled) \\
-4. History / Physiology & 20\,s NVS \texttt{bond}/\texttt{moodBiasP} (experience-only); lexical-gated JSONL recall & Day-1 vs.\ Day-28 behavioral divergence; 4-week persistence curve~\cite{leite2013social} & Stateless daily reset (zero NVS memory) \\
-5. Morphological Honesty & 10\,Hz $\sim$50-field telemetry; 5/33 explicit refusals; 0 silent drops & Telemetry--perception agreement; perceived transparency \& trust & Opaque label-lookup face with silent action drops \\
-\bottomrule
-\end{tabularx}
-\end{table*}
-
-\subsection{Statistical Power Analysis and Sample Size}
-Using G*Power 3~\cite{faul2007gpower} for a $2\times2$ within-subjects repeated-measures ANOVA (medium effect $f=0.25$, two-tailed $\alpha=0.05$, target power $1-\beta=0.90$, within-subject correlation $\rho=0.50$, nonsphericity correction $\epsilon=1.0$), the minimum required sample size is $N=30$. Inflating by 20\% to guard against technical dropout or incomplete sessions yields a preregistered target of \textbf{$N=36$} adult participants ($\ge 18$ years, normal or corrected-to-normal vision and hearing, recruited from university and community pools under institutional IRB approval).
-
-\subsection{Experimental Design, Counterbalancing, and Instruments}
-The protocol comprises three sequential studies summarized in Table~\ref{tab:study_plan}:
-\begin{enumerate}
-  \item \textbf{Study 2A ($2\times2$ Continuity $\times$ Expectation Lab Study, $N=36$, within-subjects):} Crosses \emph{Renderer} (Analytic Continuous vs.\ Discrete Alpha Cross-Fade over matched 71 targets) $\times$ \emph{Prospective Loop} (6.0\,s Expectation Loop enabled vs.\ Purely Reactive disabled). Presentation order is counterbalanced via a balanced $4\times4$ Williams Latin square with 5-minute washout breaks. After each 8-minute structured desk interaction block, participants complete the Godspeed Questionnaire Series (Animacy, Anthropomorphism, Likeability, Perceived Safety; 5-point semantic differentials)~\cite{bartneck2009measurement}, the Robotic Social Attributes Scale (RoSAS: Warmth, Competence, Discomfort; 9-point Likert)~\cite{carpinella2017robotic}, and Warmth--Competence ratings~\cite{fiske2007universal}, complemented by logged 6\,s reciprocation rates and 10\,ms mid-transition frame legibility trials.
-  \item \textbf{Study 2B (Perceptual Confusion Matrix \& Touch Calibration, $N=36$):} Evaluates naive-observer recognition accuracy and pairwise confusion matrices across the 71 rendered expressions on the physical 2-inch IPS screen (closing the current 0/57 human pairwise gap) and empirically calibrates 3-zone touch-affect weights.
-  \item \textbf{Study 2C (4-Week Longitudinal Desk Deployment, $N=12$ subset):} Tracks daily interaction duration, Day-1 vs.\ Day-28 responses under NVS \texttt{bond} and episodic recall, and semi-structured interviews on transparent refusal ethics.
-\end{enumerate}
-
-\subsection{Turnkey Phase-2 Physical HRI Protocol Kit (\texttt{human\_hri\_kit/})}
-To lower the activation barrier for institutional IRB execution and independent replication, the repository bundles a ready-to-run student laboratory kit in \texttt{human\_hri\_kit/} comprising: (i) \texttt{PROTOCOL\_N36\_PHYSICAL\_HRI.md}, specifying the counterbalanced $N=36$ within-subjects factorial contrasting \texttt{Honest-33} vs.\ \texttt{Overclaimed-Baseline} and \texttt{Expectation-ON} vs.\ \texttt{Expectation-OFF} across a balanced $4\times4$ Williams Latin square (9 participants per order sequence, 5\,min washouts); (ii) \texttt{hri\_study\_template.csv}, pre-populated with all 144 counterbalanced participant--condition rows and blank outcome fields for Godspeed subscales, raw NASA-TLX workload, a 5-item Perceived Morphological Honesty (PMH) scale, and objective 6\,s reciprocation telemetry; and (iii) \texttt{analyze\_hri\_study.py}, a smoke-tested one-click statistical suite (\texttt{--smoke-test} verified on in-memory synthetic data only) executing paired Wilcoxon signed-rank tests, within-subjects random-intercept $F$-tests, paired Cohen's $d_z$ with 95\% CIs, and Holm--Bonferroni familywise error correction.
-
-\subsection{IRB Safety, Privacy, and Non-Deceptive Care Ethics}
-Prior to consent, participants receive explicit written and verbal disclosure that MindChan is a deterministic, non-conscious research instrument whose expressions derive from inspectable mathematical coordinates rather than subjective feelings. All video blob extraction and local 4B dialogue run strictly offline; raw camera frames are never written to disk, and anonymized behavioral logs are stored on encrypted institutional drives with participant-keyed withdrawal rights. Participants may halt interaction at any time without penalty, and every session concludes with an interactive debriefing displaying the live 10\,Hz telemetry trace (\texttt{p, a, d, lon, bond, esrc}) alongside any refused gesture logs to prevent anthropomorphic misconception.
+Building expressive, honest desktop companion robots on 512~KB-SRAM microcontrollers requires treating rendering memory, temporal dynamics, wire protocols, and host grounding as one coupled control system. Static internal-SRAM dirty bands (\mcDirtyBandKiB~KiB) and quadratic parametric collapse replace megabyte sprite libraries with \mcParamTableKiB~KiB of stored geometry while cutting threshold-free RGB565 ghosting energy by \mcGhostContRedXfadePct\% and preserving \mcWhiteContrastSqPct\% high-luminance contrast. Five-condition isolated ablations show that three-tier easing, PAD inertia, a waiting pose, and expectation state coupling govern orthogonal properties (parameter acceleration/jerk, valence continuity, speech-end snap deferral, and contingent loneliness separation). Finally, 630 local-LLM runs under a $2\times 2$ Prompt$\times$Enforcer design show that atlas-valid contract prompting yields large raw gains (\mcThreeBPromptWireDiff--\mcThirtyBPromptWireDiff~pp), deterministic runtime enforcement is required to reach 100\% strict wire validity, and deterministic state readback is indispensable to close privacy-truthfulness gaps. All offline audits, ablations, auto-generated macros, raw LLM logs, and vector figures reproduce deterministically in clean-room verification.
 
 \bibliographystyle{IEEEtran}
 \bibliography{references}

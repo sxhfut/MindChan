@@ -1,24 +1,21 @@
 {
-  "journal_7grams": 10867,
-  "conf_7grams": 5702,
-  "shared_7grams": 215,
-  "conf_containment_in_journal_pct": 3.77,
-  "jaccard_pct": 1.31,
+  "journal_7grams": 5507,
+  "conf_7grams": 2396,
+  "shared_7grams": 13,
+  "conf_containment_in_journal_pct": 0.54,
+  "jaccard_pct": 0.16,
   "journal_figs": [
-    "../figures/jour_fig1_kinematics_architecture.pdf",
-    "../figures/jour_fig2_nem_dominance_ablation.pdf",
-    "../figures/jour_fig4_expectation_ablation_dynamics.pdf",
-    "../figures/jour_fig5_dual_frontier_stress_test.pdf",
-    "../figures/jour_fig6_silicon_persona_hri_n36.pdf",
-    "../figures/jour_fig3_rendering_determinism_dither.pdf"
+    "../figures/jour_fig1_system_architecture.pdf",
+    "../figures/jour_fig2_dominance_and_clamp_audit.pdf",
+    "../figures/jour_fig3_rendering_baseline_and_dither.pdf",
+    "../figures/jour_fig4_isolated_controller_ablation.pdf",
+    "../figures/jour_fig5_causal_host_and_safeguards.pdf"
   ],
   "conf_figs": [
-    "../figures/conf_fig1_embodied_design_overview.pdf",
-    "../figures/conf_fig2_morphological_honesty.pdf",
-    "../figures/conf_fig3_expectation_microinteraction.pdf",
-    "../figures/conf_fig4_edge_host_latency_profile.pdf",
-    "../figures/conf_fig5_dual_frontier_interaction_stress.pdf",
-    "../figures/conf_fig6_silicon_persona_user_panel.pdf"
+    "../figures/conf_fig1_face_grammar_vectors.pdf",
+    "../figures/conf_fig2_honest33_taxonomy.pdf",
+    "../figures/conf_fig3_handover_microinteraction.pdf",
+    "../figures/conf_fig4_latency_and_safeguards.pdf"
   ],
   "shared_fig_stems": [],
   "verdict": "CLEAN_DISTINCT"

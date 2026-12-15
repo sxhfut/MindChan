@@ -29,8 +29,11 @@ from __future__ import annotations
 
 import argparse
 import csv
+import datetime
+import hashlib
 import json
 import math
+import re
 from pathlib import Path
 from typing import Any
 
@@ -92,25 +95,28 @@ COND_MAP = {
 }
 
 
-def holm_bonferroni(p_values: list[float]) -> list[float]:
-    """Exact Holm-Bonferroni step-down adjusted p-values preserving original order."""
-    m = len(p_values)
-    order = np.argsort(p_values)
-    adj_sorted = np.empty(m, dtype=np.float64)
+def holm_bonferroni(p_values: list[float | None]) -> list[float | None]:
+    """Exact Holm-Bonferroni step-down adjusted p-values preserving original order.
+    Skips None (e.g., undefined parametric p on degenerate zero-variance contrasts)."""
+    valid_idx = [i for i, p in enumerate(p_values) if p is not None and math.isfinite(p)]
+    out: list[float | None] = [None] * len(p_values)
+    if not valid_idx:
+        return out
+    m = len(valid_idx)
+    valid_ps = [float(p_values[i]) for i in valid_idx]
+    order = np.argsort(valid_ps)
     running_max = 0.0
-    for rank, idx in enumerate(order):
-        val = (m - rank) * float(p_values[idx])
+    for rank, pos in enumerate(order):
+        val = (m - rank) * valid_ps[pos]
         running_max = max(running_max, val)
-        adj_sorted[rank] = min(1.0, running_max)
-    out = np.empty(m, dtype=np.float64)
-    for rank, idx in enumerate(order):
-        out[idx] = adj_sorted[rank]
-    return [float(x) for x in out]
+        out[valid_idx[pos]] = float(min(1.0, running_max))
+    return out
 
 
 def paired_contrast_stats(a: np.ndarray, b: np.ndarray) -> dict[str, Any]:
-    """Compute Wilcoxon signed-rank, rank-biserial r, paired t, mixed-effects F, and Cohen's d_z."""
-    diff = np.asarray(a, dtype=np.float64) - np.asarray(b, dtype=np.float64)
+    """Compute Wilcoxon signed-rank (tie-stabilized to 8 decimals), rank-biserial r,
+    paired t, exact 1-df within-subject F = t^2, and Cohen's d_z with 95% CI."""
+    diff = np.round(np.asarray(a, dtype=np.float64) - np.asarray(b, dtype=np.float64), 8)
     n = len(diff)
     mean_d = float(np.mean(diff))
     sd_d = float(np.std(diff, ddof=1)) if n > 1 else 0.0
@@ -119,20 +125,33 @@ def paired_contrast_stats(a: np.ndarray, b: np.ndarray) -> dict[str, Any]:
     ci_lo = mean_d - t_crit * se_d
     ci_hi = mean_d + t_crit * se_d
 
+    degenerate_const_nonzero = False
+    t_stat: float | None
+    p_t: float | None
+    f_rm: float | None
+    dz: float | None
+    dz_ci: list[float] | None
     if sd_d > 1e-12:
         t_stat = mean_d / se_d
         p_t = float(2.0 * stats.t.sf(abs(t_stat), df=n - 1))
-        f_rm = float(t_stat * t_stat)  # Exact random-intercept within-subject F(1, n-1)
+        f_rm = float(t_stat * t_stat)  # Exact 1-df balanced within-subject contrast F(1, n-1)
         dz = mean_d / sd_d
+        se_dz = math.sqrt((1.0 / n) + (dz * dz) / max(1.0, 2.0 * (n - 1)))
+        dz_ci = [round(dz - t_crit * se_dz, 3), round(dz + t_crit * se_dz, 3)]
+    elif abs(mean_d) > 1e-12:
+        # Constant nonzero difference across all subjects: parametric t/F/d_z undefined (sd=0).
+        # Rely on Wilcoxon signed-rank test; omit from parametric Holm-Bonferroni adjustment.
+        degenerate_const_nonzero = True
+        t_stat, p_t, f_rm, dz, dz_ci = None, None, None, None, None
     else:
         t_stat, p_t, f_rm, dz = 0.0, 1.0, 0.0, 0.0
+        dz_ci = [0.0, 0.0]
 
     nz = diff[np.abs(diff) > 1e-12]
     if len(nz) > 0:
-        w_res = stats.wilcoxon(a, b, zero_method="wilcox", alternative="two-sided")
+        w_res = stats.wilcoxon(diff, zero_method="wilcox", alternative="two-sided")
         w_stat = float(w_res.statistic)
         p_w = float(w_res.pvalue)
-        # Rank-biserial correlation r = 1 - 2W / (n_nz*(n_nz+1)/2) signed by median diff
         denom = len(nz) * (len(nz) + 1) / 2.0
         ranks = stats.rankdata(np.abs(nz))
         w_plus = float(np.sum(ranks[nz > 0]))
@@ -152,10 +171,12 @@ def paired_contrast_stats(a: np.ndarray, b: np.ndarray) -> dict[str, Any]:
         "wilcoxon_W": round(w_stat, 2),
         "wilcoxon_p": p_w,
         "rank_biserial_r": round(r_rb, 3),
-        "lmm_within_F_1_df": round(f_rm, 3),
-        "paired_t": round(t_stat, 3),
+        "paired_1df_within_subject_F": round(f_rm, 3) if f_rm is not None else None,
+        "paired_t": round(t_stat, 3) if t_stat is not None else None,
         "paired_t_p": p_t,
-        "cohens_dz": round(dz, 3),
+        "cohens_dz": round(dz, 3) if dz is not None else None,
+        "cohens_dz_ci95": dz_ci,
+        "degenerate_constant_nonzero": degenerate_const_nonzero,
     }
 
 
@@ -248,13 +269,15 @@ def _analyze_metric_block(
     complete_pids: list[str],
     metrics: list[tuple[str, str, tuple[float, float]]],
 ) -> tuple[dict[str, dict[str, dict[str, float]]], dict[str, dict[str, Any]], list[str]]:
-    range_warnings: list[str] = []
+    range_errors: list[str] = []
     for pid in complete_pids:
         for cid, r in by_p[pid].items():
             for col, _lbl, (lo, hi) in metrics:
                 v = float(r[col])
-                if not (lo <= v <= hi):
-                    range_warnings.append(f"{pid}/{cid}/{col}={v} outside [{lo},{hi}]")
+                if not math.isfinite(v) or not (lo <= v <= hi):
+                    range_errors.append(f"{pid}/{cid}/{col}={v} outside [{lo},{hi}]")
+    if range_errors:
+        raise ValueError(f"Out-of-range metric values detected ({len(range_errors)}): {range_errors[:5]}")
 
     effects: dict[str, dict[str, Any]] = {
         "morphology_main_Honest33_vs_Overclaimed": {},
@@ -302,41 +325,203 @@ def _analyze_metric_block(
             fam_dict[k]["wilcoxon_p_holm"] = pw
             fam_dict[k]["paired_t_p_holm"] = pt
 
-    return cell_means, effects, range_warnings
+    return cell_means, effects, []
+
+
+IRB_PROTOCOL_RE = re.compile(r"^(?:IRB|REC|EC|HREC)-[A-Z0-9]{2,12}-(?:202[5-9]|203\d)-[A-Z0-9]{2,12}$")
+IRB_DATE_RE = re.compile(r"^20(?:2[5-9]|3\d)-(?:0[1-9]|1[0-2])-(?:0[1-9]|[12]\d|3[01])$")
+FORBIDDEN_IRB_TOKENS = ("TEST", "FAKE", "DUMMY", "DEMO", "MOCK", "SAMPLE", "TBD", "PENDING", "NONE", "NULL", "XXX")
+NON_BIO_MODE_TOKENS = ("NON_BIOLOGICAL", "SIMULATED", "SYNTHETIC", "SILICON", "IN_SILICO", "SMOKE", "MOCK", "LLM")
+
+
+def _validate_irb_credentials(irb_protocol_id: str | None, irb_approval_date: str | None, study_mode: str | None) -> bool:
+    """Validate strict institutional IRB credentials; reject test placeholders, invalid calendar dates, or conflicting modes."""
+    if not irb_protocol_id:
+        return False
+    pid_up = irb_protocol_id.strip().upper()
+    if any(tok in pid_up for tok in FORBIDDEN_IRB_TOKENS):
+        raise ValueError(f"Rejected placeholder/test --irb-protocol-id={irb_protocol_id!r}.")
+    if not IRB_PROTOCOL_RE.match(pid_up):
+        raise ValueError(
+            f"Invalid --irb-protocol-id={irb_protocol_id!r}; expected institutional format "
+            "like 'IRB-INST-2026-0042' (regex: ^(IRB|REC|EC|HREC)-[A-Z0-9]{2,12}-(2025..2039)-[A-Z0-9]{2,12}$)."
+        )
+    if not irb_approval_date or not IRB_DATE_RE.match(irb_approval_date.strip()):
+        raise ValueError(
+            "Biological IRB verification requires explicit --irb-approval-date YYYY-MM-DD (2025-2039)."
+        )
+    try:
+        datetime.date.fromisoformat(irb_approval_date.strip())
+    except ValueError as exc:
+        raise ValueError(f"Invalid calendar date --irb-approval-date={irb_approval_date!r}: {exc}") from exc
+    if study_mode:
+        norm_mode = re.sub(r"[\s\-]+", "_", study_mode.strip().upper())
+        if any(tok in norm_mode for tok in NON_BIO_MODE_TOKENS):
+            raise ValueError(
+                f"Provenance lock violation: conflicting --study-mode={study_mode!r} cannot be paired with --irb-protocol-id."
+            )
+    return True
+
+
+def _row_numeric_fingerprint(rows: list[dict[str, Any]]) -> str:
+    """Order- and participant-ID-invariant SHA-256 fingerprint of outcome rows (detects renamed archived synthetic CSVs)."""
+    tuples = sorted(
+        (
+            str(r["condition_id"]).strip(),
+            round(float(r["godspeed_animacy"]), 3),
+            round(float(r["godspeed_anthropomorphism"]), 3),
+            round(float(r["godspeed_likeability"]), 3),
+            round(float(r["godspeed_safety"]), 3),
+            round(float(r["pmh_honesty_score"]), 3),
+            round(float(r["reciprocation_rate_6s"]), 3),
+        )
+        for r in rows
+    )
+    return hashlib.sha256(json.dumps(tuples).encode("utf-8")).hexdigest()
+
+
+# Fingerprints of known deprecated/smoke non-biological synthetic CSVs (prevents SP->P renaming bypass)
+KNOWN_SYNTHETIC_DATASET_FINGERPRINTS: set[str] = {
+    "a475ad97d6b2ccb74d728b802a4b0490efbd15ee88303c406e89467833f8b7ce",  # results/silicon_persona_n36_hri_trials.csv
+}
+_DEPRECATED_SYNTH_PATH = Path(__file__).resolve().parent.parent / "results" / "silicon_persona_n36_hri_trials.csv"
+if _DEPRECATED_SYNTH_PATH.exists():
+    try:
+        KNOWN_SYNTHETIC_DATASET_FINGERPRINTS.add(_row_numeric_fingerprint(load_csv_rows(_DEPRECATED_SYNTH_PATH)))
+    except Exception:
+        pass
+try:
+    KNOWN_SYNTHETIC_DATASET_FINGERPRINTS.add(_row_numeric_fingerprint(generate_synthetic_smoke_rows()))
+except Exception:
+    pass
 
 
 def analyze_rows(
     rows: list[dict[str, Any]],
     is_smoke: bool,
     study_mode: str | None = None,
+    irb_protocol_id: str | None = None,
+    irb_approval_date: str | None = None,
+    source_filename: str | None = None,
 ) -> dict[str, Any]:
-    # Group by participant
+    # Strict schema, factor-label, duplicate-row, block-index, range, and Williams balance validation
     by_p: dict[str, dict[str, dict[str, Any]]] = {}
     seq_counts: dict[int, set[str]] = {1: set(), 2: set(), 3: set(), 4: set()}
-    for r in rows:
-        pid = r["participant_id"]
-        cid = r["condition_id"]
+    seen_blocks: dict[str, set[int]] = {}
+    pid_seq: dict[str, int] = {}
+    synthetic_signals: list[str] = []
+
+    if _row_numeric_fingerprint(rows) in KNOWN_SYNTHETIC_DATASET_FINGERPRINTS:
+        synthetic_signals.append("archived_deprecated_synthetic_outcome_fingerprint")
+
+    if source_filename:
+        fn_low = source_filename.lower()
+        if any(tok in fn_low for tok in ("silicon", "simulated", "synthetic", "smoke", "mock", "llm")):
+            synthetic_signals.append(f"filename:{source_filename}")
+
+    for row_num, r in enumerate(rows, start=1):
+        pid = str(r["participant_id"]).strip()
+        cid = str(r["condition_id"]).strip()
+        morph = str(r["morphology"]).strip()
+        exp = str(r["expectation"]).strip()
+        seq = int(r["latin_order"])
+        bidx = int(r["block_idx"])
+        if seq not in WILLIAMS_SEQUENCES:
+            raise ValueError(f"Row {row_num} ({pid}): invalid latin_order={seq}; must be in {{1,2,3,4}}.")
+        if bidx not in (1, 2, 3, 4):
+            raise ValueError(f"Row {row_num} ({pid}): invalid block_idx={bidx}; must be in {{1,2,3,4}}.")
+        if cid not in COND_MAP:
+            raise ValueError(f"Row {row_num} ({pid}): unknown condition_id={cid!r}.")
+        exp_morph, exp_exp = COND_MAP[cid]
+        if morph != exp_morph or exp != exp_exp:
+            raise ValueError(
+                f"Row {row_num} ({pid}): contradictory factor labels for {cid}: "
+                f"got ({morph!r}, {exp!r}), expected ({exp_morph!r}, {exp_exp!r})."
+            )
+        expected_cid = WILLIAMS_SEQUENCES[seq][bidx - 1]
+        if cid != expected_cid:
+            raise ValueError(
+                f"Row {row_num} ({pid}): sequence {seq} block {bidx} expects {expected_cid}, got {cid}."
+            )
+        # Validate NASA-TLX subscales and behavioral non-negativity
+        for sub_col in REQUIRED_COLS[10:16]:
+            sv_num = float(r[sub_col])
+            if not math.isfinite(sv_num) or not (0.0 <= sv_num <= 100.0):
+                raise ValueError(f"Row {row_num} ({pid}/{cid}): {sub_col}={sv_num} outside [0,100].")
+        if float(r["touch_count"]) < 0 or float(r["mean_turn_gap_ms"]) < 0:
+            raise ValueError(f"Row {row_num} ({pid}/{cid}): negative touch_count or mean_turn_gap_ms.")
+        if cid in by_p.get(pid, {}):
+            raise ValueError(f"Duplicate participant/condition row detected: ({pid}, {cid}).")
+        if bidx in seen_blocks.get(pid, set()):
+            raise ValueError(f"Duplicate participant/block_idx row detected: ({pid}, block {bidx}).")
+        if pid in pid_seq and pid_seq[pid] != seq:
+            raise ValueError(
+                f"Row {row_num} ({pid}): participant changed latin_order from {pid_seq[pid]} to {seq}; "
+                "each participant must belong to exactly one Williams sequence."
+            )
+        pid_seq[pid] = seq
         by_p.setdefault(pid, {})[cid] = r
-        seq_counts.setdefault(int(r["latin_order"]), set()).add(pid)
+        seen_blocks.setdefault(pid, set()).add(bidx)
+        seq_counts[seq].add(pid)
+        # Detect embedded non-biological metadata markers independent of participant_id prefix
+        for k, v in r.items():
+            sv = str(v).lower()
+            if any(tok in k.lower() for tok in ("persona", "silicon", "model", "synthetic", "provenance")) and (
+                sv != "collected_irb_physical_hri"
+            ):
+                synthetic_signals.append(f"row{row_num}:{k}")
+            elif any(tok in sv for tok in ("silicon", "simulated", "non_biological", "gpt-", "llm", "in_silico", "synthetic")):
+                synthetic_signals.append(f"row{row_num}:{k}")
 
     complete_pids = sorted(pid for pid, d in by_p.items() if set(d.keys()) == set(COND_MAP.keys()))
+    incomplete_pids = sorted(pid for pid, d in by_p.items() if set(d.keys()) != set(COND_MAP.keys()))
+    if incomplete_pids:
+        raise ValueError(f"Incomplete participant sequences detected: {incomplete_pids[:5]}")
     if len(complete_pids) < 4:
         raise ValueError(f"Insufficient complete participants ({len(complete_pids)}). Need >= 4 (target N=36).")
-
-    # Guard against accidentally stamping silicon-persona IDs (SP*) as biological IRB humans
-    all_silicon_ids = all(pid.startswith("SP") for pid in complete_pids)
-    if is_smoke:
-        resolved_mode = "SYNTHETIC_SMOKE_TEST_ONLY — NOT REAL HUMAN DATA"
-    elif study_mode:
-        resolved_mode = study_mode
-    elif all_silicon_ids:
-        resolved_mode = "SILICON_PERSONA_SIMULATED_HUMAN_NON_BIOLOGICAL"
-    else:
-        resolved_mode = "COLLECTED_IRB_PHYSICAL_HRI"
+    # Enforce exact balanced 4x4 Williams Latin Square assignment across sequences 1..4
+    seq_lens = [len(seq_counts[s]) for s in (1, 2, 3, 4)]
+    if min(seq_lens) < 1 or len(set(seq_lens)) != 1:
+        raise ValueError(
+            f"Unbalanced Williams Latin Square sequence counts {dict(zip((1,2,3,4), seq_lens))}; "
+            "all 4 sequences must have equal non-zero participant counts."
+        )
 
     cell_means, effects, range_warnings = _analyze_metric_block(by_p, complete_pids, PRIMARY_METRICS)
 
-    # Check if optional extended metrics are present across all complete participants
+    # Detect degenerate zero-variance across all 4 cells of any primary scale (signature of deterministic mock data)
+    zero_var_cells = [
+        f"{col}/{cid}"
+        for col, cdict in cell_means.items()
+        for cid, stats_d in cdict.items()
+        if stats_d["sd"] == 0.0
+    ]
+
+    # Hard provenance lock: biological IRB status requires validated institutional ID + approval date,
+    # zero synthetic/silicon signals, zero conflicting --study-mode, and non-degenerate human variance.
+    any_silicon_id = any(pid.upper().startswith("SP") for pid in complete_pids)
+    has_synthetic_provenance = is_smoke or any_silicon_id or bool(synthetic_signals)
+    irb_ok = _validate_irb_credentials(irb_protocol_id, irb_approval_date, study_mode) if irb_protocol_id else False
+
+    if is_smoke:
+        resolved_mode = "SYNTHETIC_SMOKE_TEST_ONLY — NOT REAL HUMAN DATA"
+    elif has_synthetic_provenance:
+        if irb_protocol_id or (study_mode and "BIOLOGICAL" in study_mode.upper() and "NON_BIOLOGICAL" not in study_mode.upper()):
+            raise ValueError(
+                f"Provenance lock violation: refusing to classify dataset with synthetic/silicon markers ({synthetic_signals[:3]}) as biological."
+            )
+        resolved_mode = study_mode or "NON_BIOLOGICAL_SIMULATED_DATA"
+    elif irb_ok:
+        if zero_var_cells:
+            raise ValueError(
+                f"Provenance lock violation: zero-variance primary cells {zero_var_cells[:4]} cannot be certified as biological human data."
+            )
+        resolved_mode = f"COLLECTED_IRB_PHYSICAL_HRI ({irb_protocol_id}, approved {irb_approval_date})"
+    else:
+        resolved_mode = study_mode or "UNVERIFIED_PROVENANCE_REQUIRES_IRB_PROTOCOL_ID"
+
+    is_bio_verified = (not has_synthetic_provenance) and irb_ok and (not zero_var_cells)
+
     present_ext = [
         m for m in OPTIONAL_EXTENDED_METRICS
         if all(m[0] in by_p[p][c] for p in complete_pids for c in COND_MAP)
@@ -350,7 +535,9 @@ def analyze_rows(
     out: dict[str, Any] = {
         "meta": {
             "mode": resolved_mode,
-            "is_biological_human_lab_data": resolved_mode == "COLLECTED_IRB_PHYSICAL_HRI",
+            "is_biological_human_lab_data": is_bio_verified,
+            "synthetic_marker_count": len(synthetic_signals),
+            "zero_variance_cells": zero_var_cells,
             "n_complete_participants": len(complete_pids),
             "total_trials": len(complete_pids) * 4,
             "williams_latin_counts": {str(k): len(v) for k, v in sorted(seq_counts.items())},
@@ -385,14 +572,16 @@ def render_markdown(report: dict[str, Any]) -> str:
     ]:
         lines.append(f"## {title}")
         lines.append("")
-        lines.append("| Outcome | Mean Diff (95% CI) | Wilcoxon $W$ | $p_{\\mathrm{Wilcoxon}}$ | $p_{\\mathrm{Holm}}$ | LMM $F(1,N-1)$ | Cohen's $d_z$ |")
+        lines.append("| Outcome | Mean Diff (95% CI) | Wilcoxon $W$ | $p_{\\mathrm{Wilcoxon}}$ | $p_{\\mathrm{Holm}}$ | Paired $F(1,N-1)$ | Cohen's $d_z$ |")
         lines.append("|---|---:|---:|---:|---:|---:|---:|")
         for col, _lbl, _b in PRIMARY_METRICS:
             r = report["effects"][fam_key][col]
+            f_str = f"{r['paired_1df_within_subject_F']:.2f}" if r["paired_1df_within_subject_F"] is not None else "N/A (const)"
+            dz_str = f"{r['cohens_dz']:+.2f}" if r["cohens_dz"] is not None else "N/A (const)"
             lines.append(
                 f"| {r['label']} | {r['mean_diff']:+.3f} [{r['ci95_diff'][0]:+.3f}, {r['ci95_diff'][1]:+.3f}] "
                 f"| {r['wilcoxon_W']:.1f} | {r['wilcoxon_p']:.4g} | **{r['wilcoxon_p_holm']:.4g}** "
-                f"| {r['lmm_within_F_1_df']:.2f} | {r['cohens_dz']:+.2f} |"
+                f"| {f_str} | {dz_str} |"
             )
         lines.append("")
     return "\n".join(lines)
@@ -402,7 +591,9 @@ def main():
     ap = argparse.ArgumentParser(description="Analyze MindChan N=36 within-subjects physical HRI study.")
     ap.add_argument("--input", type=Path, default=None, help="Path to completed HRI CSV file")
     ap.add_argument("--smoke-test", action="store_true", help="Run in-memory synthetic N=36 verification test")
-    ap.add_argument("--study-mode", type=str, default=None, help="Explicit study provenance stamp (e.g. SILICON_PERSONA_SIMULATED_HUMAN_GPT63_ASTRA_NON_BIOLOGICAL)")
+    ap.add_argument("--study-mode", type=str, default=None, help="Explicit study provenance stamp")
+    ap.add_argument("--irb-protocol-id", type=str, default=None, help="Required institutional IRB approval ID (e.g., IRB-INST-2026-0042)")
+    ap.add_argument("--irb-approval-date", type=str, default=None, help="Required institutional IRB approval date (YYYY-MM-DD)")
     ap.add_argument("--out-json", type=Path, default=None, help="Optional JSON output path")
     ap.add_argument("--out-md", type=Path, default=None, help="Optional Markdown summary output path")
     args = ap.parse_args()
@@ -412,7 +603,14 @@ def main():
         report = analyze_rows(rows, is_smoke=True)
     elif args.input:
         rows = load_csv_rows(args.input)
-        report = analyze_rows(rows, is_smoke=False, study_mode=args.study_mode)
+        report = analyze_rows(
+            rows,
+            is_smoke=False,
+            study_mode=args.study_mode,
+            irb_protocol_id=args.irb_protocol_id,
+            irb_approval_date=args.irb_approval_date,
+            source_filename=args.input.name,
+        )
     else:
         ap.error("Specify either --smoke-test or --input <completed_csv>.")
 

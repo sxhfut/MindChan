@@ -1,0 +1,65 @@
+{
+  "upstream_commit": "0fd541e",
+  "files": {
+    "firmware/atlas_gen.h": {
+      "upstream_relpath": "mindchan/atlas_gen.h",
+      "bytes": 15959,
+      "sha256": "be297fc5b9f238797136e6d2a7c6b180f77ec904e18d729390999c6a5e5b8a97"
+    },
+    "firmware/emo_rules.h": {
+      "upstream_relpath": "mindchan/emo_rules.h",
+      "bytes": 11967,
+      "sha256": "6d8b471b77daca92419632eb85f97c7f57c9d29ec7f4d1331637449c9c833a9b"
+    },
+    "firmware/ear.h": {
+      "upstream_relpath": "mindchan/ear.h",
+      "bytes": 26500,
+      "sha256": "f306e1b95bc386e08f3169d559fa9f267db910b30c3d2c6e62034afd6634fa77"
+    },
+    "firmware/vocal.h": {
+      "upstream_relpath": "mindchan/vocal.h",
+      "bytes": 18999,
+      "sha256": "e719998f41b46707d0dd21f54999fa43d477d1df5a6987af2e45eaba7c8b0335"
+    },
+    "bridge/body.py": {
+      "upstream_relpath": "bridge/body.py",
+      "bytes": 13179,
+      "sha256": "8eb6a00ddcff4c5c9d3e5ef0a903306d5eb539ac99a8af96ef343cec9f090f0c"
+    },
+    "bridge/facs.py": {
+      "upstream_relpath": "bridge/facs.py",
+      "bytes": 12000,
+      "sha256": "2ddebe4bf97e41e817dc5eab482ded0482b1c2b2bcd17f12ad6741a5cefc6c29"
+    },
+    "bridge/cmdmap.py": {
+      "upstream_relpath": "bridge/cmdmap.py",
+      "bytes": 15152,
+      "sha256": "27acff7f25d6997c7268ee38dcbbe5cb5ed9800002bc4374b040622b0ce0a184"
+    },
+    "bridge/episode.py": {
+      "upstream_relpath": "bridge/episode.py",
+      "bytes": 42126,
+      "sha256": "909acfc5bb20b42ac6dbb70cca244add3fea7f330abc1afbaeac40da5a8fd3e4"
+    },
+    "bridge/mindos.py": {
+      "upstream_relpath": "bridge/mindos.py",
+      "bytes": 47303,
+      "sha256": "c83673de72f26a0cf3b01f57e8e368aa00310450fe5674ef6746287f634daf83"
+    },
+    "bridge/vendor/mindos/embodied/nonverbal_expression.py": {
+      "upstream_relpath": "bridge/vendor/mindos/embodied/nonverbal_expression.py",
+      "bytes": 23638,
+      "sha256": "5f5e06235ad9c8158cf6779f546ad36453c1b7b3514666df11a50b9efea9f97a"
+    },
+    "bridge/vendor/mindos/embodied/verbal_realism.py": {
+      "upstream_relpath": "bridge/vendor/mindos/embodied/verbal_realism.py",
+      "bytes": 14626,
+      "sha256": "248506a2c401d090b351e6b1f024d15dc5405766e7c625f2316bf6108a42c195"
+    },
+    "firmware/audio_duplex.h": {
+      "upstream_relpath": "mindchan/audio_duplex.h",
+      "bytes": 25150,
+      "sha256": "74931a0c66b80e4203f96e0d8fb6931e70875238b8bce0f12e998800fd8b0940"
+    }
+  }
+}

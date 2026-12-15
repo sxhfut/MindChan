@@ -1,306 +1,423 @@
-\begin{thebibliography}{40}
-\providecommand{\natexlab}[1]{#1}
-\providecommand{\url}[1]{\texttt{#1}}
-\expandafter\ifx\csname urlstyle\endcsname\relax
-  \providecommand{\doi}[1]{doi: #1}\else
-  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+%%% -*-BibTeX-*-
+%%% Do NOT edit. File created by BibTeX with style
+%%% ACM-Reference-Format-Journals [18-Jan-2012].
 
-\bibitem[Admoni and Scassellati(2017)]{admoni2017social}
-Henny Admoni and Brian Scassellati.
-\newblock Social eye gaze in human-robot interaction: A review.
-\newblock \emph{Journal of Human-Robot Interaction}, 6\penalty0 (1):\penalty0
-  25--63, 2017.
-\newblock \doi{10.5898/JHRI.6.1.Admoni}.
+\begin{thebibliography}{28}
 
-\bibitem[Bartneck et~al.(2009)Bartneck, Kuli{\'{c}}, Croft, and
-  Zoghbi]{bartneck2009measurement}
-Christoph Bartneck, Dana Kuli{\'{c}}, Elizabeth Croft, and Susana Zoghbi.
-\newblock Measurement instruments for the anthropomorphism, animacy,
-  likeability, perceived intelligence, and perceived safety of robots.
-\newblock \emph{International Journal of Social Robotics}, 1\penalty0
-  (1):\penalty0 71--81, 2009.
-\newblock \doi{10.1007/s12369-008-0001-3}.
+%%% ====================================================================
+%%% NOTE TO THE USER: you can override these defaults by providing
+%%% customized versions of any of these macros before the \bibliography
+%%% command.  Each of them MUST provide its own final punctuation,
+%%% except for \shownote{} and \showURL{}.  The latter two
+%%% do not use final punctuation, in order to avoid confusing it with
+%%% the Web address.
+%%%
+%%% To suppress output of a particular field, define its macro to expand
+%%% to an empty string, or better, \unskip, like this:
+%%%
+%%% \newcommand{\showURL}[1]{\unskip}   % LaTeX syntax
+%%%
+%%% \def \showURL #1{\unskip}           % plain TeX syntax
+%%%
+%%% ====================================================================
 
-\bibitem[Belpaeme et~al.(2018)Belpaeme, Kennedy, Ramachandran, Scassellati, and
-  Tanaka]{belpaeme2018social}
-Tony Belpaeme, James Kennedy, Aditi Ramachandran, Brian Scassellati, and
-  Fumihide Tanaka.
-\newblock Social robots for education: A review.
-\newblock \emph{Science Robotics}, 3\penalty0 (21):\penalty0 eaat5954, 2018.
-\newblock \doi{10.1126/scirobotics.aat5954}.
+\ifx \showCODEN    \undefined \def \showCODEN     #1{\unskip}     \fi
+\ifx \showISBNx    \undefined \def \showISBNx     #1{\unskip}     \fi
+\ifx \showISBNxiii \undefined \def \showISBNxiii  #1{\unskip}     \fi
+\ifx \showISSN     \undefined \def \showISSN      #1{\unskip}     \fi
+\ifx \showLCCN     \undefined \def \showLCCN      #1{\unskip}     \fi
+\ifx \shownote     \undefined \def \shownote      #1{#1}          \fi
+\ifx \showarticletitle \undefined \def \showarticletitle #1{#1}   \fi
+\ifx \showURL      \undefined \def \showURL       {\relax}        \fi
+% The following commands are used for tagged output and should be
+% invisible to TeX
+\providecommand\bibfield[2]{#2}
+\providecommand\bibinfo[2]{#2}
+\providecommand\natexlab[1]{#1}
+\providecommand\showeprint[2][]{arXiv:#2}
 
-\bibitem[Bennett and {\v{S}}abanovi{\'{c}}(2014)]{bennett2014deriving}
-Casey~C. Bennett and Selma {\v{S}}abanovi{\'{c}}.
-\newblock Deriving minimal features for human-like facial expressions in
-  robotic faces.
-\newblock \emph{International Journal of Social Robotics}, 6\penalty0
-  (3):\penalty0 367--381, 2014.
-\newblock \doi{10.1007/s12369-014-0237-z}.
+\bibitem[Admoni and Scassellati(2017)]%
+        {admoni2017social}
+\bibfield{author}{\bibinfo{person}{Henny Admoni} {and} \bibinfo{person}{Brian
+  Scassellati}.} \bibinfo{year}{2017}\natexlab{}.
+\newblock \showarticletitle{Social Eye Gaze in Human-Robot Interaction: A
+  Review}.
+\newblock \bibinfo{journal}{\emph{Journal of Human-Robot Interaction}}
+  \bibinfo{volume}{6}, \bibinfo{number}{1} (\bibinfo{year}{2017}),
+  \bibinfo{pages}{25--63}.
+\newblock
+\href{https://doi.org/10.5898/JHRI.6.1.Admoni}{doi:\nolinkurl{10.5898/JHRI.6.1.Admoni}}
 
-\bibitem[Breazeal(2002)]{breazeal2002designing}
-Cynthia Breazeal.
-\newblock \emph{Designing Sociable Robots}.
-\newblock MIT Press, Cambridge, MA, USA, 2002.
-\newblock \doi{10.7551/mitpress/2376.001.0001}.
 
-\bibitem[Breazeal(2003)]{breazeal2003emotion}
-Cynthia Breazeal.
-\newblock Emotion and sociable humanoid robots.
-\newblock \emph{International Journal of Human-Computer Studies}, 59\penalty0
-  (1--2):\penalty0 119--155, 2003.
-\newblock \doi{10.1016/S1071-5819(03)00018-1}.
+\bibitem[Antony et~al\mbox{.}(2023)]%
+        {antony2023codesigning}
+\bibfield{author}{\bibinfo{person}{Victor~Nikhil Antony},
+  \bibinfo{person}{Sue~Min Cho}, {and} \bibinfo{person}{Chien-Ming Huang}.}
+  \bibinfo{year}{2023}\natexlab{}.
+\newblock \showarticletitle{Co-Designing with Older Adults, for Older Adults:
+  Robots to Promote Physical Activity}. In
+  \bibinfo{booktitle}{\emph{Proceedings of the 2023 ACM/IEEE International
+  Conference on Human-Robot Interaction (HRI)}}. \bibinfo{publisher}{ACM},
+  \bibinfo{address}{New York, NY, USA}, \bibinfo{pages}{506--515}.
+\newblock
+\href{https://doi.org/10.1145/3568162.3576995}{doi:\nolinkurl{10.1145/3568162.3576995}}
 
-\bibitem[Burgoon(1993)]{burgoon1993interpersonal}
-Judee~K. Burgoon.
-\newblock Interpersonal expectations, expectancy violations, and emotional
-  communication.
-\newblock \emph{Journal of Language and Social Psychology}, 12\penalty0
-  (1--2):\penalty0 30--48, 1993.
-\newblock \doi{10.1177/0261927X93121003}.
 
-\bibitem[Carpinella et~al.(2017)Carpinella, Wyman, Perez, and
-  Stroessner]{carpinella2017robotic}
-Colleen~M. Carpinella, Alisa~B. Wyman, Michael~A. Perez, and Steven~J.
-  Stroessner.
-\newblock The robotic social attributes scale (rosas).
-\newblock In \emph{Proceedings of the 2017 ACM/IEEE International Conference on
-  Human-Robot Interaction (HRI)}, pages 254--262, 2017.
-\newblock \doi{10.1145/2909824.3020208}.
+\bibitem[Bartneck et~al\mbox{.}(2009)]%
+        {bartneck2009measurement}
+\bibfield{author}{\bibinfo{person}{Christoph Bartneck}, \bibinfo{person}{Dana
+  Kuli{\'{c}}}, \bibinfo{person}{Elizabeth Croft}, {and}
+  \bibinfo{person}{Susana Zoghbi}.} \bibinfo{year}{2009}\natexlab{}.
+\newblock \showarticletitle{Measurement Instruments for the Anthropomorphism,
+  Animacy, Likeability, Perceived Intelligence, and Perceived Safety of
+  Robots}.
+\newblock \bibinfo{journal}{\emph{International Journal of Social Robotics}}
+  \bibinfo{volume}{1}, \bibinfo{number}{1} (\bibinfo{year}{2009}),
+  \bibinfo{pages}{71--81}.
+\newblock
+\href{https://doi.org/10.1007/s12369-008-0001-3}{doi:\nolinkurl{10.1007/s12369-008-0001-3}}
 
-\bibitem[Clark(2013)]{clark2013whatever}
-Andy Clark.
-\newblock Whatever next? predictive brains, situated agents, and the future of
-  cognitive science.
-\newblock \emph{Behavioral and Brain Sciences}, 36\penalty0 (3):\penalty0
-  181--204, 2013.
-\newblock \doi{10.1017/S0140525X12000477}.
 
-\bibitem[Dautenhahn(2007)]{dautenhahn2007socially}
-Kerstin Dautenhahn.
-\newblock Socially intelligent robots: dimensions of human--robot interaction.
-\newblock \emph{Philosophical Transactions of the Royal Society B: Biological
-  Sciences}, 362\penalty0 (1480):\penalty0 679--704, 2007.
-\newblock \doi{10.1098/rstb.2006.2004}.
+\bibitem[Bennett and {\v{S}}abanovi{\'{c}}(2014)]%
+        {bennett2014deriving}
+\bibfield{author}{\bibinfo{person}{Casey~C. Bennett} {and}
+  \bibinfo{person}{Selma {\v{S}}abanovi{\'{c}}}.}
+  \bibinfo{year}{2014}\natexlab{}.
+\newblock \showarticletitle{Deriving Minimal Features for Human-Like Facial
+  Expressions in Robotic Faces}.
+\newblock \bibinfo{journal}{\emph{International Journal of Social Robotics}}
+  \bibinfo{volume}{6}, \bibinfo{number}{3} (\bibinfo{year}{2014}),
+  \bibinfo{pages}{367--381}.
+\newblock
+\href{https://doi.org/10.1007/s12369-014-0237-z}{doi:\nolinkurl{10.1007/s12369-014-0237-z}}
 
-\bibitem[Ekman and Friesen(1978)]{ekman1978facs}
-Paul Ekman and Wallace~V. Friesen.
-\newblock Facial action coding system.
-\newblock APA PsycTests / Consulting Psychologists Press, 1978.
 
-\bibitem[Faul et~al.(2007)Faul, Erdfelder, Lang, and Buchner]{faul2007gpower}
-Franz Faul, Edgar Erdfelder, Albert-Georg Lang, and Axel Buchner.
-\newblock G*power 3: A flexible statistical power analysis program for the
-  social, behavioral, and biomedical sciences.
-\newblock \emph{Behavior Research Methods}, 39\penalty0 (2):\penalty0 175--191,
-  2007.
-\newblock \doi{10.3758/BF03193146}.
+\bibitem[Carpinella et~al\mbox{.}(2017)]%
+        {carpinella2017robotic}
+\bibfield{author}{\bibinfo{person}{Colleen~M. Carpinella},
+  \bibinfo{person}{Alisa~B. Wyman}, \bibinfo{person}{Michael~A. Perez}, {and}
+  \bibinfo{person}{Steven~J. Stroessner}.} \bibinfo{year}{2017}\natexlab{}.
+\newblock \showarticletitle{The Robotic Social Attributes Scale ({RoSAS}):
+  Development and Validation}. In \bibinfo{booktitle}{\emph{Proceedings of the
+  2017 ACM/IEEE International Conference on Human-Robot Interaction (HRI)}}.
+  \bibinfo{publisher}{ACM}, \bibinfo{address}{New York, NY, USA},
+  \bibinfo{pages}{254--262}.
+\newblock
+\href{https://doi.org/10.1145/2909824.3020208}{doi:\nolinkurl{10.1145/2909824.3020208}}
 
-\bibitem[Fiske et~al.(2007)Fiske, Cuddy, and Glick]{fiske2007universal}
-Susan~T. Fiske, Amy J.~C. Cuddy, and Peter Glick.
-\newblock Universal dimensions of social cognition: warmth and competence.
-\newblock \emph{Trends in Cognitive Sciences}, 11\penalty0 (2):\penalty0
-  77--83, 2007.
-\newblock \doi{10.1016/j.tics.2006.11.005}.
 
-\bibitem[Fong et~al.(2003)Fong, Nourbakhsh, and Dautenhahn]{fong2003survey}
-Terrence Fong, Illah Nourbakhsh, and Kerstin Dautenhahn.
-\newblock A survey of socially interactive robots.
-\newblock \emph{Robotics and Autonomous Systems}, 42\penalty0 (3--4):\penalty0
-  143--166, 2003.
-\newblock \doi{10.1016/S0921-8890(02)00372-X}.
+\bibitem[Faul et~al\mbox{.}(2007)]%
+        {faul2007gpower}
+\bibfield{author}{\bibinfo{person}{Franz Faul}, \bibinfo{person}{Edgar
+  Erdfelder}, \bibinfo{person}{Albert-Georg Lang}, {and} \bibinfo{person}{Axel
+  Buchner}.} \bibinfo{year}{2007}\natexlab{}.
+\newblock \showarticletitle{{G*Power} 3: A flexible statistical power analysis
+  program for the social, behavioral, and biomedical sciences}.
+\newblock \bibinfo{journal}{\emph{Behavior Research Methods}}
+  \bibinfo{volume}{39}, \bibinfo{number}{2} (\bibinfo{year}{2007}),
+  \bibinfo{pages}{175--191}.
+\newblock
+\href{https://doi.org/10.3758/BF03193146}{doi:\nolinkurl{10.3758/BF03193146}}
 
-\bibitem[Friston(2010)]{friston2010free}
-Karl Friston.
-\newblock The free-energy principle: a unified brain theory?
-\newblock \emph{Nature Reviews Neuroscience}, 11\penalty0 (2):\penalty0
-  127--138, 2010.
-\newblock \doi{10.1038/nrn2787}.
 
-\bibitem[Hoffman(2019)]{hoffman2019evaluating}
-Guy Hoffman.
-\newblock Evaluating fluency in human--robot collaboration.
-\newblock \emph{IEEE Transactions on Human-Machine Systems}, 49\penalty0
-  (3):\penalty0 209--218, 2019.
-\newblock \doi{10.1109/THMS.2019.2904558}.
+\bibitem[Fiske et~al\mbox{.}(2007)]%
+        {fiske2007universal}
+\bibfield{author}{\bibinfo{person}{Susan~T. Fiske}, \bibinfo{person}{Amy J.~C.
+  Cuddy}, {and} \bibinfo{person}{Peter Glick}.}
+  \bibinfo{year}{2007}\natexlab{}.
+\newblock \showarticletitle{Universal dimensions of social cognition: warmth
+  and competence}.
+\newblock \bibinfo{journal}{\emph{Trends in Cognitive Sciences}}
+  \bibinfo{volume}{11}, \bibinfo{number}{2} (\bibinfo{year}{2007}),
+  \bibinfo{pages}{77--83}.
+\newblock
+\href{https://doi.org/10.1016/j.tics.2006.11.005}{doi:\nolinkurl{10.1016/j.tics.2006.11.005}}
 
-\bibitem[Hoffman and Ju(2014)]{hoffman2014designing}
-Guy Hoffman and Wendy Ju.
-\newblock Designing robots with movement in mind.
-\newblock \emph{Journal of Human-Robot Interaction}, 3\penalty0 (1):\penalty0
-  89--122, 2014.
-\newblock \doi{10.5898/JHRI.3.1.Hoffman}.
 
-\bibitem[Kalegina et~al.(2018)Kalegina, Schroeder, Allchin, Berlin, and
-  Cakmak]{kalegina2018characterizing}
-Alisa Kalegina, Grace Schroeder, Aidan Allchin, Keara Berlin, and Maya Cakmak.
-\newblock Characterizing the design space of rendered robot faces.
-\newblock In \emph{Proceedings of the 2018 ACM/IEEE International Conference on
-  Human-Robot Interaction (HRI)}, pages 96--104, 2018.
-\newblock \doi{10.1145/3171221.3171286}.
+\bibitem[Hoffman and Ju(2014)]%
+        {hoffman2014designing}
+\bibfield{author}{\bibinfo{person}{Guy Hoffman} {and} \bibinfo{person}{Wendy
+  Ju}.} \bibinfo{year}{2014}\natexlab{}.
+\newblock \showarticletitle{Designing Robots With Movement in Mind}.
+\newblock \bibinfo{journal}{\emph{Journal of Human-Robot Interaction}}
+  \bibinfo{volume}{3}, \bibinfo{number}{1} (\bibinfo{year}{2014}),
+  \bibinfo{pages}{89--122}.
+\newblock
+\href{https://doi.org/10.5898/JHRI.3.1.Hoffman}{doi:\nolinkurl{10.5898/JHRI.3.1.Hoffman}}
 
-\bibitem[Kidd and Breazeal(2008)]{kidd2008robots}
-Cory~D. Kidd and Cynthia Breazeal.
-\newblock Robots at home: Understanding long-term human-robot interaction.
-\newblock In \emph{Proceedings of the IEEE/RSJ International Conference on
-  Intelligent Robots and Systems (IROS)}, pages 3230--3235, 2008.
-\newblock \doi{10.1109/IROS.2008.4651113}.
 
-\bibitem[Lasseter(1987)]{lasseter1987principles}
-John Lasseter.
-\newblock Principles of traditional animation applied to 3d computer animation.
-\newblock In \emph{Proceedings of the 14th Annual Conference on Computer
-  Graphics and Interactive Techniques (SIGGRAPH)}, pages 35--44, 1987.
-\newblock \doi{10.1145/37401.37407}.
+\bibitem[Hu et~al\mbox{.}(2024)]%
+        {hu2024coexpression}
+\bibfield{author}{\bibinfo{person}{Yuhang Hu}, \bibinfo{person}{Boyuan Chen},
+  \bibinfo{person}{Jiong Lin}, \bibinfo{person}{Yunzhe Wang},
+  \bibinfo{person}{Yingke Wang}, \bibinfo{person}{Cameron Mehlman}, {and}
+  \bibinfo{person}{Hod Lipson}.} \bibinfo{year}{2024}\natexlab{}.
+\newblock \showarticletitle{Human-robot facial coexpression}.
+\newblock \bibinfo{journal}{\emph{Science Robotics}} \bibinfo{volume}{9},
+  \bibinfo{number}{88} (\bibinfo{year}{2024}), \bibinfo{pages}{eadi4724}.
+\newblock
+\href{https://doi.org/10.1126/scirobotics.adi4724}{doi:\nolinkurl{10.1126/scirobotics.adi4724}}
 
-\bibitem[Leite et~al.(2013)Leite, Martinho, and Paiva]{leite2013social}
-Iolanda Leite, Carlos Martinho, and Ana Paiva.
-\newblock Social robots for long-term interaction: A survey.
-\newblock \emph{International Journal of Social Robotics}, 5\penalty0
-  (2):\penalty0 291--308, 2013.
-\newblock \doi{10.1007/s12369-013-0178-y}.
 
-\bibitem[Levinson(2016)]{levinson2016turn}
-Stephen~C. Levinson.
-\newblock Turn-taking in human communication -- origins and implications for
-  language processing.
-\newblock \emph{Trends in Cognitive Sciences}, 20\penalty0 (1):\penalty0 6--14,
-  2016.
-\newblock \doi{10.1016/j.tics.2015.10.010}.
+\bibitem[Kalegina et~al\mbox{.}(2018)]%
+        {kalegina2018characterizing}
+\bibfield{author}{\bibinfo{person}{Alisa Kalegina}, \bibinfo{person}{Grace
+  Schroeder}, \bibinfo{person}{Aidan Allchin}, \bibinfo{person}{Keara Berlin},
+  {and} \bibinfo{person}{Maya Cakmak}.} \bibinfo{year}{2018}\natexlab{}.
+\newblock \showarticletitle{Characterizing the Design Space of Rendered Robot
+  Faces}. In \bibinfo{booktitle}{\emph{Proceedings of the 2018 ACM/IEEE
+  International Conference on Human-Robot Interaction (HRI)}}.
+  \bibinfo{publisher}{ACM}, \bibinfo{address}{New York, NY, USA},
+  \bibinfo{pages}{96--104}.
+\newblock
+\href{https://doi.org/10.1145/3171221.3171286}{doi:\nolinkurl{10.1145/3171221.3171286}}
 
-\bibitem[Mehrabian(1996)]{mehrabian1996pleasure}
-Albert Mehrabian.
-\newblock Pleasure-arousal-dominance: A general framework for describing and
-  measuring individual differences in temperament.
-\newblock \emph{Current Psychology}, 14\penalty0 (4):\penalty0 261--292, 1996.
-\newblock \doi{10.1007/BF02686918}.
 
-\bibitem[Miller(1968)]{miller1968response}
-Robert~B. Miller.
-\newblock Response time in man-computer conversational transactions.
-\newblock In \emph{Proceedings of the December 9--11, 1968, Fall Joint Computer
-  Conference, Part I (AFIPS)}, pages 267--277, 1968.
-\newblock \doi{10.1145/1476589.1476628}.
+\bibitem[Kim et~al\mbox{.}(2024)]%
+        {kim2024understanding}
+\bibfield{author}{\bibinfo{person}{Callie~Y. Kim},
+  \bibinfo{person}{Christine~P. Lee}, {and} \bibinfo{person}{Bilge Mutlu}.}
+  \bibinfo{year}{2024}\natexlab{}.
+\newblock \showarticletitle{Understanding Large-Language Model ({LLM})-powered
+  Human-Robot Interaction}. In \bibinfo{booktitle}{\emph{Proceedings of the
+  2024 ACM/IEEE International Conference on Human-Robot Interaction (HRI)}}.
+  \bibinfo{publisher}{ACM}, \bibinfo{address}{New York, NY, USA},
+  \bibinfo{pages}{371--380}.
+\newblock
+\href{https://doi.org/10.1145/3610977.3634966}{doi:\nolinkurl{10.1145/3610977.3634966}}
 
-\bibitem[Mutlu et~al.(2009)Mutlu, Shiwa, Kanda, Ishiguro, and
-  Hagita]{mutlu2009footing}
-Bilge Mutlu, Toshiyuki Shiwa, Takayuki Kanda, Hiroshi Ishiguro, and Norihiro
-  Hagita.
-\newblock Footing in human-robot conversations.
-\newblock In \emph{Proceedings of the 4th ACM/IEEE International Conference on
-  Human-Robot Interaction (HRI)}, pages 61--68, 2009.
-\newblock \doi{10.1145/1514095.1514109}.
 
-\bibitem[Paiva et~al.(2017)Paiva, Leite, Boukricha, and
-  Wachsmuth]{paiva2017empathy}
-Ana Paiva, Iolanda Leite, Hana Boukricha, and Ipke Wachsmuth.
-\newblock Empathy in virtual agents and robots: A survey.
-\newblock \emph{ACM Transactions on Interactive Intelligent Systems},
-  7\penalty0 (3):\penalty0 1--40, 2017.
-\newblock \doi{10.1145/2912150}.
+\bibitem[Lasseter(1987)]%
+        {lasseter1987principles}
+\bibfield{author}{\bibinfo{person}{John Lasseter}.}
+  \bibinfo{year}{1987}\natexlab{}.
+\newblock \showarticletitle{Principles of traditional animation applied to {3D}
+  computer animation}. In \bibinfo{booktitle}{\emph{Proceedings of the 14th
+  Annual Conference on Computer Graphics and Interactive Techniques
+  (SIGGRAPH)}}. \bibinfo{publisher}{ACM}, \bibinfo{address}{New York, NY, USA},
+  \bibinfo{pages}{35--44}.
+\newblock
+\href{https://doi.org/10.1145/37401.37407}{doi:\nolinkurl{10.1145/37401.37407}}
 
-\bibitem[Pezzulo et~al.(2015)Pezzulo, Rigoli, and Friston]{pezzulo2015active}
-Giovanni Pezzulo, Francesco Rigoli, and Karl Friston.
-\newblock Active inference, homeostatic regulation and adaptive behavioural
-  control.
-\newblock \emph{Progress in Neurobiology}, 134:\penalty0 17--35, 2015.
-\newblock \doi{10.1016/j.pneurobio.2015.09.001}.
 
-\bibitem[Picard(1997)]{picard1997affective}
-Rosalind~W. Picard.
-\newblock \emph{Affective Computing}.
-\newblock MIT Press, Cambridge, MA, USA, 1997.
-\newblock \doi{10.7551/mitpress/1140.001.0001}.
+\bibitem[Levinson(2016)]%
+        {levinson2016turn}
+\bibfield{author}{\bibinfo{person}{Stephen~C. Levinson}.}
+  \bibinfo{year}{2016}\natexlab{}.
+\newblock \showarticletitle{Turn-taking in Human Communication -- Origins and
+  Implications for Language Processing}.
+\newblock \bibinfo{journal}{\emph{Trends in Cognitive Sciences}}
+  \bibinfo{volume}{20}, \bibinfo{number}{1} (\bibinfo{year}{2016}),
+  \bibinfo{pages}{6--14}.
+\newblock
+\href{https://doi.org/10.1016/j.tics.2015.10.010}{doi:\nolinkurl{10.1016/j.tics.2015.10.010}}
 
-\bibitem[Posner et~al.(2005)Posner, Russell, and
-  Peterson]{posner2005circumplex}
-Jonathan Posner, James~A. Russell, and Bradley~S. Peterson.
-\newblock The circumplex model of affect: An integrative approach to affective
-  neuroscience, cognitive development, and psychopathology.
-\newblock \emph{Development and Psychopathology}, 17\penalty0 (3):\penalty0
-  715--734, 2005.
-\newblock \doi{10.1017/S0954579405050340}.
 
-\bibitem[Ribeiro and Paiva(2012)]{ribeiro2012illusion}
-Tiago Ribeiro and Ana Paiva.
-\newblock The illusion of robotic life.
-\newblock In \emph{Proceedings of the 7th ACM/IEEE International Conference on
-  Human-Robot Interaction (HRI)}, pages 383--390, 2012.
-\newblock \doi{10.1145/2157689.2157814}.
+\bibitem[Matuszek et~al\mbox{.}(2026)]%
+        {matuszek2026reporting}
+\bibfield{author}{\bibinfo{person}{Cynthia Matuszek}, \bibinfo{person}{Tom
+  Williams}, \bibinfo{person}{Nicholas DePalma}, \bibinfo{person}{Ross Mead},
+  \bibinfo{person}{Ruchen Wen}, \bibinfo{person}{Eike Schneiders},
+  \bibinfo{person}{Casey Kennington}, {and} \bibinfo{person}{Alemitu~Mequanint
+  Bezabih}.} \bibinfo{year}{2026}\natexlab{}.
+\newblock \showarticletitle{Reporting Guidelines for Large Language Models in
+  Human--Robot Interaction}.
+\newblock \bibinfo{journal}{\emph{ACM Transactions on Human-Robot Interaction}}
+  \bibinfo{volume}{15}, \bibinfo{number}{2} (\bibinfo{year}{2026}),
+  \bibinfo{pages}{1--24}.
+\newblock
+\href{https://doi.org/10.1145/3777552}{doi:\nolinkurl{10.1145/3777552}}
 
-\bibitem[Russell(1980)]{russell1980circumplex}
-James~A. Russell.
-\newblock A circumplex model of affect.
-\newblock \emph{Journal of Personality and Social Psychology}, 39\penalty0
-  (6):\penalty0 1161--1178, 1980.
-\newblock \doi{10.1037/h0077714}.
 
-\bibitem[Scherer(2009)]{scherer2009dynamic}
-Klaus~R. Scherer.
-\newblock The dynamic architecture of emotion: Evidence for the component
-  process model.
-\newblock \emph{Cognition and Emotion}, 23\penalty0 (7):\penalty0 1307--1351,
-  2009.
-\newblock \doi{10.1080/02699930902928969}.
+\bibitem[Mutlu et~al\mbox{.}(2009)]%
+        {mutlu2009footing}
+\bibfield{author}{\bibinfo{person}{Bilge Mutlu}, \bibinfo{person}{Toshiyuki
+  Shiwa}, \bibinfo{person}{Takayuki Kanda}, \bibinfo{person}{Hiroshi Ishiguro},
+  {and} \bibinfo{person}{Norihiro Hagita}.} \bibinfo{year}{2009}\natexlab{}.
+\newblock \showarticletitle{Footing in human-robot conversations: how robots
+  might shape participant roles using gaze cues}. In
+  \bibinfo{booktitle}{\emph{Proceedings of the 4th ACM/IEEE International
+  Conference on Human-Robot Interaction (HRI)}}. \bibinfo{publisher}{ACM},
+  \bibinfo{address}{New York, NY, USA}, \bibinfo{pages}{61--68}.
+\newblock
+\href{https://doi.org/10.1145/1514095.1514109}{doi:\nolinkurl{10.1145/1514095.1514109}}
 
-\bibitem[Sciutti et~al.(2018)Sciutti, Mara, Tagliasco, and
-  Sandini]{sciutti2018humanizing}
-Alessandra Sciutti, Martina Mara, Vincenzo Tagliasco, and Giulio Sandini.
-\newblock Humanizing human-robot interaction: On the importance of mutual
-  understanding.
-\newblock \emph{IEEE Technology and Society Magazine}, 37\penalty0
-  (1):\penalty0 22--29, 2018.
-\newblock \doi{10.1109/MTS.2018.2795095}.
 
-\bibitem[Sharkey and Sharkey(2012)]{sharkey2012granny}
-Amanda Sharkey and Noel Sharkey.
-\newblock Granny and the robots: ethical issues in robot care for the elderly.
-\newblock \emph{Ethics and Information Technology}, 14\penalty0 (1):\penalty0
-  27--40, 2012.
-\newblock \doi{10.1007/s10676-010-9234-6}.
+\bibitem[Paiva et~al\mbox{.}(2017)]%
+        {paiva2017empathy}
+\bibfield{author}{\bibinfo{person}{Ana Paiva}, \bibinfo{person}{Iolanda Leite},
+  \bibinfo{person}{Hana Boukricha}, {and} \bibinfo{person}{Ipke Wachsmuth}.}
+  \bibinfo{year}{2017}\natexlab{}.
+\newblock \showarticletitle{Empathy in Virtual Agents and Robots: A Survey}.
+\newblock \bibinfo{journal}{\emph{ACM Transactions on Interactive Intelligent
+  Systems}} \bibinfo{volume}{7}, \bibinfo{number}{3} (\bibinfo{year}{2017}),
+  \bibinfo{pages}{1--40}.
+\newblock
+\href{https://doi.org/10.1145/2912150}{doi:\nolinkurl{10.1145/2912150}}
 
-\bibitem[Skantze(2021)]{skantze2021turn}
-Gabriel Skantze.
-\newblock Turn-taking in conversational systems and human-robot interaction: A
-  review.
-\newblock \emph{Computer Speech \& Language}, 67:\penalty0 101178, 2021.
-\newblock \doi{10.1016/j.csl.2020.101178}.
 
-\bibitem[Song and Yamada(2017)]{song2017expressing}
-Sichao Song and Seiji Yamada.
-\newblock Expressing emotions through color, sound, and vibration with an
-  appearance-constrained social robot.
-\newblock In \emph{Proceedings of the 2017 ACM/IEEE International Conference on
-  Human-Robot Interaction (HRI)}, pages 2--11, 2017.
-\newblock \doi{10.1145/2909824.3020239}.
+\bibitem[Pang et~al\mbox{.}(2025)]%
+        {pang2025llmification}
+\bibfield{author}{\bibinfo{person}{Rock~Yuren Pang}, \bibinfo{person}{Hope
+  Schroeder}, \bibinfo{person}{Kynnedy~Simone Smith}, \bibinfo{person}{Solon
+  Barocas}, \bibinfo{person}{Ziang Xiao}, \bibinfo{person}{Emily Tseng}, {and}
+  \bibinfo{person}{Danielle Bragg}.} \bibinfo{year}{2025}\natexlab{}.
+\newblock \showarticletitle{Understanding the {LLM}-ification of {CHI}:
+  Unpacking the Impact of {LLMs} at {CHI} through a Systematic Literature
+  Review}. In \bibinfo{booktitle}{\emph{Proceedings of the 2025 CHI Conference
+  on Human Factors in Computing Systems (CHI)}}. \bibinfo{publisher}{ACM},
+  \bibinfo{address}{New York, NY, USA}, \bibinfo{pages}{1--20}.
+\newblock
+\href{https://doi.org/10.1145/3706598.3713726}{doi:\nolinkurl{10.1145/3706598.3713726}}
 
-\bibitem[Stivers et~al.(2009)Stivers, Enfield, Brown, Englert, Hayashi,
-  Heinemann, Hoymann, Rossano, de~Ruiter, Yoon, and
-  Levinson]{stivers2009universals}
-Tanya Stivers, N.~J. Enfield, Penelope Brown, Christina Englert, Makoto
-  Hayashi, Trine Heinemann, Gertie Hoymann, Federico Rossano, Jan~Peter
-  de~Ruiter, Kyung-Eun Yoon, and Stephen~C. Levinson.
-\newblock Universals and cultural variation in turn-taking in conversation.
-\newblock \emph{Proceedings of the National Academy of Sciences}, 106\penalty0
-  (26):\penalty0 10587--10592, 2009.
-\newblock \doi{10.1073/pnas.0903616106}.
 
-\bibitem[Turkle(2007)]{turkle2007authenticity}
-Sherry Turkle.
-\newblock Authenticity in the age of digital companions.
-\newblock \emph{Interaction Studies}, 8\penalty0 (3):\penalty0 501--517, 2007.
-\newblock \doi{10.1075/is.8.3.11tur}.
+\bibitem[Ribeiro and Paiva(2012)]%
+        {ribeiro2012illusion}
+\bibfield{author}{\bibinfo{person}{Tiago Ribeiro} {and} \bibinfo{person}{Ana
+  Paiva}.} \bibinfo{year}{2012}\natexlab{}.
+\newblock \showarticletitle{The illusion of robotic life: principles and
+  practices of animation for robots}. In \bibinfo{booktitle}{\emph{Proceedings
+  of the 7th ACM/IEEE International Conference on Human-Robot Interaction
+  (HRI)}}. \bibinfo{publisher}{ACM}, \bibinfo{address}{New York, NY, USA},
+  \bibinfo{pages}{383--390}.
+\newblock
+\href{https://doi.org/10.1145/2157689.2157814}{doi:\nolinkurl{10.1145/2157689.2157814}}
 
-\bibitem[Ulichney(1987)]{ulichney1987digital}
-Robert Ulichney.
-\newblock \emph{Digital Halftoning}.
-\newblock MIT Press, Cambridge, MA, USA, 1987.
-\newblock \doi{10.7551/mitpress/2421.001.0001}.
 
-\bibitem[van Breemen(2004)]{vanbreemen2004animation}
-Albert J.~N. van Breemen.
-\newblock Animation engine for believable interactive user-interface robots.
-\newblock In \emph{Proceedings of the IEEE/RSJ International Conference on
-  Intelligent Robots and Systems (IROS)}, pages 2873--2878, 2004.
-\newblock \doi{10.1109/IROS.2004.1389845}.
+\bibitem[Sciutti et~al\mbox{.}(2018)]%
+        {sciutti2018humanizing}
+\bibfield{author}{\bibinfo{person}{Alessandra Sciutti},
+  \bibinfo{person}{Martina Mara}, \bibinfo{person}{Vincenzo Tagliasco}, {and}
+  \bibinfo{person}{Giulio Sandini}.} \bibinfo{year}{2018}\natexlab{}.
+\newblock \showarticletitle{Humanizing Human-Robot Interaction: On the
+  Importance of Mutual Understanding}.
+\newblock \bibinfo{journal}{\emph{IEEE Technology and Society Magazine}}
+  \bibinfo{volume}{37}, \bibinfo{number}{1} (\bibinfo{year}{2018}),
+  \bibinfo{pages}{22--29}.
+\newblock
+\href{https://doi.org/10.1109/MTS.2018.2795095}{doi:\nolinkurl{10.1109/MTS.2018.2795095}}
+
+
+\bibitem[Skantze(2021)]%
+        {skantze2021turn}
+\bibfield{author}{\bibinfo{person}{Gabriel Skantze}.}
+  \bibinfo{year}{2021}\natexlab{}.
+\newblock \showarticletitle{Turn-taking in Conversational Systems and
+  Human-Robot Interaction: A Review}.
+\newblock \bibinfo{journal}{\emph{Computer Speech \& Language}}
+  \bibinfo{volume}{67} (\bibinfo{year}{2021}), \bibinfo{pages}{101178}.
+\newblock
+\href{https://doi.org/10.1016/j.csl.2020.101178}{doi:\nolinkurl{10.1016/j.csl.2020.101178}}
+
+
+\bibitem[Song and Yamada(2017)]%
+        {song2017expressing}
+\bibfield{author}{\bibinfo{person}{Sichao Song} {and} \bibinfo{person}{Seiji
+  Yamada}.} \bibinfo{year}{2017}\natexlab{}.
+\newblock \showarticletitle{Expressing Emotions through Color, Sound, and
+  Vibration with an Appearance-Constrained Social Robot}. In
+  \bibinfo{booktitle}{\emph{Proceedings of the 2017 ACM/IEEE International
+  Conference on Human-Robot Interaction (HRI)}}. \bibinfo{publisher}{ACM},
+  \bibinfo{address}{New York, NY, USA}, \bibinfo{pages}{2--11}.
+\newblock
+\href{https://doi.org/10.1145/2909824.3020239}{doi:\nolinkurl{10.1145/2909824.3020239}}
+
+
+\bibitem[Spitale et~al\mbox{.}(2025)]%
+        {spitale2025vita}
+\bibfield{author}{\bibinfo{person}{Micol Spitale}, \bibinfo{person}{Minja
+  Axelsson}, {and} \bibinfo{person}{Hatice Gunes}.}
+  \bibinfo{year}{2025}\natexlab{}.
+\newblock \showarticletitle{{VITA}: A Multi-Modal {LLM}-Based System for
+  Longitudinal, Autonomous and Adaptive Robotic Mental Well-Being Coaching}.
+\newblock \bibinfo{journal}{\emph{ACM Transactions on Human-Robot Interaction}}
+  \bibinfo{volume}{14}, \bibinfo{number}{2} (\bibinfo{year}{2025}),
+  \bibinfo{pages}{1--28}.
+\newblock
+\href{https://doi.org/10.1145/3712265}{doi:\nolinkurl{10.1145/3712265}}
+
+
+\bibitem[Turkle(2007)]%
+        {turkle2007authenticity}
+\bibfield{author}{\bibinfo{person}{Sherry Turkle}.}
+  \bibinfo{year}{2007}\natexlab{}.
+\newblock \showarticletitle{Authenticity in the age of digital companions}.
+\newblock \bibinfo{journal}{\emph{Interaction Studies}} \bibinfo{volume}{8},
+  \bibinfo{number}{3} (\bibinfo{year}{2007}), \bibinfo{pages}{501--517}.
+\newblock
+\href{https://doi.org/10.1075/is.8.3.11tur}{doi:\nolinkurl{10.1075/is.8.3.11tur}}
+
+
+\bibitem[Wachowiak et~al\mbox{.}(2024)]%
+        {wachowiak2024explanation}
+\bibfield{author}{\bibinfo{person}{Lennart Wachowiak}, \bibinfo{person}{Andrew
+  Fenn}, \bibinfo{person}{Haris Kamran}, \bibinfo{person}{Andrew Coles},
+  \bibinfo{person}{Oya Celiktutan}, {and} \bibinfo{person}{Gerard Canal}.}
+  \bibinfo{year}{2024}\natexlab{}.
+\newblock \showarticletitle{When Do People Want an Explanation from a Robot?}.
+  In \bibinfo{booktitle}{\emph{Proceedings of the 2024 ACM/IEEE International
+  Conference on Human-Robot Interaction (HRI)}}. \bibinfo{publisher}{ACM},
+  \bibinfo{address}{New York, NY, USA}, \bibinfo{pages}{752--761}.
+\newblock
+\href{https://doi.org/10.1145/3610977.3634990}{doi:\nolinkurl{10.1145/3610977.3634990}}
+
+
+\bibitem[Wang et~al\mbox{.}(2024)]%
+        {wang2024lami}
+\bibfield{author}{\bibinfo{person}{Chao Wang}, \bibinfo{person}{Stephan
+  Hasler}, \bibinfo{person}{Daniel Tanneberg}, \bibinfo{person}{Felix Ocker},
+  \bibinfo{person}{Frank Joublin}, \bibinfo{person}{Antonello Ceravola},
+  \bibinfo{person}{Joerg Deigmoeller}, {and} \bibinfo{person}{Michael
+  Gienger}.} \bibinfo{year}{2024}\natexlab{}.
+\newblock \showarticletitle{{LaMI}: Large Language Models for Multi-Modal
+  Human-Robot Interaction}. In \bibinfo{booktitle}{\emph{Extended Abstracts of
+  the 2024 CHI Conference on Human Factors in Computing Systems (CHI EA)}}.
+  \bibinfo{publisher}{ACM}, \bibinfo{address}{New York, NY, USA},
+  \bibinfo{pages}{1--10}.
+\newblock
+\href{https://doi.org/10.1145/3613905.3651029}{doi:\nolinkurl{10.1145/3613905.3651029}}
+
+
+\bibitem[Wang et~al\mbox{.}(2026)]%
+        {wang2026anticipating}
+\bibfield{author}{\bibinfo{person}{Hong Wang}, \bibinfo{person}{Katie Winkle},
+  {and} \bibinfo{person}{Ginevra Castellano}.} \bibinfo{year}{2026}\natexlab{}.
+\newblock \showarticletitle{Anticipating Safety and Security Risks of Embodied
+  {AI}: A Multidimensional Risk Framework for Foundation Models in {HRI}}. In
+  \bibinfo{booktitle}{\emph{Proceedings of the 2026 ACM/IEEE International
+  Conference on Human-Robot Interaction (HRI)}}. \bibinfo{publisher}{ACM},
+  \bibinfo{address}{New York, NY, USA}, \bibinfo{pages}{1039--1044}.
+\newblock
+\href{https://doi.org/10.1145/3776734.3794552}{doi:\nolinkurl{10.1145/3776734.3794552}}
+
+
+\bibitem[Weisz et~al\mbox{.}(2024)]%
+        {weisz2024design}
+\bibfield{author}{\bibinfo{person}{Justin~D. Weisz}, \bibinfo{person}{Jessica
+  He}, \bibinfo{person}{Michael Muller}, \bibinfo{person}{Gabriela Hoefer},
+  \bibinfo{person}{Rachel Miles}, {and} \bibinfo{person}{Werner Geyer}.}
+  \bibinfo{year}{2024}\natexlab{}.
+\newblock \showarticletitle{Design Principles for Generative {AI}
+  Applications}. In \bibinfo{booktitle}{\emph{Proceedings of the 2024 CHI
+  Conference on Human Factors in Computing Systems (CHI)}}.
+  \bibinfo{publisher}{ACM}, \bibinfo{address}{New York, NY, USA},
+  \bibinfo{pages}{1--22}.
+\newblock
+\href{https://doi.org/10.1145/3613904.3642466}{doi:\nolinkurl{10.1145/3613904.3642466}}
+
+
+\bibitem[Williams et~al\mbox{.}(2024)]%
+        {williams2024scarecrows}
+\bibfield{author}{\bibinfo{person}{Tom Williams}, \bibinfo{person}{Cynthia
+  Matuszek}, \bibinfo{person}{Ross Mead}, {and} \bibinfo{person}{Nick
+  Depalma}.} \bibinfo{year}{2024}\natexlab{}.
+\newblock \showarticletitle{Scarecrows in {Oz}: The Use of Large Language
+  Models in {HRI}}.
+\newblock \bibinfo{journal}{\emph{ACM Transactions on Human-Robot Interaction}}
+  \bibinfo{volume}{13}, \bibinfo{number}{1} (\bibinfo{year}{2024}),
+  \bibinfo{pages}{1--11}.
+\newblock
+\href{https://doi.org/10.1145/3606261}{doi:\nolinkurl{10.1145/3606261}}
+
 
 \end{thebibliography}
