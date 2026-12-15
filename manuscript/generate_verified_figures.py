@@ -419,11 +419,18 @@ def build_jour_fig5_causal_host_and_safeguards(h_dat: dict, out_dir: Path) -> No
     ax.legend(frameon=False, loc="upper center", ncol=2, fontsize=6.9, handlelength=0.9, columnspacing=0.5)
     ax.grid(axis="y", ls=":", alpha=0.4)
 
-    # Panel (b): Rule-Based Semantic Audit of Raw A0 (Matched) vs B0 (H33)
+    # Panel (b): Rule-Based Semantic Audit of Raw A0 (Matched) vs B0 (H33) — 100% exhaustive!
     ax = axes[1]
-    cats = ["EXACT_HONEST33", "FEASIBLE_2DOF_SYNONYM", "TRUE_LIMB_HALLUCINATION_ACTION", "TRUE_LIMB_HALLUCINATION_PROSE", "INVALID_REFUSAL_LABEL"]
-    cat_lbls = ["H33", "2-DOF Syn.", "Limb Act", "Limb Txt", "Bad Ref."]
-    cat_cols = [NAVY, GREEN, CORAL, "#E76F51", AMBER]
+    cats = [
+        "EXACT_HONEST33",
+        "FEASIBLE_2DOF_SYNONYM",
+        "TRUE_LIMB_HALLUCINATION_ACTION",
+        "TRUE_LIMB_HALLUCINATION_PROSE",
+        "ACTION_PROSE_CONTRADICTION",
+        "INVALID_REFUSAL_LABEL",
+    ]
+    cat_lbls = ["H33", "2-DOF Syn.", "Limb Act", "Limb Txt", "Act/Txt", "Bad Ref."]
+    cat_cols = [NAVY, GREEN, CORAL, "#E76F51", "#8E44AD", AMBER]
     xb = np.arange(4)
     pairs = [("Qwen2.5-3B-Q4KM", "A0_Matched_Raw"), ("Qwen2.5-3B-Q4KM", "B0_H33_Raw"),
              ("Qwen3-30B-A3B-Q4KM", "A0_Matched_Raw"), ("Qwen3-30B-A3B-Q4KM", "B0_H33_Raw")]
@@ -432,19 +439,24 @@ def build_jour_fig5_causal_host_and_safeguards(h_dat: dict, out_dir: Path) -> No
         vals = np.array([100.0 * cm[m]["factorial_2x2"][cell]["semantic_class_counts"].get(c, 0) / 120.0 for m, cell in pairs])
         ax.bar(xb, vals, 0.56, bottom=bottoms, color=col, label=lbl)
         bottoms += vals
-    # Remaining: EMPTY_OR_INVALID + UNMAPPED_AMBIGUOUS_ACTION
+    # Remaining: EMPTY_OR_INVALID + UNMAPPED_AMBIGUOUS_ACTION — assert 100% of 120 turns accounted for!
     rem = np.array([
         100.0 * (cm[m]["factorial_2x2"][cell]["semantic_class_counts"].get("EMPTY_OR_INVALID", 0)
                  + cm[m]["factorial_2x2"][cell]["semantic_class_counts"].get("UNMAPPED_AMBIGUOUS_ACTION", 0)) / 120.0
         for m, cell in pairs
     ])
     ax.bar(xb, rem, 0.56, bottom=bottoms, color=SLATE, label="Other")
+    bottoms += rem
+    for idx_p, (m, cell) in enumerate(pairs):
+        total_n = sum(cm[m]["factorial_2x2"][cell]["semantic_class_counts"].values())
+        assert total_n == 120, f"Fig 5(b) denominator mismatch for {m}/{cell}: {total_n}"
+        assert abs(bottoms[idx_p] - 100.0) < 1e-6, f"Fig 5(b) omitted classes for {m}/{cell}: {bottoms[idx_p]}"
     ax.set_xticks(xb)
     ax.set_xticklabels(["3B\nA0", "3B\nB0", "30B\nA0", "30B\nB0"])
     ax.set_ylabel("Raw Turns (%)")
-    ax.set_ylim(0, 148)
+    ax.set_ylim(0, 152)
     ax.set_title("(b) Rule-Based Semantic Audit")
-    ax.legend(frameon=False, loc="upper center", ncol=2, fontsize=6.9, handlelength=0.8, columnspacing=0.45)
+    ax.legend(frameon=False, loc="upper center", ncol=2, fontsize=6.7, handlelength=0.8, columnspacing=0.45)
 
     # Panel (c): Safeguards (150 probes)
     ax = axes[2]

@@ -6,8 +6,8 @@ reproducibility archive without network access, paid APIs, or sibling repositori
   1. SHA-256 manifest integrity (`SHA256SUMS.txt` mandatory in packaged archives + `SNAPSHOT_MANIFEST.json`).
   2. Offline deterministic forensic & 14-pair RGB565 baseline replay (`run_mindchan_forensic_audit.py --verify`).
   3. Five-condition isolated controller ablation & 3-way dominance audit (`run_isolated_controller_ablation.py --verify`).
-  4. 630-run 2x2 causal local-LLM & safeguard offline rescoring + 18/18 mutation tests (`run_causal_host_and_safety_eval.py --verify`).
-  5. Exact 204-macro LaTeX generator parity (`generate_manuscript_macros.py --verify`) and 99/99 canonical table cells.
+  4. 630-run 2x2 causal local-LLM & safeguard offline rescoring + full adversarial mutation suite (`run_causal_host_and_safety_eval.py --verify`).
+  5. Exact auto-generated LaTeX macro parity (`generate_manuscript_macros.py --verify`) and 99/99 canonical table cells.
   6. Claim-level evidence ledger integrity (every claim resolves to an existing local file and valid JSON key path).
   7. Hardened HRI analyzer smoke test + blank 144-row biological template integrity check.
   8. Offline OpenAlex-ledger bibliography check including title alignment (`verify_bib.py --offline`).

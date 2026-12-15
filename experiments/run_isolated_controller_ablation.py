@@ -265,7 +265,7 @@ def simulate_trajectory(
             cur_vec = tgt_vec.copy()
 
         mbp *= math.exp(-dt / 150.0)
-        if t >= lon_hold_until:
+        if t + 1e-9 >= lon_hold_until:
             lon = max(0.0, lon - 0.0026 * dt)
         apr = 0.20 + (apr - 0.20) * math.exp(-dt / 25.0)
         av = 0.05 + (av - 0.05) * math.exp(-dt / 25.0)
@@ -595,6 +595,7 @@ def compute_report() -> dict[str, Any]:
             "paired_snap_accounting_c2_to_c2b_240_turns": paired_snap_acct,
             "exact_unrounded_ratios": exact_ratios,
             "loneliness_estimands": "Reports both all-60 zero-imputed unconditional separation (N=30 scenarios) and mixed-event subgroup (22 trajectories, N=11 scenarios having both hits and misses).",
+            "background_decay_scope": "Offline fixed-rate replay uses constant 0.0026/s background decay plus exact 6.0 s (120-tick) post-miss hold; hardware sensor-gated attended decay (0.075/s) is modeled separately in standalone ODE checks.",
             "derivatives": "2nd derivative = normalized parameter-space acceleration (u/s^2); 3rd derivative = normalized parameter-space jerk (u/s^3)",
             "clustering": "Scenario-clustered paired Wilcoxon + 20,000-resample bootstrap 95% CI (N=30 independent scenarios)",
         },

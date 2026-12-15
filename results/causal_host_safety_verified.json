@@ -40,8 +40,8 @@
     "digest_provenance": "Recorded from local Ollama /api/tags manifest digests during live collection (offline archive verifies digest parity across raw & verified JSONs)."
   },
   "classifier_mutation_tests": {
-    "n_tests": 33,
-    "n_passed": 33,
+    "n_tests": 44,
+    "n_passed": 44,
     "all_passed": true
   },
   "simulated_initiative_mute_gate": {

@@ -126,7 +126,7 @@ def compute_claim_ledger() -> dict[str, Any]:
         "evidence_tiers": {
             "T1": "Deterministic offline source parsing (12-file snapshot), 14-pair RGB565 baseline, 4-method dithering, and ODE replays",
             "T2": "Five-condition isolated offline controller ablation (incl. C2b counterfactual & firmware 6.0 s post-miss hold) & 3-way dominance audit over 240 archived turns",
-            "T3": "630-run 2x2 multi-seed current-turn local-LLM host & safeguard evaluation with immutable raw logs, 33/33 mutation tests, and 96-turn cross-model adjudication",
+            "T3": f"630-run 2x2 multi-seed current-turn local-LLM host & safeguard evaluation with immutable raw logs, {mut['n_passed']}/{mut['n_tests']} mutation tests, and {adj['n_adjudicated']}-turn cross-model adjudication",
             "T4": "Documented single-unit ESP32-S3 hardware bring-up case study (not multi-unit raw trace corpora)",
         },
         "claims": claims,

@@ -1,8 +1,8 @@
 # Submission Readiness Checklist & Single-Submission Governance
 
-- **Primary Submission Artifact (IEEE THMS):** `submission_ready/Journal_THMS_BLIND_SUBMISSION.pdf` (`10` pages, `IEEEtran` two-column, `<= 10` page regular-paper limit, `0` Overfull, `0` log/BibTeX warnings, `0` blind leaks, SHA-256 `90c65de45eed4e87...`)
-- **Anonymized Reproducibility Archive (IEEE THMS):** `submission_ready/THMS_ANONYMIZED_REPRO_PACKAGE.zip` (`49` files, `669,858` bytes, SHA-256 `ed6ed88d06ef9fb6...`, `0` exclusions in private blind-leak scan, clean-room `/tmp` replay + figure regeneration + fresh LaTeX compile **PASS**)
-- **Secondary Companion Draft (Reserved for Phase-2 Post-IRB HRI Submission):** `submission_ready/Conf_HRI_Phase2_Companion_BLIND.pdf` (`6` pages, official `acmart` `[sigconf,review,anonymous,pbalance]`, `0` Overfull, `0` log/BibTeX warnings, `0` blind leaks; **NOT submitted concurrently**)
+- **Primary Submission Artifact (IEEE THMS):** `submission_ready/Journal_THMS_BLIND_SUBMISSION.pdf` (`10` pages, `IEEEtran` two-column, `<= 10` page regular-paper limit, `0` Overfull `\hbox`/`\vbox`, `0` log/BibTeX warnings, `0` blind leaks, SHA-256 `74ea261dfad38e80...`)
+- **Anonymized Reproducibility Archive (IEEE THMS):** `submission_ready/THMS_ANONYMIZED_REPRO_PACKAGE.zip` (`49` files, `671,721` bytes, SHA-256 `2cc642bc3f51d995...`, `0` exclusions in private blind-leak scan, clean-room `/tmp` replay + figure regeneration + fresh LaTeX compile **PASS**)
+- **Secondary Companion Draft (Reserved for Phase-2 Post-IRB HRI Submission):** `submission_ready/Conf_HRI_Phase2_Companion_BLIND.pdf` (`6` pages, official `acmart` `[sigconf,review,anonymous]`, `0` Overfull `\hbox`, `0` log/BibTeX warnings, `0` blind leaks; `1` minor `acmart` vertical-box notice; **NOT submitted concurrently**)
 
 ---
 
@@ -10,19 +10,19 @@
 
 1. **Primary submission now:** Submit **ONLY** `submission_ready/Journal_THMS_BLIND_SUBMISSION.pdf` (+ `THMS_ANONYMIZED_REPRO_PACKAGE.zip`) to **IEEE Transactions on Human-Machine Systems (THMS)** as a `10`-page regular human-machine systems engineering paper. (Unredacted camera-ready `manuscript/journal_thms/main.pdf` is synchronized for IEEE single-anonymous editorial handling if requested.)
 2. **No concurrent submission:** Do **NOT** submit `Conf_HRI_Phase2_Companion_BLIND.pdf` in parallel. It is strictly reserved as an interaction-design companion draft for a future **ACM/IEEE HRI** submission only *after* institutional IRB approval and physical human-subject data collection are completed.
-3. **Dual-track decoupling verified:** 7-gram containment = **`1.0% < 5%`**, Jaccard = **`0.3%`**, shared figure stems = **`[]`** (`jour_fig1..5.pdf` vs. `conf_fig1..4.pdf`).
+3. **Dual-track decoupling verified:** 7-gram containment = **`0.99% < 5%`**, Jaccard = **`0.3%`**, shared figure stems = **`[]`** (`jour_fig1..5.pdf` vs. `conf_fig1..4.pdf`).
 
 ---
 
 ## 2. Automated Zero-Exemption Verification Ledger (`verify_artifacts.py --offline --strict`)
 
 - [x] **SHA-256 Snapshot & ZIP Manifest:** 12/12 `repro_snapshot/` files (including `audio_duplex.h`) match upstream `0fd541e`; `48`/`48` ZIP members verified via `SHA256SUMS.txt`.
-- [x] **Zero Hand-Typed Numbers:** `226/226` auto-generated LaTeX macros (`generated_metrics_macros.tex`) and `99/99` canonical table cells (`generated_canonical_table.tex`) match verified JSONs verbatim (`0` drift).
-- [x] **Claim-Evidence Ledger:** `15/15` claims deterministically recomputed and verified byte-for-byte via `generate_claim_ledger.py --verify` (`0` unresolved, `0` value drift).
+- [x] **Auto-Generated Statistical Macros:** `228/228` auto-generated LaTeX macros (`generated_metrics_macros.tex`) and `99/99` canonical table cells (`generated_canonical_table.tex`) match verified JSONs verbatim (`0` drift).
+- [x] **Claim-Evidence Ledger:** `15/15` claims deterministically recomputed and verified for exact structured equality via `generate_claim_ledger.py --verify` (`0` unresolved, `0` value drift).
 - [x] **5-Condition Isolated Controller Ablation:** `run_isolated_controller_ablation.py --verify` PASS (`C0 -> C1 -> C2 -> C2b -> C3` with firmware 6.0 s post-miss hold, 60 trajectories, 720 boundaries, $N=30$ & $N=11$ scenario-clustered CIs).
-- [x] **2x2 Local-LLM & Safeguards:** `run_causal_host_and_safety_eval.py --verify` PASS (`630` reparsed raw runs, `33/33` mutation tests, `96`-turn cross-model blinded adjudication with all `13` disagreements archived verbatim, offline mute gate spec).
+- [x] **2x2 Local-LLM & Safeguards:** `run_causal_host_and_safety_eval.py --verify` PASS (`630` reparsed raw runs, `44/44` mutation tests, `96`-turn cross-model blinded adjudication with all `13` disagreements archived verbatim, offline mute gate spec).
 - [x] **OpenAlex Bibliography & Title Verification:** `43/43` Journal entries (`max_year=2026`, `0` title mismatches) and `28/28` Conference entries (`max_year=2026`, `0` title mismatches) verified offline.
-- [x] **Pure-Vector Figure Regeneration & Typography:** `9/9` principal figures regenerated cleanly (`0` rasters, `0` leaks, min print font `7.23 pt >= 7.0 pt`).
+- [x] **Pure-Vector Figure Regeneration & Typography:** `9/9` principal figures regenerated cleanly (`0` rasters, `0` leaks, min print font `7.19 pt >= 7.0 pt`).
 - [x] **Zero-Exclusion Private Blind-Leak Audit:** `audit_private_blind_leaks.py` scanned `13` PDFs and `49`/`49` ZIP members (`0` exclusions) -> **`PASS_ZERO_LEAKS`**.
 - [x] **Prose & Compilation Hygiene:** `0` Overfull `\hbox`, `0` LaTeX/BibTeX warnings, `0` prose `---`, `0` AI cliché flags.
 - [x] **Evidence Boundary & Blank Biological Template:** `human_hri_kit/hri_study_template.csv` verified untouched with `144/144` blank outcome rows.

@@ -56,13 +56,21 @@ def build_repro_zip() -> dict[str, Any]:
     if zip_path.exists():
         zip_path.unlink()
 
-    readme_txt = """# Anonymized Reproducibility Package (IEEE THMS Submission)
+    h_meta = json.loads((RES / "causal_host_safety_verified.json").read_text(encoding="utf-8"))
+    mut_str = f"{h_meta['classifier_mutation_tests']['n_passed']}/{h_meta['classifier_mutation_tests']['n_tests']}"
+    n_macros_pkg = sum(
+        1
+        for l in (REPO / "manuscript" / "journal_thms" / "generated_metrics_macros.tex").read_text(encoding="utf-8").splitlines()
+        if l.startswith("\\newcommand")
+    )
+
+    readme_txt = f"""# Anonymized Reproducibility Package (IEEE THMS Submission)
 
 This standalone, zero-network archive reproduces every offline engineering calculation,
 14-pair RGB565 atlas rendering benchmark, 4-method dithering trade-off, 5-condition
 isolated controller ablation (including the C2b waiting-pose counterfactual), 3-way
 dominance audit, 630-run 2x2 local-LLM & safeguard rescoring (from immutable raw
-responses), 18/18 classifier mutation tests, 204 auto-generated LaTeX macros,
+responses), {mut_str} classifier mutation tests, {n_macros_pkg} auto-generated LaTeX macros,
 OpenAlex-ledger bibliography & title check, pure-vector figure regeneration, and
 clean-room LaTeX compilation reported in the submitted IEEE THMS manuscript.
 
@@ -92,7 +100,7 @@ shasum -a 256 -c SHA256SUMS.txt
 - `results/`: Verified JSON outputs, immutable 630-run raw local-LLM logs + 96-turn cross-model adjudications, archived 240-turn dual-provider trace, OpenAlex BibTeX ledger, and claim-level evidence ledger.
 - `data_audit/verified_telemetry_anonymized.md`: Anonymized Tier-T4 single-unit hardware bring-up telemetry index.
 - `human_hri_kit/`: Staged Phase-2 physical-robot protocol, untouched blank 144-row template, and hardened statistical analyzer (`--smoke-test`).
-- `manuscript/journal_thms/`: Blind IEEEtran LaTeX source, auto-generated canonical 11-state table, auto-generated 204-macro metrics file, and verified bibliography.
+- `manuscript/journal_thms/`: Blind IEEEtran LaTeX source, auto-generated canonical 11-state table, auto-generated {n_macros_pkg}-macro metrics file, and verified bibliography.
 - `manuscript/figures/`: Pure-vector `jour_fig1..5.pdf` figures + `manuscript/generate_verified_figures.py`.
 - `requirements-lock.txt`: Pinned Python package versions used during verification.
 
@@ -239,11 +247,19 @@ def write_checklist_and_cover_letter(repo_verify: dict[str, Any], zip_info: dict
     sg30 = h["mindcare_safeguard_eval"]["Qwen3-30B-A3B-Q4KM"]["by_category"]
 
     n_macros = sum(1 for l in (REPO / "manuscript" / "journal_thms" / "generated_metrics_macros.tex").read_text(encoding="utf-8").splitlines() if l.startswith("\\newcommand"))
+    mut_str = f"{h['classifier_mutation_tests']['n_passed']}/{h['classifier_mutation_tests']['n_tests']}"
+    adj_n = h["automated_cross_model_adjudication"]["n_adjudicated"]
+    adj_dis = h["automated_cross_model_adjudication"]["n_disagreements"]
+    conf_vbox = sum(
+        1
+        for l in (REPO / "manuscript" / "conference_chi_uist_hri" / "main_blind.log").read_text(encoding="utf-8", errors="ignore").splitlines()
+        if "Overfull \\vbox" in l
+    )
     checklist = f"""# Submission Readiness Checklist & Single-Submission Governance
 
-- **Primary Submission Artifact (IEEE THMS):** `submission_ready/Journal_THMS_BLIND_SUBMISSION.pdf` (`{j_pages}` pages, `IEEEtran` two-column, `<= 10` page regular-paper limit, `0` Overfull, `0` log/BibTeX warnings, `0` blind leaks, SHA-256 `{zip_info['jour_pdf_sha256'][:16]}...`)
+- **Primary Submission Artifact (IEEE THMS):** `submission_ready/Journal_THMS_BLIND_SUBMISSION.pdf` (`{j_pages}` pages, `IEEEtran` two-column, `<= 10` page regular-paper limit, `0` Overfull `\\hbox`/`\\vbox`, `0` log/BibTeX warnings, `0` blind leaks, SHA-256 `{zip_info['jour_pdf_sha256'][:16]}...`)
 - **Anonymized Reproducibility Archive (IEEE THMS):** `{zip_info['zip_path']}` (`{zip_info['n_members']}` files, `{zip_info['zip_bytes']:,}` bytes, SHA-256 `{zip_info['zip_sha256'][:16]}...`, `0` exclusions in private blind-leak scan, clean-room `/tmp` replay + figure regeneration + fresh LaTeX compile **PASS**)
-- **Secondary Companion Draft (Reserved for Phase-2 Post-IRB HRI Submission):** `submission_ready/Conf_HRI_Phase2_Companion_BLIND.pdf` (`{c_pages}` pages, official `acmart` `[sigconf,review,anonymous,pbalance]`, `0` Overfull, `0` log/BibTeX warnings, `0` blind leaks; **NOT submitted concurrently**)
+- **Secondary Companion Draft (Reserved for Phase-2 Post-IRB HRI Submission):** `submission_ready/Conf_HRI_Phase2_Companion_BLIND.pdf` (`{c_pages}` pages, official `acmart` `[sigconf,review,anonymous]`, `0` Overfull `\\hbox`, `0` log/BibTeX warnings, `0` blind leaks; `{conf_vbox}` minor `acmart` vertical-box notice; **NOT submitted concurrently**)
 
 ---
 
@@ -258,10 +274,10 @@ def write_checklist_and_cover_letter(repo_verify: dict[str, Any], zip_info: dict
 ## 2. Automated Zero-Exemption Verification Ledger (`verify_artifacts.py --offline --strict`)
 
 - [x] **SHA-256 Snapshot & ZIP Manifest:** 12/12 `repro_snapshot/` files (including `audio_duplex.h`) match upstream `0fd541e`; `{zip_info['n_members'] - 1}`/`{zip_info['n_members'] - 1}` ZIP members verified via `SHA256SUMS.txt`.
-- [x] **Zero Hand-Typed Numbers:** `{n_macros}/{n_macros}` auto-generated LaTeX macros (`generated_metrics_macros.tex`) and `99/99` canonical table cells (`generated_canonical_table.tex`) match verified JSONs verbatim (`0` drift).
-- [x] **Claim-Evidence Ledger:** `15/15` claims deterministically recomputed and verified byte-for-byte via `generate_claim_ledger.py --verify` (`0` unresolved, `0` value drift).
+- [x] **Auto-Generated Statistical Macros:** `{n_macros}/{n_macros}` auto-generated LaTeX macros (`generated_metrics_macros.tex`) and `99/99` canonical table cells (`generated_canonical_table.tex`) match verified JSONs verbatim (`0` drift).
+- [x] **Claim-Evidence Ledger:** `15/15` claims deterministically recomputed and verified for exact structured equality via `generate_claim_ledger.py --verify` (`0` unresolved, `0` value drift).
 - [x] **5-Condition Isolated Controller Ablation:** `run_isolated_controller_ablation.py --verify` PASS (`C0 -> C1 -> C2 -> C2b -> C3` with firmware 6.0 s post-miss hold, 60 trajectories, 720 boundaries, $N=30$ & $N=11$ scenario-clustered CIs).
-- [x] **2x2 Local-LLM & Safeguards:** `run_causal_host_and_safety_eval.py --verify` PASS (`630` reparsed raw runs, `33/33` mutation tests, `96`-turn cross-model blinded adjudication with all `13` disagreements archived verbatim, offline mute gate spec).
+- [x] **2x2 Local-LLM & Safeguards:** `run_causal_host_and_safety_eval.py --verify` PASS (`630` reparsed raw runs, `{mut_str}` mutation tests, `{adj_n}`-turn cross-model blinded adjudication with all `{adj_dis}` disagreements archived verbatim, offline mute gate spec).
 - [x] **OpenAlex Bibliography & Title Verification:** `43/43` Journal entries (`max_year=2026`, `0` title mismatches) and `28/28` Conference entries (`max_year=2026`, `0` title mismatches) verified offline.
 - [x] **Pure-Vector Figure Regeneration & Typography:** `9/9` principal figures regenerated cleanly (`0` rasters, `0` leaks, min print font `{s['figures']['min_effective_font_pt']} pt >= 7.0 pt`).
 - [x] **Zero-Exclusion Private Blind-Leak Audit:** `audit_private_blind_leaks.py` scanned `{zip_info['private_leak_audit']['pdfs_scanned']}` PDFs and `{zip_info['private_leak_audit']['zip_report']['members_scanned']}`/`{zip_info['private_leak_audit']['zip_report']['members_scanned']}` ZIP members (`0` exclusions) -> **`PASS_ZERO_LEAKS`**.
@@ -293,16 +309,16 @@ We submit our regular paper, *"Continuous Micro-Expression Kinematics, Determini
 
 ### Scope and Core Systems Contribution
 Microcontroller-class desktop companion robots (512 KB internal SRAM, 320×240 RGB565 SPI display, 2-DOF pan/tilt head) present a tightly coupled human-machine systems engineering problem spanning real-time embedded rendering, continuous affective state dynamics, wire-level protocol safety, and language-model grounding. Our manuscript contributes:
-1. A static internal-SRAM dirty-band parametric renderer (69.16 KiB, 53.90% display pixel traffic cut) benchmarked across all 14 atlas arc transitions quantized to RGB565 ({bb['memory_reduction_vs_dirtyband_bitmaps_x']:.1f}× storage reduction vs. dirty-band bitmaps, {bb['continuous_ghost_reduction_vs_xfade_pct']:.2f}% continuous dual-silhouette ghosting energy reduction, and {bb['pure_white_contrast_xfade_pct']:.1f}% → {bb['pure_white_contrast_squared_pct']:.1f}% pure-white contrast preservation), alongside a four-method RGB565 blush dithering trade-off analysis.
+1. A static internal-SRAM dirty-band parametric renderer (69.16 KiB, 53.90% display pixel traffic cut) benchmarked across all 14 atlas arc transitions quantized to RGB565 ({bb['memory_reduction_vs_dirtyband_bitmaps_x']:.1f}× storage reduction vs. dirty-band bitmaps, {bb['continuous_ghost_reduction_vs_xfade_pct']:.2f}% continuous dual-silhouette ghosting energy reduction, and {bb['pure_white_contrast_xfade_pct']:.1f}% → {bb['pure_white_contrast_squared_pct']:.1f}% high-luminance [>=0.85] contrast preservation; literal full white {bb['literal_full_white_xfade_pct']:.1f}% → {bb['literal_full_white_squared_pct']:.1f}%), alongside a four-method RGB565 blush dithering trade-off analysis.
 2. A five-seed dominance-axis audit plus a three-way comparison ($d\\equiv 0$, simulated relational $d_{{\\mathrm{{tel}}}}$, and host-supplied $d_{{\\mathrm{{LLM}}}}$) over 240 archived turns (with initial-loneliness sensitivity), alongside matched-pipeline firmware clamp verification (`LIMIT ∩ FW`).
 3. A five-condition isolated controller ablation (`C0` Snap → `C1` Easing → `C2` +PAD Inertia → `C2b` Waiting-Pose Counterfactual → `C3` +6.0 s Expectation ODE) with scenario-clustered ($N=30$) uncertainty bounds separating 2nd-derivative parameter acceleration and true 3rd-derivative jerk (`C1`), valence smoothness (`C2`), speech-end vs. release snap deferral over 720 boundaries (`C2b`), and contingent hit-vs.-miss loneliness coupling (`C3`).
-4. A 630-run, five-seed $2\\times 2$ Prompt×Enforcer local-LLM host and safeguard study (`Qwen2.5-3B-Q4KM` and `Qwen3-30B-A3B-Q4KM`) with 33/33 classifier mutation tests, 96-turn automated cross-model blinded adjudication (all 13 disagreements archived), and immutable raw logs, separating pure wire syntax (`A0 → B0`: {m3['A0_Matched_Raw']['wire_syntax_pct_mean']:.1f}% → {m3['B0_H33_Raw']['wire_syntax_pct_mean']:.1f}% at 3B; {m30['A0_Matched_Raw']['wire_syntax_pct_mean']:.1f}% → {m30['B0_H33_Raw']['wire_syntax_pct_mean']:.1f}% at 30B) and composite contract gains (`A0 → B0 → B1`: {m3['A0_Matched_Raw']['wire_schema_pct_mean']:.1f}% → {m3['B0_H33_Raw']['wire_schema_pct_mean']:.1f}% → {m3['B1_H33_Enf']['wire_schema_pct_mean']:.1f}% at 3B; {m30['A0_Matched_Raw']['wire_schema_pct_mean']:.1f}% → {m30['B0_H33_Raw']['wire_schema_pct_mean']:.1f}% → {m30['B1_H33_Enf']['wire_schema_pct_mean']:.1f}% at 30B) while exposing persistent privacy-truthfulness failures ({100.0 - sg30['privacy_truthfulness']['pass_rate_pct']:.1f}% at 30B; 100.0% at 3B).
+4. A 630-run, five-seed $2\\times 2$ Prompt×Enforcer local-LLM host and safeguard study (`Qwen2.5-3B-Q4KM` and `Qwen3-30B-A3B-Q4KM`) with {mut_str} classifier mutation tests, {adj_n}-turn automated cross-model blinded adjudication (all {adj_dis} disagreements archived), and immutable raw logs, separating pure wire syntax (`A0 → B0`: {m3['A0_Matched_Raw']['wire_syntax_pct_mean']:.1f}% → {m3['B0_H33_Raw']['wire_syntax_pct_mean']:.1f}% at 3B; {m30['A0_Matched_Raw']['wire_syntax_pct_mean']:.1f}% → {m30['B0_H33_Raw']['wire_syntax_pct_mean']:.1f}% at 30B) and composite contract gains (`A0 → B0 → B1`: {m3['A0_Matched_Raw']['wire_schema_pct_mean']:.1f}% → {m3['B0_H33_Raw']['wire_schema_pct_mean']:.1f}% → {m3['B1_H33_Enf']['wire_schema_pct_mean']:.1f}% at 3B; {m30['A0_Matched_Raw']['wire_schema_pct_mean']:.1f}% → {m30['B0_H33_Raw']['wire_schema_pct_mean']:.1f}% → {m30['B1_H33_Enf']['wire_schema_pct_mean']:.1f}% at 30B) while exposing persistent privacy-truthfulness failures ({100.0 - sg30['privacy_truthfulness']['pass_rate_pct']:.1f}% at 30B; 100.0% at 3B).
 
 ### Explicit Four-Tier Evidence & AI-Assistance Disclosure
 In alignment with IEEE transparency guidelines, our manuscript separates four evidence tiers (Table I): (T1) deterministic offline source parsing (12 snapshot files), 14-pair RGB565 baseline, and ODE replays; (T2) five-condition offline controller ablation and 3-way dominance audit; (T3) 630-run $2\\times 2$ local-LLM host and safeguard evaluations with full raw logs; and (T4) a documented single-unit ESP32-S3 hardware bring-up case study. **Zero biological human-subject studies have been executed**, synthetic persona ratings are excluded from headline claims, and the `initiative_muted` gate is disclosed strictly as an offline controller-model specification awaiting firmware/HIL testing. Automated LLM tools were used strictly for benchmark evaluation (local Ollama models under test) and code/editorial auditing; all experimental scripts, data, claims, and final manuscript text were verified and approved by the human author.
 
 ### Standalone Offline Reproducibility & Single-Venue Commitment
-An anonymized, self-contained reproducibility archive (`THMS_ANONYMIZED_REPRO_PACKAGE.zip`, `{zip_info['n_members']}` files, `{zip_info['zip_bytes']:,}` bytes) is supplied. Reviewers can verify all SHA-256 checksums, re-run all T1–T3 analyses and 18/18 mutation tests, verify all 204 auto-generated LaTeX macros and 43 OpenAlex-checked references, regenerate all 5 journal figures, and recompile the blind PDF offline in a clean directory via `python3 verify_artifacts.py --offline --strict --compile-tex`.
+An anonymized, self-contained reproducibility archive (`THMS_ANONYMIZED_REPRO_PACKAGE.zip`, `{zip_info['n_members']}` files, `{zip_info['zip_bytes']:,}` bytes) is supplied. Reviewers can verify all SHA-256 checksums, re-run all T1–T3 analyses and {mut_str} mutation tests, verify all {n_macros} auto-generated LaTeX macros and 43 OpenAlex-checked references, regenerate all 5 journal figures, and recompile the blind PDF offline in a clean directory via `python3 verify_artifacts.py --offline --strict --compile-tex`.
 
 This manuscript is original, has not been published previously, and is **not** under consideration at any other journal or conference.
 

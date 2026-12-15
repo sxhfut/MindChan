@@ -533,10 +533,17 @@ def analyze_rows(
     has_synthetic_provenance = is_smoke or any_silicon_id or bool(synthetic_signals)
     irb_ok = _validate_irb_credentials(irb_protocol_id, irb_approval_date, study_mode) if irb_protocol_id else False
 
+    # Guard against misleading caller-supplied biological/IRB --study-mode labels when not IRB-verified (closes R5-H01)
+    bio_claim_tokens = ("COLLECTED_IRB", "PHYSICAL_HRI", "HUMAN_LAB", "BIOLOGICAL")
+    norm_user_mode = re.sub(r"[\s\-]+", "_", study_mode.strip().upper()) if study_mode else ""
+    user_claims_bio = bool(norm_user_mode) and ("NON_BIOLOGICAL" not in norm_user_mode) and any(
+        tok in norm_user_mode for tok in bio_claim_tokens
+    )
+
     if is_smoke:
         resolved_mode = "SYNTHETIC_SMOKE_TEST_ONLY — NOT REAL HUMAN DATA"
     elif has_synthetic_provenance:
-        if irb_protocol_id or (study_mode and "BIOLOGICAL" in study_mode.upper() and "NON_BIOLOGICAL" not in study_mode.upper()):
+        if irb_protocol_id or user_claims_bio:
             raise ValueError(
                 f"Provenance lock violation: refusing to classify dataset with synthetic/silicon markers ({synthetic_signals[:3]}) as biological."
             )
@@ -548,6 +555,10 @@ def analyze_rows(
             )
         resolved_mode = f"COLLECTED_IRB_PHYSICAL_HRI ({irb_protocol_id}, approved {irb_approval_date})"
     else:
+        if user_claims_bio:
+            raise ValueError(
+                f"Provenance lock violation: --study-mode={study_mode!r} claims biological/IRB data without valid --irb-protocol-id and --irb-approval-date."
+            )
         resolved_mode = study_mode or "UNVERIFIED_PROVENANCE_REQUIRES_IRB_PROTOCOL_ID"
 
     is_bio_verified = (not has_synthetic_provenance) and irb_ok and (not zero_var_cells)

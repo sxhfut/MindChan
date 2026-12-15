@@ -21,6 +21,7 @@
       "dp_ratio_c1_over_c2": 4.3762
     },
     "loneliness_estimands": "Reports both all-60 zero-imputed unconditional separation (N=30 scenarios) and mixed-event subgroup (22 trajectories, N=11 scenarios having both hits and misses).",
+    "background_decay_scope": "Offline fixed-rate replay uses constant 0.0026/s background decay plus exact 6.0 s (120-tick) post-miss hold; hardware sensor-gated attended decay (0.075/s) is modeled separately in standalone ODE checks.",
     "derivatives": "2nd derivative = normalized parameter-space acceleration (u/s^2); 3rd derivative = normalized parameter-space jerk (u/s^3)",
     "clustering": "Scenario-clustered paired Wilcoxon + 20,000-resample bootstrap 95% CI (N=30 independent scenarios)"
   },
@@ -3379,11 +3380,11 @@
         "a_dev": 0.05,
         "a_nem": -0.08,
         "bond": 0.25,
-        "lon": 0.3311,
+        "lon": 0.331,
         "apr": 0.0154,
         "av": 0.2327,
         "d_llm": 0.0,
-        "d_telemetry": -0.1077,
+        "d_telemetry": -0.1076,
         "e_d0": "neutral",
         "e_llm": "neutral",
         "e_tel": "neutral"
@@ -3396,7 +3397,7 @@
         "a_dev": 0.18,
         "a_nem": 0.18,
         "bond": 0.27,
-        "lon": 0.107,
+        "lon": 0.1069,
         "apr": 0.3165,
         "av": 0.0735,
         "d_llm": 0.1,
