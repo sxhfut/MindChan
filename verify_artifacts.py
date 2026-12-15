@@ -311,6 +311,9 @@ def main() -> int:
     run_cmd([sys.executable, "experiments/generate_manuscript_macros.py", "--verify"])
     summary["manuscript_macros"] = "PASS"
 
+    run_cmd([sys.executable, "experiments/generate_claim_ledger.py", "--verify"])
+    summary["claim_ledger_exact_match"] = "PASS"
+
     run_cmd([sys.executable, "human_hri_kit/analyze_hri_study.py", "--smoke-test"])
     summary["hri_analyzer_smoke"] = "PASS"
     summary["blank_hri_template"] = check_blank_hri_template()

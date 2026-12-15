@@ -145,7 +145,7 @@ def build_jour_fig1_architecture(h_dat: dict, out_dir: Path) -> None:
         fc="#FFFBEB", ec=AMBER, title_c="#92400E", lw=1.2)
 
     box(74.8, 25.0, 31.0, 13.2, "Local LLM Host (Ollama)",
-        f"Qwen2.5-3B ({l3_a:.0f}-{l3_b:.0f} ms)\nQwen3-30B-A3B ({l30_a:.0f}-{l30_b:.0f} ms)\nScripted-history JSON",
+        f"Qwen2.5-3B ({l3_a:.1f}-{l3_b:.1f} ms)\nQwen3-30B-A3B ({l30_a:.1f}-{l30_b:.1f} ms)\nScripted-history JSON",
         fc="#FFFFFF", ec=CORAL)
     box(74.8, 2.2, 31.0, 19.6, "Deterministic Enforcer",
         "Honest-33 router (0 drop)\nNO_BODY refusal log (5 acts)\nFACS 17 AUs: LIMIT n FW\nHold-prev + run-only cmd\nNVS readback & mute spec",
@@ -402,17 +402,18 @@ def build_jour_fig5_causal_host_and_safeguards(h_dat: dict, out_dir: Path) -> No
     b0 = [cm[m]["factorial_2x2"]["B0_H33_Raw"]["wire_schema_pct_mean"] for m in models]
     b0_sd = [cm[m]["factorial_2x2"]["B0_H33_Raw"]["wire_schema_pct_sd"] for m in models]
     b1 = [cm[m]["factorial_2x2"]["B1_H33_Enf"]["wire_schema_pct_mean"] for m in models]
+    b1_sd = [cm[m]["factorial_2x2"]["B1_H33_Enf"]["wire_schema_pct_sd"] for m in models]
 
     ax.bar(x - 1.5 * w, a0, w, yerr=a0_sd, capsize=2.3, color=AMBER, label="A0 Match Raw")
     ax.bar(x - 0.5 * w, a1, w, color=SKY, hatch="//", edgecolor="white", lw=0.4, label="A1 Match+Enf")
     ax.bar(x + 0.5 * w, b0, w, yerr=b0_sd, capsize=2.3, color=TEAL, label="B0 H33 Raw")
-    ax.bar(x + 1.5 * w, b1, w, color=NAVY, hatch="..", edgecolor="white", lw=0.4, label="B1 H33+Enf")
+    ax.bar(x + 1.5 * w, b1, w, yerr=b1_sd, capsize=2.3, color=NAVY, hatch="..", edgecolor="white", lw=0.4, label="B1 H33+Enf")
     for idx_m in range(2):
         ax.text(idx_m - 1.5 * w, a0[idx_m] + a0_sd[idx_m] + 2.2, f"{a0[idx_m]:.1f}", ha="center", va="bottom", fontsize=6.9, fontweight="bold")
         ax.text(idx_m + 0.5 * w, b0[idx_m] + b0_sd[idx_m] + 2.2, f"{b0[idx_m]:.1f}", ha="center", va="bottom", fontsize=6.9, fontweight="bold", color=TEAL)
     ax.set_xticks(x)
     ax.set_xticklabels(short_m)
-    ax.set_ylabel("Strict Wire Valid (%)")
+    ax.set_ylabel("Composite Contract (%)")
     ax.set_ylim(0, 146)
     ax.set_title("(a) 2x2 Prompt x Enforcer")
     ax.legend(frameon=False, loc="upper center", ncol=2, fontsize=6.9, handlelength=0.9, columnspacing=0.5)
@@ -611,9 +612,9 @@ def build_conf_fig2_honest33_taxonomy(f_dat: dict, h_dat: dict, out_dir: Path) -
     ax.bar(x + w, [cm[m]["factorial_2x2"]["B1_H33_Enf"]["wire_schema_pct_mean"] for m in models], w, color=NAVY, hatch="..", edgecolor="white", lw=0.4, label="B1 H33+Enf")
     ax.set_xticks(x)
     ax.set_xticklabels(["Qwen2.5-3B", "Qwen3-30B"])
-    ax.set_ylabel("Strict Wire Valid (%)")
+    ax.set_ylabel("Composite Contract (%)")
     ax.set_ylim(0, 138)
-    ax.set_title("(c) 2x2 Wire Grounding")
+    ax.set_title("(c) 2x2 Contract Grounding")
     ax.legend(frameon=False, loc="upper center", ncol=2, fontsize=7.0, handlelength=0.9, columnspacing=0.5)
     ax.grid(axis="y", ls=":", alpha=0.4)
 
@@ -692,8 +693,8 @@ def build_conf_fig4_latency_and_safeguards(h_dat: dict, out_dir: Path) -> None:
                 fontsize=7.3, color=SLATE, va="center",
                 arrowprops=dict(arrowstyle="->", color=SLATE, lw=0.8))
     for i, v in enumerate(vals):
-        lbl = "16-18 ms" if i == 0 else ("150-192 ms" if i == 3 else f"{v:.0f} ms")
-        ax.text(v + 14, i, lbl, va="center", ha="left", fontsize=7.3, fontweight="bold")
+        lbl = "16-18 ms" if i == 0 else ("150-192 ms" if i == 3 else (f"{v:.1f} ms" if i >= 4 else f"{v:.0f} ms"))
+        ax.text(v + 14, i, lbl, va="center", ha="left", fontsize=7.2, fontweight="bold")
     ax.set_yticks(y)
     ax.set_yticklabels(stages)
     ax.set_xlabel("Measured / Median Latency (ms)")

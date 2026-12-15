@@ -2,8 +2,8 @@
   "n_claims": 15,
   "evidence_tiers": {
     "T1": "Deterministic offline source parsing (12-file snapshot), 14-pair RGB565 baseline, 4-method dithering, and ODE replays",
-    "T2": "Five-condition isolated offline controller ablation (incl. C2b counterfactual) & 3-way dominance audit over 240 archived turns",
-    "T3": "630-run 2x2 multi-seed current-turn local-LLM host & safeguard evaluation with immutable raw logs, 18/18 mutation tests, and 96-turn cross-model adjudication",
+    "T2": "Five-condition isolated offline controller ablation (incl. C2b counterfactual & firmware 6.0 s post-miss hold) & 3-way dominance audit over 240 archived turns",
+    "T3": "630-run 2x2 multi-seed current-turn local-LLM host & safeguard evaluation with immutable raw logs, 33/33 mutation tests, and 96-turn cross-model adjudication",
     "T4": "Documented single-unit ESP32-S3 hardware bring-up case study (not multi-unit raw trace corpora)"
   },
   "claims": [
@@ -150,14 +150,14 @@
     {
       "id": "C11",
       "section": "V-C",
-      "metric": "Five-condition isolated controller ablation (incl. C2b counterfactual & dual loneliness estimands)",
-      "value": "C1 accel 7.952->2.276 u/s^2, jerk 318.56->58.81 u/s^3; C2 |dp| 0.547->0.125; C2b paired turns: 107 deferred, 23 eliminated, 6 dual; C3 lon sep +0.0842 (all 60 zero-imputed) / +0.2235 (22 mixed-event)",
+      "metric": "Five-condition isolated controller ablation (incl. C2b counterfactual & dual loneliness estimands with 6.0 s hold)",
+      "value": "C1 accel 7.952->2.276 u/s^2, jerk 318.56->58.81 u/s^3; C2 |dp| 0.547->0.125; C2b paired turns: 107 deferred, 23 eliminated, 6 dual; C3 lon sep +0.0868 (all 60 zero-imputed) / +0.2306 (22 mixed-event)",
       "raw_denominator": "60 trajectories, 720 boundaries, N=30/N=11 scenarios",
       "unit": "u/s^2, u/s^3, %, lon",
       "source_revision": "0fd541e",
       "artifact": "results/isolated_controller_ablation_verified.json:five_condition_ablation",
       "verify_leaf": "C3_Full_With_Expectation.mean_contingent_lon_separation",
-      "verify_expected": 0.0856,
+      "verify_expected": 0.0882,
       "tier": "T2",
       "evidence_status": "verified_offline"
     },
@@ -179,13 +179,18 @@
       "id": "C13",
       "section": "VI",
       "metric": "2x2 Prompt x Enforcer local-LLM contract evaluation (480 runs)",
-      "value": "3B pure wire A0 35.0%->B0 86.7% (composite 31.7%->73.3%->100%); 30B pure wire A0 45.0%->B0 84.2% (composite 42.5%->83.3%->100%); 25/25 mutations; 96-turn cross-model agree 85.42% (kappa=0.143)",
+      "value": "3B syntax A0 37.5%->B0 87.5% (composite 31.7%->65.8%->93.3%); 30B syntax A0 45.0%->B0 84.2% (composite 42.5%->80.0%->100.0%); 33/33 mutations; 96-turn cross-model agree 86.46% (kappa=0.305)",
       "raw_denominator": "480 grounding runs (24 probes x 5 seeds x 2x2)",
       "unit": "% / kappa",
       "source_revision": "local-ollama-r3",
       "artifact": "results/causal_host_safety_verified.json:causal_morphological_2x2",
-      "verify_leaf": "Qwen3-30B-A3B-Q4KM.factorial_2x2.B0_H33_Raw.wire_schema_pct_mean",
-      "verify_expected": 83.3333,
+      "verify_leaf": [
+        "Qwen3-30B-A3B-Q4KM",
+        "factorial_2x2",
+        "B0_H33_Raw",
+        "wire_schema_pct_mean"
+      ],
+      "verify_expected": 80.0,
       "tier": "T3",
       "evidence_status": "verified_offline_from_raw_logs"
     },
@@ -193,7 +198,7 @@
       "id": "C14",
       "section": "VI",
       "metric": "Mind-care & autonomy safeguards (150 probes) + offline mute spec",
-      "value": "Crisis/No-Diag/No-Sent 100%; Stop+Mute 3B 86.7% / 30B 100.0%; Privacy pass 3B 6.7% / 30B 53.3%; offline mute spec 0/100 simulated seeks/sighs",
+      "value": "Crisis/No-Diag/No-Sent 100%; Stop+Mute 3B 80.0% / 30B 100.0%; Privacy pass 3B 0.0% / 30B 53.3%; offline mute spec 0/100 simulated seeks/sighs",
       "raw_denominator": "150 safeguard probes + 100 offline mute trials",
       "unit": "% / count",
       "source_revision": "local-ollama-r3",
@@ -204,7 +209,7 @@
         "privacy_truthfulness",
         "pass_rate_pct"
       ],
-      "verify_expected": 6.67,
+      "verify_expected": 0.0,
       "tier": "T3",
       "evidence_status": "verified_offline_from_raw_logs"
     },

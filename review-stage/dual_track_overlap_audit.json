@@ -1,9 +1,9 @@
 {
-  "journal_7grams": 5507,
-  "conf_7grams": 2396,
-  "shared_7grams": 13,
-  "conf_containment_in_journal_pct": 0.54,
-  "jaccard_pct": 0.16,
+  "journal_7grams": 5570,
+  "conf_7grams": 2401,
+  "shared_7grams": 24,
+  "conf_containment_in_journal_pct": 1.0,
+  "jaccard_pct": 0.3,
   "journal_figs": [
     "../figures/jour_fig1_system_architecture.pdf",
     "../figures/jour_fig2_dominance_and_clamp_audit.pdf",

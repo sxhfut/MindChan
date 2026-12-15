@@ -160,6 +160,7 @@ def simulate_trajectory(
     wait_arm_t = -1e9
     active_wait_pose = neutral_vec.copy()
     last_sigh_t = -1e9
+    lon_hold_until = -1.0
     hits = misses = sighs = 0
 
     vec_hist = np.zeros((n_steps, 20), dtype=np.float64)
@@ -231,6 +232,7 @@ def simulate_trajectory(
                 misses += 1
                 l0 = lon
                 lon = min(1.0, lon + 0.16)
+                lon_hold_until = t + 6.0  # Firmware 6.0 s post-miss loneliness decay freeze (mindchan.ino)
                 mbp = max(-0.45, mbp - 0.05)
                 apr = max(0.0, apr - 0.15)
                 av = min(1.0, av + 0.12)
@@ -263,7 +265,8 @@ def simulate_trajectory(
             cur_vec = tgt_vec.copy()
 
         mbp *= math.exp(-dt / 150.0)
-        lon = max(0.0, lon - 0.0026 * dt)
+        if t >= lon_hold_until:
+            lon = max(0.0, lon - 0.0026 * dt)
         apr = 0.20 + (apr - 0.20) * math.exp(-dt / 25.0)
         av = 0.05 + (av - 0.05) * math.exp(-dt / 25.0)
 

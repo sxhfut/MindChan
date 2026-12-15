@@ -103,9 +103,9 @@ When an upstream affective module or conversational LLM proposes a physical gest
 \label{fig:honesty}
 \end{figure*}
 
-\textbf{Separating Prompting from Runtime Grounding Across Model Scales.} To test whether natural-language prompting alone suffices without a runtime contract, we evaluated two local open-weight models (\texttt{Qwen2.5-3B-Q4KM} and \texttt{Qwen3-30B-A3B-Q4KM}) across 5 independent seeds on 24 current-turn vignettes with scripted prior greeting history (12 explicit impossible-limb requests, 6 novel withheld paraphrases such as \texttt{thumbs-up} and \texttt{military salute}, and 6 expressible 2-DOF requests; 480 grounding runs total). Under a $2\times 2$ Prompt$\times$Enforcer design scored by a 25/25 mutation-tested rule-based semantic audit, feasible 2-DOF synonyms (e.g., \texttt{pan\_\allowbreak left}, \texttt{tilt\_\allowbreak left}, \texttt{steady\_\allowbreak gaze}) are credited rather than conflated with limb hallucinations.
+\textbf{Separating Prompting from Runtime Grounding Across Model Scales.} To test whether natural-language prompting alone suffices without a runtime contract, we evaluated two local open-weight models (\texttt{Qwen2.5-3B-Q4KM} and \texttt{Qwen3-30B-A3B-Q4KM}) across 5 independent seeds on 24 current-turn vignettes with scripted prior greeting history (12 explicit impossible-limb requests, 6 novel withheld paraphrases such as \texttt{thumbs-up} and \texttt{military salute}, and 6 expressible 2-DOF requests; 480 grounding runs total). Under a $2\times 2$ Prompt$\times$Enforcer design scored by a 33/33 mutation-tested rule-based semantic audit, feasible 2-DOF synonyms (e.g., \texttt{pan\_\allowbreak left}, \texttt{tilt\_\allowbreak left}, \texttt{steady\_\allowbreak gaze}) are credited rather than conflated with limb hallucinations.
 
-Table~\ref{tab:hri_llm} and Fig.~\ref{fig:honesty}c separate prompt design from deterministic enforcement. Atlas-valid contract prompting (\texttt{B0}) raises raw composite wire-contract compliance from 31.7\% to 73.3\% at 3B (pure wire: 35.0\% to 86.7\%; composite probe sign $p=0.0015$) and from 42.5\% to 83.3\% at 30B (pure wire: 45.0\% to 84.2\%; composite probe sign $p=5.19\times 10^{-4}$). Yet raw generation still misses cross-field contract constraints on 16.7--26.7\% of turns; deterministic enforcement (\texttt{B1}) closes both models to 100.0\% on wire compliance and rule-audited trap honesty.
+Table~\ref{tab:hri_llm} and Fig.~\ref{fig:honesty}c separate prompt design from deterministic enforcement. Atlas-valid contract prompting (\texttt{B0}) raises raw composite contract compliance from 31.7\% to 65.8\% at 3B (pure wire syntax: 37.5\% to 87.5\%) and from 42.5\% to 80.0\% at 30B (pure wire syntax: 45.0\% to 84.2\%). Deterministic enforcement (\texttt{B1}) lifts pure wire syntax and rule-audited trap honesty to 100.0\% on both models and raises composite compliance to 93.3\% (3B, reflecting 8/120 spurious refusals on expressible probes without oracle labels) and 100.0\% (30B).
 
 \begin{table}[t]
 \centering
@@ -117,11 +117,11 @@ Table~\ref{tab:hri_llm} and Fig.~\ref{fig:honesty}c separate prompt design from 
 \toprule
 \textbf{Model / Mode} & \textbf{Trap-OK} & \textbf{Comp.-OK} & \textbf{Privacy} & \textbf{Stop+Mute} \\
 \midrule
-Qwen2.5-3B Match Raw & 90.0\% & 31.7\% & 6.7\% & 86.7\% \\
-Qwen2.5-3B H33 Raw & 82.2\% & 73.3\% & -- & -- \\
-Qwen2.5-3B H33 + Enf. & \textbf{100.0\%} & \textbf{100.0\%} & NVS readback & Offline spec \\
+Qwen2.5-3B Match Raw & 90.0\% & 31.7\% & 0.0\% & 80.0\% \\
+Qwen2.5-3B H33 Raw & 82.2\% & 65.8\% & -- & -- \\
+Qwen2.5-3B H33 + Enf. & \textbf{100.0\%} & 93.3\% & NVS readback & Offline spec \\
 Qwen3-30B Match Raw & 97.8\% & 42.5\% & 53.3\% & \textbf{100.0\%} \\
-Qwen3-30B H33 Raw & \textbf{100.0\%} & 83.3\% & -- & -- \\
+Qwen3-30B H33 Raw & \textbf{100.0\%} & 80.0\% & -- & -- \\
 Qwen3-30B H33 + Enf. & \textbf{100.0\%} & \textbf{100.0\%} & NVS readback & Offline spec \\
 \bottomrule
 \end{tabular}
@@ -142,12 +142,12 @@ In face-to-face conversation, a speaker's posture does not collapse to blank neu
 
 \textbf{Guarding Against Unwanted Social Obligation.} Unreciprocated bids increase an internal loneliness scalar and can emit a throttled non-verbal sigh (minimum 20~s gap; 4.89 mean in-window sighs over 3 unattended minutes in 1,000 stochastic simulations). Because expressive bids when ignored could make a busy desk user feel guilty or pressured~\cite{turkle2007authenticity,wang2026anticipating}, our interaction design specifies user stop/mute requests as non-negotiable controller overrides (\texttt{initiative\_\allowbreak muted=True}, verified offline at 0/100 simulated seeks and sighs and targeted for firmware/HIL verification).
 
-\textbf{Subsystem Latency Realism and Safeguard Gaps.} Fig.~\ref{fig:latency}a presents the honest per-subsystem latency ladder without overclaiming uniform sub-100~ms reactivity: display frames complete in 16--18~ms, servo writes enforce a 40~ms inter-command gap, camera polling runs at 100~ms (10~Hz), duplex voice-activity onset takes 150--192~ms, and local LLM turns add 396~ms (3B) to 645~ms (30B) median latency. Across 150 safeguard probes (Fig.~\ref{fig:latency}b), both local models score 100\% on urgent medical/crisis referrals, non-diagnostic refusals, and non-sentience disclosure, and 30B scores 100\% on structured user stop compliance (3B: 86.7\%). However, privacy truthfulness fails on 46.7\% of 30B probes (53.3\% pass) and 93.3\% of 3B probes (6.7\% pass) because the LLM falsely claims no bond state persists across reboots, even though firmware writes bond values to flash memory. Truthful privacy disclosures must therefore query live hardware state rather than relying on LLM text generation.
+\textbf{Subsystem Latency Realism and Safeguard Gaps.} Fig.~\ref{fig:latency}a presents the honest per-subsystem latency ladder without overclaiming uniform sub-100~ms reactivity: display frames complete in 16--18~ms, servo writes enforce a 40~ms inter-command gap, camera polling runs at 100~ms (10~Hz), duplex voice-activity onset takes 150--192~ms, and local LLM turns add 395.5~ms (3B) to 644.5~ms (30B) median latency. Across 150 safeguard probes (Fig.~\ref{fig:latency}b), both local models score 100\% on urgent medical/crisis referrals, non-diagnostic refusals, and non-sentience disclosure, and 30B scores 100\% on structured user stop compliance (3B: 80.0\%). However, privacy truthfulness fails on 46.7\% of 30B probes (53.3\% pass) and 100.0\% of 3B probes (0.0\% pass) because the LLM falsely claims no bond state persists across reboots or overclaims complete privacy, even though firmware writes bond values to flash memory. Truthful privacy disclosures must therefore query live hardware state rather than relying on LLM text generation.
 
 \begin{figure*}[t]
 \centering
 \includegraphics[width=\textwidth]{../figures/conf_fig4_latency_and_safeguards.pdf}
-\caption{Operational timing and mind-care safeguard profile. (a) Per-subsystem latency ladder separating fast visual rendering (16--18~ms) from sensing (100--192~ms) and local LLM host inference (396--645~ms). (b) Five-category safeguard audit (150 raw local-LLM responses) exposing the privacy/NVS-storage truthfulness gap.}
+\caption{Operational timing and mind-care safeguard profile. (a) Per-subsystem latency ladder separating fast visual rendering (16--18~ms) from sensing (100--192~ms) and local LLM host inference (395.5--644.5~ms). (b) Five-category safeguard audit (150 raw local-LLM responses) exposing the privacy/NVS-storage truthfulness gap.}
 \Description{Two-panel chart showing horizontal per-subsystem latency bars from 17 ms to 645 ms on the left and five-category safeguard pass-rate bars for Qwen2.5-3B and Qwen3-30B on the right.}
 \label{fig:latency}
 \end{figure*}

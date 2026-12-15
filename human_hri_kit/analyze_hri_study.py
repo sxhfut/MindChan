@@ -363,10 +363,11 @@ def _validate_irb_credentials(irb_protocol_id: str | None, irb_approval_date: st
     return True
 
 
-def _row_numeric_fingerprint(rows: list[dict[str, Any]]) -> str:
-    """Order- and participant-ID-invariant SHA-256 fingerprint of outcome rows (detects renamed archived synthetic CSVs)."""
-    tuples = sorted(
-        (
+def _row_outcome_hashes(rows: list[dict[str, Any]]) -> list[str]:
+    """Per-row 8-hex-char outcome fingerprints (robust to single-cell edits or participant renaming)."""
+    out = []
+    for r in rows:
+        tup = (
             str(r["condition_id"]).strip(),
             round(float(r["godspeed_animacy"]), 3),
             round(float(r["godspeed_anthropomorphism"]), 3),
@@ -375,25 +376,50 @@ def _row_numeric_fingerprint(rows: list[dict[str, Any]]) -> str:
             round(float(r["pmh_honesty_score"]), 3),
             round(float(r["reciprocation_rate_6s"]), 3),
         )
-        for r in rows
-    )
-    return hashlib.sha256(json.dumps(tuples).encode("utf-8")).hexdigest()
+        out.append(hashlib.sha256(json.dumps(tup).encode("utf-8")).hexdigest()[:8])
+    return out
 
 
-# Fingerprints of known deprecated/smoke non-biological synthetic CSVs (prevents SP->P renaming bypass)
-KNOWN_SYNTHETIC_DATASET_FINGERPRINTS: set[str] = {
-    "a475ad97d6b2ccb74d728b802a4b0490efbd15ee88303c406e89467833f8b7ce",  # results/silicon_persona_n36_hri_trials.csv
-}
+def _row_numeric_fingerprint(rows: list[dict[str, Any]]) -> str:
+    """Order- and participant-ID-invariant SHA-256 fingerprint of outcome rows."""
+    return hashlib.sha256(json.dumps(sorted(_row_outcome_hashes(rows))).encode("utf-8")).hexdigest()
+
+
+# Per-row outcome hash blocklist for archived deprecated synthetic dataset + smoke generator
+# (Catches even modified copies where 1..100 cells were altered and SP->P renamed!)
+KNOWN_SYNTHETIC_ROW_HASHES: set[str] = set()
 _DEPRECATED_SYNTH_PATH = Path(__file__).resolve().parent.parent / "results" / "silicon_persona_n36_hri_trials.csv"
 if _DEPRECATED_SYNTH_PATH.exists():
     try:
-        KNOWN_SYNTHETIC_DATASET_FINGERPRINTS.add(_row_numeric_fingerprint(load_csv_rows(_DEPRECATED_SYNTH_PATH)))
+        KNOWN_SYNTHETIC_ROW_HASHES.update(_row_outcome_hashes(load_csv_rows(_DEPRECATED_SYNTH_PATH)))
     except Exception:
         pass
 try:
-    KNOWN_SYNTHETIC_DATASET_FINGERPRINTS.add(_row_numeric_fingerprint(generate_synthetic_smoke_rows()))
+    KNOWN_SYNTHETIC_ROW_HASHES.update(_row_outcome_hashes(generate_synthetic_smoke_rows()))
 except Exception:
     pass
+# Embedded compact per-row hashes of results/silicon_persona_n36_hri_trials.csv (for clean-room ZIPs)
+_EMBEDDED_ARCHIVED_SYNTH_ROW_HASHES: set[str] = {
+    '01997bc2', '048c949a', '051bc94b', '05970a28', '07d63cb9', '09dde9c0', '0b11fd64', '0b383200',
+    '0b52c9a6', '0bcd0862', '0d5018e0', '0da1f27e', '101908cb', '1077b5bb', '13120c5d', '166ddf08',
+    '17fe7dc0', '1862a2df', '188743b2', '1a109e78', '1a9a5021', '27017e41', '282a5aa1', '2933e5e9',
+    '2ba2001e', '2cc9015a', '2d4e0bee', '2d97a450', '2f38dea4', '2fd4c799', '3001a277', '32358223',
+    '328047ae', '35429d7b', '36f5af2a', '392b8753', '3bc51a42', '3cd6afa7', '3e308140', '3edbb233',
+    '41cbd5c4', '41f4249b', '42fa526e', '447b0cc0', '44a79ce7', '45a52e51', '45cfd15d', '45dc9b4d',
+    '4771dbaa', '47813248', '4aed274f', '4da63c19', '4eb9d222', '4ecbc97a', '4fe47ce6', '512c4e19',
+    '52197cf8', '566ec313', '57bbab95', '58031b85', '5b6ba3a8', '5ccc3de6', '60007205', '60a848a0',
+    '60c83b4e', '60fa2c67', '61ac2db3', '630bf775', '634accee', '64adedc6', '68a97ec1', '6d59d7c5',
+    '6e9b725b', '704fafe2', '73e38b49', '7571d744', '7659b77b', '779bf413', '78569a1e', '7a7b2677',
+    '7b43cf4c', '7c14e85f', '807eaedb', '821f0565', '867fbdcc', '880c5735', '886fb4f2', '88c183bb',
+    '8fda9b03', '91cbeb8c', '943c5dcb', '96211858', '9672abb3', '97177c64', '9774f7ff', '98b3822b',
+    '98b51ffb', '9b90f783', '9be42841', 'a436911d', 'a65edf69', 'a8680881', 'a96117c3', 'afc50301',
+    'b01ee78f', 'b05bafc5', 'b0784e84', 'b3e0e8d3', 'b679fbec', 'b8c3048d', 'b9026d96', 'ba585850',
+    'bb2446f9', 'bd335aad', 'bd3f48cc', 'c2e5646e', 'c5a987ba', 'cb7e7e97', 'ccffdbf8', 'ce057c64',
+    'ce603cc5', 'd2e6082a', 'd4f2dc87', 'd8161d87', 'ddfc6fb4', 'df72a5ff', 'e352d073', 'e50aceae',
+    'e6111470', 'e8c7e0f8', 'eab5b289', 'eb01c285', 'ec60b9cf', 'ee5cb52d', 'eec5ba8d', 'efb8a611',
+    'f377ff37', 'f43f3aaf', 'f50bea6c', 'f5472227', 'f6447fbc', 'fc3cc356', 'fd4f7825', 'fe425451',
+}
+KNOWN_SYNTHETIC_ROW_HASHES.update(_EMBEDDED_ARCHIVED_SYNTH_ROW_HASHES)
 
 
 def analyze_rows(
@@ -411,8 +437,12 @@ def analyze_rows(
     pid_seq: dict[str, int] = {}
     synthetic_signals: list[str] = []
 
-    if _row_numeric_fingerprint(rows) in KNOWN_SYNTHETIC_DATASET_FINGERPRINTS:
-        synthetic_signals.append("archived_deprecated_synthetic_outcome_fingerprint")
+    input_row_hashes = _row_outcome_hashes(rows)
+    overlap_synth_rows = sum(1 for h in input_row_hashes if h in KNOWN_SYNTHETIC_ROW_HASHES)
+    if rows and (overlap_synth_rows / len(rows)) >= 0.30:
+        synthetic_signals.append(
+            f"synthetic_row_overlap:{overlap_synth_rows}/{len(rows)}"
+        )
 
     if source_filename:
         fn_low = source_filename.lower()
