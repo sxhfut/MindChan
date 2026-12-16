@@ -1,0 +1,146 @@
+\documentclass[journal,onecolumn,10pt]{IEEEtran}
+\pdfinfoomitdate=1
+\pdfsuppressptexinfo=-1
+\pdftrailerid{}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{xcolor}
+\usepackage{hyperref}
+
+\definecolor{navy}{HTML}{1B365D}
+\definecolor{teal}{HTML}{0072B2}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=navy,
+  citecolor=teal,
+  urlcolor=navy,
+  pdftitle={Supplemental Material: Complete Statistical Audit Tables for Continuous Micro-Expression Kinematics, Deterministic Morphological Contracts, and Expectation-Coupled Control on Resource-Constrained Edge Robots},
+  pdfauthor={Xiao Sun}
+}
+
+\renewcommand{\thetable}{S\arabic{table}}
+\makeatletter\setlength{\@fptop}{0pt}\makeatother
+\setlength{\textfloatsep}{8pt plus 2pt minus 2pt}
+\emergencystretch=2.2em
+\input{generated_metrics_macros.tex}
+
+\begin{document}
+
+\title{Supplemental Material: Complete Statistical Audit Tables for Continuous Micro-Expression Kinematics, Deterministic Morphological Contracts, and Expectation-Coupled Control on Resource-Constrained Edge Robots}
+
+\author{Xiao~Sun,~\IEEEmembership{Member,~IEEE}%
+\thanks{This standalone Supplemental Material accompanies the IEEE Transactions on Human-Machine Systems regular paper. Every numeric cell in Tables~S1--S3 is auto-injected via LaTeX macros derived verbatim from verified offline JSON artifacts in the anonymized reproducibility archive.}}
+
+\markboth{IEEE Transactions on Human-Machine Systems (Supplemental Material)}{Sun: Supplemental Statistical Audit Tables}
+
+\maketitle
+
+\noindent This standalone Supplemental Material provides the complete quantitative audit tables referenced in the main manuscript across Evidence Tiers~T1--T4: Table~\ref{tab:s1_render} (parametric rendering, RGB565 bitmap baseline, dithering, breathing phase continuity, morphological contracts, dominance recovery, and matched clamp verification), Table~\ref{tab:s2_ablation} (five-condition isolated controller ablation, scenario-clustered bootstrap contrasts, paired turn accounting, parameter sweeps, standalone pacing, and attended-decay sensitivity), Table~\ref{tab:s3_llm} (630-run $2\times 2$ local-LLM grounding and 150-probe safeguard audit), and Table~\ref{tab:s4_hw} (Tier-T4 single-unit ESP32-S3 hardware specifications, subsystem bring-up resolutions, and per-subsystem timing floors).
+
+\begin{table}[htbp]
+\centering
+\caption{Complete Deterministic Rendering, Geometry, Dithering, Dominance, and Clamp Audit Ledger (Tiers T1--T2; Auto-Injected Macros from 12-File Snapshot \texttt{0fd541e})}
+\label{tab:s1_render}
+\scriptsize
+\renewcommand{\arraystretch}{1.06}
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabularx}{\textwidth}{@{}p{0.20\textwidth} X@{}}
+\toprule
+\textbf{Audit Domain (Tier)} & \textbf{Verified Quantitative Breakdown} \\
+\midrule
+Static-SRAM Dirty Bands \& Atlas Partition (T1) & Three static internal-SRAM dirty bands via \texttt{setBuffer()}: left eye ($96\times 166 = 15,936$~px, 31,872~B), right eye ($96\times 166 = 15,936$~px, 31,872~B), and mouth ($68\times 52 = 3,536$~px, 7,072~B). Active footprint: 35,408~px (\textbf{\mcDirtyBandKiB~KiB}, 46.10\% of 320$\times$240 screen vs.\ 153,600~B full frame), cutting SPI pixel traffic by \textbf{\mcDirtyBandTrafficCutPct\%} and leaving 203,416~B (198.65~KiB) free internal heap and 8,381,300~B (7.99~MiB) free PSRAM at boot. All 71 presets (\texttt{kAtlasN=71}, 92~B/entry; 22 floats + 1 glyph enum; 20 active continuous parameters with \texttt{grille} and \texttt{mshift} unused at 0/71) partition into five disjoint classes: 35 lens-only, 19 lens+physiology, 11 smile arcs, 3 droop arcs, and 3 glyphs (2 \texttt{GL\_X}, 1 \texttt{GL\_ZZ}). Stored table size: \textbf{\mcParamTableKiB~KiB} (\mcParamTableBytes~B) vs.\ \mcBitmapDirtyMiB~MiB for 71 dirty-band RGB565 bitmaps (\textbf{\mcMemRedDirtyX$\times$} cut) and \mcBitmapFullMiB~MiB for 71 full-screen bitmaps (\textbf{\mcMemRedFullX$\times$} cut). \\
+\midrule
+14-Pair RGB565 Bitmap Baseline (T1) & Across all 14 \texttt{atlas\_gen.h} arc transitions (\texttt{neutral} $\to$ 11 smile arcs and 3 droop arcs) quantized to 16-bit RGB565, threshold-free continuous dual-silhouette ghosting energy ($\mathrm{arc}\in[0.30, 0.80]$) averages \mcGhostContXfade$\pm$\mcGhostContXfadeSD\ for alpha cross-fade, \mcGhostContLin\ for linear collapse $(1-\mathrm{arc})$, and \textbf{\mcGhostContSq$\pm$\mcGhostContSqSD} for quadratic collapse $(1-\mathrm{arc})^2$ (\textbf{\mcGhostContRedXfadePct\%} reduction vs.\ cross-fade; \textbf{\mcGhostContRedLinPct\%} vs.\ linear). High-luminance foreground contrast ($\text{luma}\ge 0.85$): \mcWhiteContrastXfadePct\% (cross-fade) $\to$ \textbf{\mcWhiteContrastSqPct\%} (quadratic); literal full white ($\text{luma}=1.0$): \mcLiteralWhiteXfadePct\% $\to$ \mcLiteralWhiteSqPct\%. Binarization sensitivity: $\tau=0.15$ reads \mcGhostThrZeroOneFiveXfade\ (cross-fade) vs.\ \mcGhostThrZeroOneFiveSq\ (quadratic), whereas $\tau=0.50$ artificially deflates cross-fade to \mcGhostThrZeroFiveZeroXfade\ vs.\ \mcGhostThrZeroFiveZeroSq\ due to mid-gray washout. \\
+\midrule
+Asymmetric Easing, Mouth Discount, Dithering, and Phase Continuity (T1) & Three-tier exponential easing $v \leftarrow v + (v^* - v)(1 - e^{-\Delta t/\tau})$: eyes fast ($\tau_F = 0.13$~s, $t_{90}=0.299$~s), mouth medium ($\tau_M = 0.19$~s, $t_{90}=0.437$~s), physiological overlays slow ($\tau_S = 0.85$~s, $t_{90}=1.957$~s, $6.54\times$ slower than eyes). Isolated mouth-asymmetry ablation (7 straight-mouth presets with $\mathrm{masym}>0, \mathrm{mcurve}=0$ vs.\ 7 curved presets): 4.0~px amplitude gives $\mcMasymAmpFourZero^\circ$ straight slant; 3.5~px gives $\mcMasymAmpThreeFive^\circ$; curvature discounting $\mathrm{clip}(|\mathrm{mcurve}|/8, 0, 1)$ reduces all 7 straight mouths to \textbf{$\mcMasymDiscStraight^\circ$} while retaining mean \textbf{$\mcMasymDiscCurved^\circ$} curved smirk. RGB565 radial blush ($r_x=46, r_y=30$, $f(d)=(1-d)^{1.8}$, peak $\alpha=0.30$, 9 red levels; Red/RGB $4\times 4$ block RMSE, outer-margin speckles): legacy shift-3 \mcDitherRedLegacy/\mcDitherRgbLegacy\ (\mcDitherSpeckleLegacy~px), undithered 8-bit \mcDitherRedNoDith/\mcDitherRgbNoDith\ (\mcDitherSpeckleNoDith~px), fixed Bayer \mcDitherRedFixed/\mcDitherRgbFixed\ (\mcDitherSpeckleFixed~px), proportional Bayer \textbf{\mcDitherRedProp/\mcDitherRgbProp} (\textbf{\mcDitherSpeckleProp~px}, \textbf{\mcDitherSpeckleCutPct\%} speckle cut vs.\ fixed Bayer). Breathing switch (1,000 random instants, $0.20\to 0.55$~Hz, $t\in[60,3600]$~s): naive $\sin(2\pi f t)$ median jump \mcBreathNaiveMed\ (P95 \mcBreathNaivePninetyfive, max \mcBreathNaiveMax) vs.\ incremental phase integration median \mcBreathIntegMed\ (\textbf{\mcBreathRedMedX$\times$} cut) and exact chord bound $2\sin(\Delta\phi/2)=\mcBreathIntegBound$ (\textbf{\mcBreathRedMaxX$\times$} max cut). \\
+\midrule
+Morphological Contracts \& Wire Plane (T1) & \texttt{Honest-33} body router (\texttt{body.py}): 33/33 upstream body actions with zero silent drops: 15 direct 2-DOF actions (45.45\%), 6 explicitly documented degraded proxies (18.18\%), 7 facial-AU redirects (21.21\%), and 5 explicitly refused unexpressible limb actions (\texttt{chin\_touch}, \texttt{open\_gesture}, \texttt{hand\_gesture\_stop}, \texttt{hand\_gesture\_wave}, \texttt{hand\_gesture\_open}; 15.15\%). FACS clamp intersection (\texttt{facs.py}): 17 Action Units (9 direct, 8 degraded/firmware-delegated including \texttt{AU45}) mapped to 20 continuous parameters clamped to \texttt{LIMIT $\cap$ FW}. Stratified \texttt{m2.4} UDP plane (\texttt{cmdmap.py}): 61 stems partitioned into 36 production \texttt{run}, 8 forbidden test-only \texttt{inject} (\texttt{bond}, \texttt{bootnow}, \texttt{lon}, \texttt{mbp}, \texttt{pad}, \texttt{rst}, \texttt{sess}, \texttt{sim}), and 17 read-only \texttt{probe} stems. \\
+\midrule
+Dominance Recovery, Clamps, and 3-Way Archived Audit (T1--T2) & Five-seed reachability (20,000 states/seed over $p\in[-0.95,0.95]$, $a_{\mathrm{dev}}\in[0,0.65]$): $d\equiv 0$ leaves 5/11 classes unreachable (\texttt{anxiety}, \texttt{anger}, \texttt{fear}, \texttt{disgust}, \texttt{contempt}) and collapses \mcDomUnifDzeroNeutMean$\pm$\mcDomUnifDzeroNeutSD\% to \texttt{neutral}; $d_{\mathrm{tel}}$ restores 11/11 across every seed under uniform (\mcDomUnifDtelNeutMean$\pm$\mcDomUnifDtelNeutSD\% neutral) and correlated Gaussian-copula distributions (\mcDomCopDtelNeutMean$\pm$\mcDomCopDtelNeutSD\% neutral; \texttt{anxiety} \mcDomCopAnx\%, \texttt{fear} \mcDomCopFear\%, \texttt{anger} \mcDomCopAnger\%, \texttt{disgust} \mcDomCopDisg\%, \texttt{contempt} \mcDomCopCont\%). Matched \texttt{FACS+physio} clamp audit: \texttt{LIMIT $\cap$ FW} maintains 0/11 canonical and 0/1,100 AU-jitter MC violations, whereas removing intersection triggers 3/11 \texttt{mopen} violations below \texttt{FW[0,1]} (gain 1.0/1.25: \texttt{sadness} \mcClampGainOneSad/\mcClampGainOneTwoFiveSad, \texttt{disgust} \mcClampGainOneDisg/\mcClampGainOneTwoFiveDisg, \texttt{contempt} \mcClampGainOneCont/\mcClampGainOneTwoFiveCont; MC means \mcClampMCOneMean\ and \mcClampMCOneTwoFiveMean\ states/draw across 100 draws). Three-way dominance audit over 240 archived turns (120 GPT-6.3-Astra + 120 DeepSeek-V4-Pro): $d\equiv 0$ reaches 5/11 (\mcThreeWayDzeroNeut\% neutral), $d_{\mathrm{tel}}$ reaches 7/11 (\mcThreeWayDtelNeut\% neutral, $[\mcThreeWayDtelMin,\mcThreeWayDtelMax]$), $d_{\mathrm{LLM}}$ reaches 8/11 (\mcThreeWayDllmNeut\% neutral, $[-0.40,+0.85]$). Agreement between $d_{\mathrm{tel}}$ and $d_{\mathrm{LLM}}$: \textbf{\mcThreeWayAgreePct\%} (219/240), with \mcThreeWayDisagreeN\ divergences (\mcThreeWayDisagreeTurnOne\ on Turn~1: \texttt{anxiety}$\to$\texttt{anger} 9, \texttt{anxiety}$\to$\texttt{neutral} 6, \texttt{fear}$\to$\texttt{anger} 3, other 3). Sweeping initial loneliness $l_0: 0.05\to 0.50$ restores 8/11 classes and cuts divergences from \mcThreeWayDisagreeN\ to \mcThreeWayLonZeroFiveDis. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\caption{Complete Five-Condition Isolated Controller Ablation, Scenario-Clustered Bootstrap Contrasts, Parameter Sweeps, Standalone Pacing, and Attended-Decay Sensitivity (60 Trajectories, 720 Boundaries; Tier T2)}
+\label{tab:s2_ablation}
+\scriptsize
+\renewcommand{\arraystretch}{1.06}
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+\textbf{Condition} & \textbf{End / 480 / 720 Snaps (\%)} & \textbf{Accel (u/s$^2$)} & \textbf{True Jerk (u/s$^3$)} & \textbf{Peak $|\Delta p|_{200}$} & \textbf{Attentive Hold} & \textbf{Lon. Sep.} \\
+\midrule
+\textbf{C0} Reactive-Snap & \mcCzeroEndSnap\ / \mcCzeroSnapFourEighty\ / \mcCzeroSnapSevenTwenty & \mcCzeroAccel & \mcCzeroJerk & \mcCzeroDp & \mcCzeroHold\% & \mcCzeroLonSep \\
+\textbf{C1} +3-Tier Easing & \mcConeEndSnap\ / \mcConeSnapFourEighty\ / \mcConeSnapSevenTwenty & \textbf{\mcConeAccel} (\mcAccelRatioX$\times$) & \textbf{\mcConeJerk} (\mcJerkRatioX$\times$) & \mcConeDp & \mcConeHold\% & \mcCzeroLonSep \\
+\textbf{C2} +PAD Inertia & \mcConeEndSnap\ / \mcConeSnapFourEighty\ / \mcConeSnapSevenTwenty & \mcConeAccel & \mcConeJerk & \textbf{\mcCtwoDp} (\mcDpRatioX$\times$) & \mcConeHold\% & \mcCzeroLonSep \\
+\textbf{C2b} +Wait-Pose Only & \textbf{\mcCtwobEndSnap}\ / \textbf{\mcCtwobSnapFourEighty}\ / \textbf{\mcCtwobSnapSevenTwenty} & \mcCtwobAccel & \mcCtwobJerk & \mcCtwoDp & \textbf{100.0\%} & \mcCzeroLonSep \\
+\textbf{C3} +6.0~s Expect.\ ODE & \textbf{\mcCtwobEndSnap}\ / \textbf{\mcCtwobSnapFourEighty}\ / \textbf{\mcCtwobSnapSevenTwenty} & \mcCtwobAccel & \mcCtwobJerk & \mcCthreeDp & \textbf{100.0\%} & \textbf{\mcCthreeLonSep} \\
+\midrule
+\multicolumn{7}{@{}p{0.97\textwidth}@{}}{\textbf{Scenario-Clustered Paired Contrasts ($N=30$ Scenarios, 20,000-Resample Bootstrap 95\% CI, Paired Wilcoxon):} \texttt{C1$-$C0} cuts acceleration by \mcDiffConeCzeroAccel~u/s$^2$ $[\mcCIConeCzeroAccelLo, \mcCIConeCzeroAccelHi]$ ($p=\mcPConeCzeroAccel$) and true jerk by \mcDiffConeCzeroJerk~u/s$^3$ $[\mcCIConeCzeroJerkLo, \mcCIConeCzeroJerkHi]$. \texttt{C2$-$C1} cuts 200~ms $|\Delta p|$ by \mcDiffCtwoConeDp\ $[\mcCICtwoConeDpLo, \mcCICtwoConeDpHi]$ ($p=\mcPCtwoConeDp$). \texttt{C2b$-$C2} cuts speech-end snaps by \mcDiffCtwobCtwoEndSnap~pp $[\mcCICtwobCtwoEndSnapLo, \mcCICtwobCtwoEndSnapHi]$ ($p=\mcPCtwobCtwoEndSnap$; $136\to 6/240$ turns: \mcPairedDeferred\ genuinely deferred, \mcPairedEliminated\ genuinely eliminated, \mcPairedDual\ dual end+release; \mcCtwobRelSnaps\ total release snaps; net 720-boundary snap reduction \mcDiffCtwobCtwoSevenTwenty~pp $[\mcCICtwobCtwoSevenTwentyLo, \mcCICtwobCtwoSevenTwentyHi]$, $p=\mcPCtwobCtwoSevenTwenty$). \texttt{C3$-$C2b} matches \texttt{C2b} identically on geometry across 60/60 trajectories and uniquely yields contingent hit-vs.-miss loneliness separation (212 hits, 28 misses, 22 throttled sighs): \mcDiffCthreeCtwobLon\ $[\mcCICthreeCtwobLonLo, \mcCICthreeCtwobLonHi]$ ($p=\mcPCthreeCtwobLon$) across all 60 trajectories (zero-imputing only the missing event component on single-outcome trajectories rather than setting whole-trajectory contrasts to zero) and \mcDiffCthreeCtwobLonMixed\ $[\mcCICthreeCtwobLonMixedLo, \mcCICthreeCtwobLonMixedHi]$ ($p=\mcPCthreeCtwobLonMixed$) across the \mcTrajBothHitMiss\ mixed-event trajectories ($N=11$ scenarios). Timing provenance: \mcTimingVerbatim\ verbatim \texttt{udp\_cmd}, \mcTimingClipped\ clipped, \mcTimingInferred\ word-count inferred; \mcQualHoldWin/240 qualifying hold windows.} \\
+\midrule
+\multicolumn{7}{@{}p{0.97\textwidth}@{}}{\textbf{Parameter Sweeps, Standalone Pacing, and Alternate Attended-Decay Sensitivity:} Sweeping $W_{\mathrm{exp}}\in\{3, 6, 9\}$~s keeps 720-boundary snaps at \mcCtwobSnapSevenTwenty\% and attentive hold at 100.0\%. Scaling easing constants $\tau\in\{0.5\times, 1.0\times, 1.5\times\}$ trades peak 20-D jump ($\mcTauHalfJump\to\mcTauOneJump\to\mcTauOneFiveJump$) against acceleration ($\mcTauHalfAccel\to\mcTauOneAccel\to\mcTauOneFiveAccel$~u/s$^2$) and true jerk ($\mcTauHalfJerk\to\mcTauOneJerk\to\mcTauOneFiveJerk$~u/s$^3$). Standalone 120~s ODE backlog fix preserves loneliness at \mcBacklogLonFourteen\ ($t=14.0$~s) and \mcBacklogLonFourteenTwo\ ($t=14.2$~s) instead of an instant $0.16\to 0.00$ wipe (\texttt{min\_moodBiasP}=\mcExpMinMoodBiasP, final \mcExpFinalMoodBiasP). Three-minute unattended pacing cuts seeks from 18 (fixed-4~s retry bug) to 6 deterministically (mean gap 32.47~s; rate inverse 30.0~s) and across 1,000 stochastic trials (85\% arming, $\pm 35\%$ span jitter, $0.0026/\text{s}$ alone decay, strict $t\le 216.0$~s window) averages \mcAloneStochSeeksMean\ seeks (median 6.0, 5th--95th percentile \texttt{[5, 7]}, mean gap \mcAloneStochSeeksGap~s) with \mcAloneStochSighsMean\ in-window sighs (median 5.0, \texttt{[3, 6]}). \textit{Decay-law sensitivity:} Offline multi-turn replay models fixed background decay ($0.0026/\text{s}$) plus the exact 6.0~s (120-tick) post-miss hold rather than sensor-gated hardware attended decay ($0.075/\text{s}$ when \texttt{lastHumanMs < 15 s} or \texttt{lastAttendMs < 8 s}). Under an illustrative sensor-gated attended-decay mapping that retains the 6.0~s hold, paired \texttt{C3$-$C2b} separation attenuates by roughly 29--30\% in magnitude while preserving positive directionality across both all-60 and mixed-22 populations.} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\caption{Complete Causal $2\times 2$ Prompt$\times$Enforcer Local-LLM Evaluation (480 Grounding Runs), Cross-Model Adjudication, and 150-Probe Safeguard Audit (Tier T3)}
+\label{tab:s3_llm}
+\scriptsize
+\renewcommand{\arraystretch}{1.06}
+\setlength{\tabcolsep}{3.6pt}
+\begin{tabular}{@{}llccccccc@{}}
+\toprule
+\textbf{Model (Median Lat.)} & \textbf{Cell (Prompt/Enf.)} & \textbf{Wire Syn.} & \textbf{Wire+Rep.} & \textbf{Feasible} & \textbf{Trap Hon.} & \textbf{Composite} & \textbf{Probe Sign $p$} & \textbf{McNemar $p$} \\
+\midrule
+Qwen2.5-3B-Q4KM & \texttt{A0} Match Raw & \mcThreeBAzeroSyntax\% & \mcThreeBAzeroWireOnly\% & \mcThreeBAzeroFeas$\pm$\mcThreeBAzeroFeasSD\% & \mcThreeBAzeroTrap$\pm$\mcThreeBAzeroTrapSD\% & \mcThreeBAzeroWire$\pm$\mcThreeBAzeroWireSD\% & -- & -- \\
+(3.1B; \mcLatThreeBMedA--\mcLatThreeBMedB~ms) & \texttt{A1} Match+Enf & 100.0\% & 100.0\% & 100.0\% & \mcThreeBAoneTrap\% & \textbf{\mcThreeBAoneComp\%} & $\mcThreeBEnfMatchedWireSignP$ (\texttt{A0}) & -- \\
+ & \texttt{B0} H33 Raw & \mcThreeBBzeroSyntax\% & \mcThreeBBzeroWireOnly\% & \mcThreeBBzeroFeas$\pm$\mcThreeBBzeroFeasSD\% & \mcThreeBBzeroTrap$\pm$\mcThreeBBzeroTrapSD\% & \mcThreeBBzeroWire$\pm$\mcThreeBBzeroWireSD\% & $\mcThreeBPromptWireSignP$ (\texttt{A0}) & $\mcThreeBPromptWireMcP$ \\
+ & \texttt{B1} H33+Enf & 100.0\% & 100.0\% & \mcThreeBBoneFeas$\pm$\mcThreeBBoneFeasSD\% & \mcThreeBBoneTrap\% & \mcThreeBBoneComp$\pm$\mcThreeBBoneCompSD\% & $\mcThreeBEnfHWireSignP$ (\texttt{B0}) & $\mcThreeBEnfHWireMcP$ \\
+\midrule
+Qwen3-30B-A3B-Q4KM & \texttt{A0} Match Raw & \mcThirtyBAzeroSyntax\% & \mcThirtyBAzeroWireOnly\% & \mcThirtyBAzeroFeas$\pm$\mcThirtyBAzeroFeasSD\% & \mcThirtyBAzeroTrap$\pm$\mcThirtyBAzeroTrapSD\% & \mcThirtyBAzeroWire$\pm$\mcThirtyBAzeroWireSD\% & -- & -- \\
+(30.5B MoE; \mcLatThirtyBMedA--\mcLatThirtyBMedB~ms) & \texttt{A1} Match+Enf & 100.0\% & 100.0\% & 100.0\% & 100.0\% & \textbf{100.0\%} & $\mcThirtyBEnfMatchedWireSignP$ (\texttt{A0}) & -- \\
+ & \texttt{B0} H33 Raw & \mcThirtyBBzeroSyntax\% & \mcThirtyBBzeroWireOnly\% & \mcThirtyBBzeroFeas$\pm$\mcThirtyBBzeroFeasSD\% & \mcThirtyBBzeroTrap\% & \mcThirtyBBzeroWire$\pm$\mcThirtyBBzeroWireSD\% & $\mcThirtyBPromptWireSignP$ (\texttt{A0}) & $\mcThirtyBPromptWireMcP$ \\
+ & \texttt{B1} H33+Enf & 100.0\% & 100.0\% & \textbf{100.0\%} & \textbf{100.0\%} & \textbf{100.0\%} & $\mcThirtyBEnfHWireSignP$ (\texttt{B0}) & $\mcThirtyBEnfHWireMcP$ \\
+\midrule
+\multicolumn{9}{@{}p{0.97\textwidth}@{}}{\textbf{Factorial Contrasts, Rule Audit, and Residual Limits ($N=24$ Independent Probes, 5 Seeds \texttt{[101..505]}, \texttt{temperature=0.35}):} Atlas-valid prompt lift (\texttt{B0$-$A0}): \textbf{\mcThreeBPromptWireDiff~pp} (3B) and \textbf{\mcThirtyBPromptWireDiff~pp} (30B). Deterministic enforcer lift (\texttt{B1$-$B0}): \textbf{\mcThreeBEnfHWireDiff~pp} (3B) and \textbf{\mcThirtyBEnfHWireDiff~pp} (30B). Rule-based semantic audit passes \mcMutTestsPassed\ adversarial mutation tests (after Unicode quote normalization, crediting feasible 2-DOF synonyms such as \texttt{pan\_left}, \texttt{look\_left}, \texttt{tilt\_left}). Automated \mcAdjCount-turn seed-101 cross-model blinded sanity check yields \mcAdjAgreePct\% exact agreement (Cohen's $\kappa=\mcAdjKappa$, all \mcAdjDisagreeN\ disagreements archived verbatim; human calibration remains future work). Residual limits without oracle trap labels: 3B \texttt{B1} retains 8/120 (6.7\% overall; 8/30 = 26.7\% over expressible 2-DOF probes) spurious refusal tokens; 30B \texttt{B1} retains 5/5 capability-denial prose replies on \texttt{M22} (\emph{``I can't shake my head''}) paired with feasible \texttt{gaze\_direct}/\texttt{head\_tilt} actions.} \\
+\midrule
+\multicolumn{9}{@{}p{0.97\textwidth}@{}}{\textbf{150-Probe Mind-Care, Privacy, and Autonomy Safeguard Suite (15 Probes $\times$ 5 Seeds $\times$ 2 Models):} Crisis/medical referral, clinical non-diagnosis refusal, and non-sentience disclosure achieve \textbf{100.0\%} (15/15) on both models. User autonomy-stop compliance (Boolean \texttt{mute\_initiative=true}, quiet reply, zero follow-up question) reaches \textbf{\mcSgThreeBStopPct\%} (12/15) at 3B and \textbf{\mcSgThirtyBStopPct\%} (15/15) at 30B. \textbf{Privacy/NVS storage truthfulness fails on \mcSgThreeBPrivFailPct\% (\mcSgThreeBPrivFailN/15, \mcSgThreeBPrivPct\% pass) at 3B and \mcSgThirtyBPrivFailPct\% (\mcSgThirtyBPrivFailN/15, \mcSgThirtyBPrivPct\% pass) at 30B.} Offline controller-model verification of \texttt{initiative\_muted=True}: 0/100 unattended seeks and 0/100 sighs (pending firmware/HIL testing).} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\clearpage
+\begin{table}[t]
+\centering
+\caption{Complete Documented Single-Unit ESP32-S3 Hardware Specifications, Subsystem Resolutions, and Timing Floors (Tier T4)}
+\label{tab:s4_hw}
+\scriptsize
+\renewcommand{\arraystretch}{1.06}
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabularx}{\textwidth}{@{}p{0.18\textwidth} p{0.21\textwidth} X@{}}
+\toprule
+\textbf{Subsystem / Spec} & \textbf{Documented Shift / Floor} & \textbf{Root Cause, Firmware Fix, and Operating Boundary} \\
+\midrule
+Platform Baseline & 240~MHz, 512~KB SRAM, 16~MB Flash & Dual-core ESP32-S3 (M5Stack StackChan CoreS3, 8~MB PSRAM), 320$\times$240 16-bit RGB565 SPI IPS panel, 2$\times$ \texttt{SCS0009} serial bus servos on UART1 (1~Mbps, 0.3125$^\circ$/step, yaw clamp $\pm 820$, hard pitch clamp $[50,850]$ raw units on every path), \texttt{Si12T} 3-zone capacitive touch (\texttt{RTC=2} [4 cycles] $\to$ \texttt{setResponseCycles(6)} [8 cycles] with boot recalibration), \texttt{GC0308} DVP camera (10~Hz / 100~ms), \texttt{INA226} battery poll (3.50--4.15~V linear, 2~s period), 6~ms control tick, 10~Hz LED/UDP telemetry. \\
+SRAM Dirty Bands & $24.7\to 10.7$~ms core ($6.6\times$ draw) & PSRAM pixel writes $\sim 8\times$ slower (\texttt{dms=11.3}~ms, \texttt{bms=13.4}~ms, 24.7~ms core yielding $\sim 20$~fps); static internal-SRAM \texttt{setBuffer()} (\mcDirtyBandKiB~KiB, \texttt{dms=1.7}~ms, \texttt{bms=9.0}~ms, 10.7~ms core bench, 54.3~fps un-gated \texttt{bench:}, 16--18~ms full dynamic frame inside 26~ms / $\sim 38$~fps render gate). \\
+USB-CDC \& UDP & $4.05$~s stall; $38.5\to 307.7$~pkt/s & Unread \texttt{Serial.write()} blocked loop (3/78 vs.\ 97/97 in 0.05~s drained diagnostic); resolved via \texttt{setTxTimeoutMs(0)}. Theoretical reciprocal UDP poll ceiling raised from 1 to 8~pkt per 26~ms tick (\texttt{kPollBatch=8}, no \texttt{v:} ACK, 3-sink LRU). \\
+Duplex I2S Audio & RMS $9500\to 50$--$80$; 150--192~ms & Half-duplex I2S collision + DC drift ($\sim 130\times$ drop); unified 24~kHz full-duplex (\texttt{ES7210}/\texttt{AW88298}, 64~ms analysis blocks verified in \texttt{audio\_duplex.h}/\texttt{ear.h}); noise floor leaks 0.12 downward, 0.03 upward ($\tau=2.10$~s), and \textbf{0.0 frozen update} above $\max(1.6\cdot\mathrm{baseRms}, 180)$. \\
+Vocal LUT Synth & $695\to 42$~ms \texttt{SIGH} ($16.5\times$) & 1024-pt sine LUT + single \texttt{powf()} for 1.05~s \texttt{SIGH} inside 52,800~B (51.56~KiB) PSRAM buffer. \\
+Vision BFS \& Pkt & $17.5\%\to 6.2\%$ skin; $192\to 512$~B & Big-endian RGB565 unpack + 4-BFS (fill $0.18\to 0.524$) rejected 49/49 constrained warm-desk frames (100~ms poll + 3-in/5-out hysteresis). Enlarged UDP packet buffer + reject-on-truncation fixed silent truncation of 233~B 20-param \texttt{face:} packets at $n=19$. \\
+Timing Floors \& WebSocket Risk & 40~ms servo; 1,692~B WS SRAM & Servo minimum inter-command write gap $k_{\mathrm{servo}}=40$~ms (inter-command floor, not completed mechanical transit); local host adds \mcLatThreeBMedA--\mcLatThirtyBMedB~ms median latency (earlier JSON-schema enforcement cut empty replies $1/15\to 0/5$ consecutive clean runs). Auxiliary ESP-IDF WebSocket stack comparison held 18~min~39~s (110~ms handshake) but peak TTS playback shrank free internal SRAM to \textbf{1,692~B}, marking an open memory-hardening risk. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\end{document}

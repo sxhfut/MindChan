@@ -409,8 +409,14 @@ def build_jour_fig5_causal_host_and_safeguards(h_dat: dict, out_dir: Path) -> No
     ax.bar(x + 0.5 * w, b0, w, yerr=b0_sd, capsize=2.3, color=TEAL, label="B0 H33 Raw")
     ax.bar(x + 1.5 * w, b1, w, yerr=b1_sd, capsize=2.3, color=NAVY, hatch="..", edgecolor="white", lw=0.4, label="B1 H33+Enf")
     for idx_m in range(2):
-        ax.text(idx_m - 1.5 * w, a0[idx_m] + a0_sd[idx_m] + 2.2, f"{a0[idx_m]:.1f}", ha="center", va="bottom", fontsize=6.9, fontweight="bold")
-        ax.text(idx_m + 0.5 * w, b0[idx_m] + b0_sd[idx_m] + 2.2, f"{b0[idx_m]:.1f}", ha="center", va="bottom", fontsize=6.9, fontweight="bold", color=TEAL)
+        ax.text(
+            idx_m - 1.5 * w, (a0[idx_m] - a0_sd[idx_m]) * 0.50, f"{a0[idx_m]:.1f}",
+            ha="center", va="center", rotation=90, fontsize=7.0, fontweight="bold", color="#1F2933"
+        )
+        ax.text(
+            idx_m + 0.5 * w, (b0[idx_m] - b0_sd[idx_m]) * 0.50, f"{b0[idx_m]:.1f}",
+            ha="center", va="center", rotation=90, fontsize=7.0, fontweight="bold", color="#FFFFFF"
+        )
     ax.set_xticks(x)
     ax.set_xticklabels(short_m)
     ax.set_ylabel("Composite Contract (%)")

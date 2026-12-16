@@ -46,10 +46,13 @@ def build_repro_zip() -> dict[str, Any]:
             sp.unlink()
 
     jour_src = REPO / "manuscript" / "journal_thms" / "main_blind.pdf"
+    supp_src = REPO / "manuscript" / "journal_thms" / "supplemental_blind.pdf"
     conf_src = REPO / "manuscript" / "conference_chi_uist_hri" / "main_blind.pdf"
     jour_dst = SUB / "Journal_THMS_BLIND_SUBMISSION.pdf"
+    supp_dst = SUB / "Journal_THMS_SUPPLEMENTAL_MATERIAL_BLIND.pdf"
     conf_dst = SUB / "Conf_HRI_Phase2_Companion_BLIND.pdf"
     shutil.copy2(jour_src, jour_dst)
+    shutil.copy2(supp_src, supp_dst)
     shutil.copy2(conf_src, conf_dst)
 
     zip_path = SUB / "THMS_ANONYMIZED_REPRO_PACKAGE.zip"
@@ -160,6 +163,7 @@ multi-unit raw trace corpora.
         "human_hri_kit/analyze_hri_study.py",
         "manuscript/generate_verified_figures.py",
         "manuscript/journal_thms/main_blind.tex",
+        "manuscript/journal_thms/supplemental_blind.tex",
         "manuscript/journal_thms/generated_canonical_table.tex",
         "manuscript/journal_thms/generated_metrics_macros.tex",
         "manuscript/journal_thms/references.bib",
@@ -226,6 +230,7 @@ multi-unit raw trace corpora.
         "private_leak_audit": leak_report,
         "cleanroom_report": cr_report,
         "jour_pdf_sha256": hashlib.sha256(jour_dst.read_bytes()).hexdigest(),
+        "supp_pdf_sha256": hashlib.sha256(supp_dst.read_bytes()).hexdigest(),
         "conf_pdf_sha256": hashlib.sha256(conf_dst.read_bytes()).hexdigest(),
     }
 
@@ -236,6 +241,7 @@ def write_checklist_and_cover_letter(repo_verify: dict[str, Any], zip_info: dict
     (REV / "dual_track_overlap_audit.json").write_text(json.dumps(ov, indent=2) + "\n", encoding="utf-8")
 
     j_pages = [x["pages"] for x in s["blind_pdfs"] if x["pdf"] == "submission_ready/Journal_THMS_BLIND_SUBMISSION.pdf"][0]
+    s_pages = [x["pages"] for x in s["blind_pdfs"] if x["pdf"] == "submission_ready/Journal_THMS_SUPPLEMENTAL_MATERIAL_BLIND.pdf"][0]
     c_pages = [x["pages"] for x in s["blind_pdfs"] if x["pdf"] == "submission_ready/Conf_HRI_Phase2_Companion_BLIND.pdf"][0]
 
     f = json.loads((RES / "mindchan_forensic_verified.json").read_text(encoding="utf-8"))
@@ -257,7 +263,8 @@ def write_checklist_and_cover_letter(repo_verify: dict[str, Any], zip_info: dict
     )
     checklist = f"""# Submission Readiness Checklist & Single-Submission Governance
 
-- **Primary Submission Artifact (IEEE THMS):** `submission_ready/Journal_THMS_BLIND_SUBMISSION.pdf` (`{j_pages}` pages, `IEEEtran` two-column, `<= 10` page regular-paper limit, `0` Overfull `\\hbox`/`\\vbox`, `0` log/BibTeX warnings, `0` blind leaks, SHA-256 `{zip_info['jour_pdf_sha256'][:16]}...`)
+- **Primary Submission Artifact (IEEE THMS):** `submission_ready/Journal_THMS_BLIND_SUBMISSION.pdf` (`{j_pages}` pages, `IEEEtran` two-column, `<= 10` page regular-paper limit, `0` Overfull `\\hbox`/`\\vbox`, `0` Underfull `10000`, `0` log/BibTeX warnings, `0` blind leaks, SHA-256 `{zip_info['jour_pdf_sha256'][:16]}...`)
+- **Standalone Supplemental Material (IEEE THMS):** `submission_ready/Journal_THMS_SUPPLEMENTAL_MATERIAL_BLIND.pdf` (`{s_pages}` pages, Tables S1--S4 with all auto-generated statistical audit macros, `0` Overfull/Underfull `10000`, `0` warnings, `0` blind leaks, SHA-256 `{zip_info['supp_pdf_sha256'][:16]}...`)
 - **Anonymized Reproducibility Archive (IEEE THMS):** `{zip_info['zip_path']}` (`{zip_info['n_members']}` files, `{zip_info['zip_bytes']:,}` bytes, SHA-256 `{zip_info['zip_sha256'][:16]}...`, `0` exclusions in private blind-leak scan, clean-room `/tmp` replay + figure regeneration + fresh LaTeX compile **PASS**)
 - **Secondary Companion Draft (Reserved for Phase-2 Post-IRB HRI Submission):** `submission_ready/Conf_HRI_Phase2_Companion_BLIND.pdf` (`{c_pages}` pages, official `acmart` `[sigconf,review,anonymous]`, `0` Overfull `\\hbox`, `0` log/BibTeX warnings, `0` blind leaks; `{conf_vbox}` minor `acmart` vertical-box notice; **NOT submitted concurrently**)
 
@@ -265,7 +272,7 @@ def write_checklist_and_cover_letter(repo_verify: dict[str, Any], zip_info: dict
 
 ## 1. Publication Ethics & Single-Track Sequencing Policy
 
-1. **Primary submission now:** Submit **ONLY** `submission_ready/Journal_THMS_BLIND_SUBMISSION.pdf` (+ `THMS_ANONYMIZED_REPRO_PACKAGE.zip`) to **IEEE Transactions on Human-Machine Systems (THMS)** as a `{j_pages}`-page regular human-machine systems engineering paper. (Unredacted camera-ready `manuscript/journal_thms/main.pdf` is synchronized for IEEE single-anonymous editorial handling if requested.)
+1. **Primary submission now:** Submit **ONLY** `submission_ready/Journal_THMS_BLIND_SUBMISSION.pdf` (+ standalone `submission_ready/Journal_THMS_SUPPLEMENTAL_MATERIAL_BLIND.pdf` and `THMS_ANONYMIZED_REPRO_PACKAGE.zip`) to **IEEE Transactions on Human-Machine Systems (THMS)** as a `{j_pages}`-page regular human-machine systems engineering paper. (Unredacted camera-ready `manuscript/journal_thms/main.pdf` and `supplemental.pdf` are synchronized for IEEE single-anonymous editorial handling if requested.)
 2. **No concurrent submission:** Do **NOT** submit `Conf_HRI_Phase2_Companion_BLIND.pdf` in parallel. It is strictly reserved as an interaction-design companion draft for a future **ACM/IEEE HRI** submission only *after* institutional IRB approval and physical human-subject data collection are completed.
 3. **Dual-track decoupling verified:** 7-gram containment = **`{ov['conf_containment_in_journal_pct']}% < 5%`**, Jaccard = **`{ov['jaccard_pct']}%`**, shared figure stems = **`[]`** (`jour_fig1..5.pdf` vs. `conf_fig1..4.pdf`).
 
@@ -318,7 +325,7 @@ Microcontroller-class desktop companion robots (512 KB internal SRAM, 320×240 R
 In alignment with IEEE transparency guidelines, our manuscript separates four evidence tiers (Table I): (T1) deterministic offline source parsing (12 snapshot files), 14-pair RGB565 baseline, and ODE replays; (T2) five-condition offline controller ablation and 3-way dominance audit; (T3) 630-run $2\\times 2$ local-LLM host and safeguard evaluations with full raw logs; and (T4) a documented single-unit ESP32-S3 hardware bring-up case study. **Zero biological human-subject studies have been executed**, synthetic persona ratings are excluded from headline claims, and the `initiative_muted` gate is disclosed strictly as an offline controller-model specification awaiting firmware/HIL testing. Automated LLM tools were used strictly for benchmark evaluation (local Ollama models under test) and code/editorial auditing; all experimental scripts, data, claims, and final manuscript text were verified and approved by the human author.
 
 ### Standalone Offline Reproducibility & Single-Venue Commitment
-An anonymized, self-contained reproducibility archive (`THMS_ANONYMIZED_REPRO_PACKAGE.zip`, `{zip_info['n_members']}` files, `{zip_info['zip_bytes']:,}` bytes) is supplied. Reviewers can verify all SHA-256 checksums, re-run all T1–T3 analyses and {mut_str} mutation tests, verify all {n_macros} auto-generated LaTeX macros and 43 OpenAlex-checked references, regenerate all 5 journal figures, and recompile the blind PDF offline in a clean directory via `python3 verify_artifacts.py --offline --strict --compile-tex`.
+An anonymized, self-contained reproducibility archive (`THMS_ANONYMIZED_REPRO_PACKAGE.zip`, `{zip_info['n_members']}` files, `{zip_info['zip_bytes']:,}` bytes) and standalone Supplemental Material (`Journal_THMS_SUPPLEMENTAL_MATERIAL_BLIND.pdf`, `{s_pages}` pages, Tables S1--S4) are supplied alongside the `{j_pages}`-page main manuscript. Reviewers can verify all SHA-256 checksums, re-run all T1–T3 analyses and {mut_str} mutation tests, verify all {n_macros} auto-generated LaTeX macros and 43 OpenAlex-checked references, regenerate all 5 journal figures, and recompile both the blind main PDF and standalone Supplemental Material offline in a clean directory via `python3 verify_artifacts.py --offline --strict --compile-tex`.
 
 This manuscript is original, has not been published previously, and is **not** under consideration at any other journal or conference.
 

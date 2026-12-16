@@ -87,8 +87,10 @@ def main() -> int:
 
     pdf_targets = [
         REPO / "manuscript" / "journal_thms" / "main_blind.pdf",
+        REPO / "manuscript" / "journal_thms" / "supplemental_blind.pdf",
         REPO / "manuscript" / "conference_chi_uist_hri" / "main_blind.pdf",
         REPO / "submission_ready" / "Journal_THMS_BLIND_SUBMISSION.pdf",
+        REPO / "submission_ready" / "Journal_THMS_SUPPLEMENTAL_MATERIAL_BLIND.pdf",
         REPO / "submission_ready" / "Conf_HRI_Phase2_Companion_BLIND.pdf",
         *sorted((REPO / "manuscript" / "figures").glob("*.pdf")),
     ]

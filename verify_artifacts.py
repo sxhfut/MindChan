@@ -183,6 +183,36 @@ def scan_pdf_generic_leaks(pdf_path: Path) -> dict[str, Any]:
     return {"pdf": str(pdf_path.relative_to(ROOT)), "pages": len(doc), "streams_checked": streams, "leaks": 0}
 
 
+def check_llm_table_macro_bindings(tex_path: Path) -> dict[str, Any]:
+    """Verify tab:llm binds each model section and 2x2 cell row to its exact paired contrast macro and comparator."""
+    txt = re.sub(r"(?<!\\)%.*$", "", tex_path.read_text(encoding="utf-8"), flags=re.M)
+    m = re.search(r"\\label\{tab:llm\}.*?\\end\{tabular[x*]?\}", txt, re.S)
+    if not m:
+        raise ValueError(f"Could not locate tab:llm tabular environment in {tex_path}")
+    tbl = m.group(0)
+    for bad in (r"\mcThreeBFullWireSignP", r"\mcThirtyBFullWireSignP"):
+        if bad in tbl:
+            raise ValueError(f"Forbidden contrast macro {bad} detected inside tab:llm in {tex_path}")
+    parts = re.split(r"Qwen3-30B", tbl, maxsplit=1)
+    if len(parts) != 2 or "Qwen2.5-3B" not in parts[0]:
+        raise ValueError(f"Could not separate Qwen2.5-3B and Qwen3-30B blocks in tab:llm of {tex_path}")
+    blk_3b, blk_30b = parts[0], parts[1]
+    if r"\mcThirtyB" in blk_3b or r"\mcThreeB" in blk_30b:
+        raise ValueError(f"Cross-model macro swap detected inside tab:llm in {tex_path}")
+    checks = [
+        (blk_3b, "3B_A1_vs_A0", r"A1.*?\\mcThreeBEnfMatchedWireSignP.*?A0"),
+        (blk_3b, "3B_B0_vs_A0", r"B0.*?\\mcThreeBPromptWireSignP.*?A0"),
+        (blk_3b, "3B_B1_vs_B0", r"B1.*?\\mcThreeBEnfHWireSignP.*?B0"),
+        (blk_30b, "30B_A1_vs_A0", r"A1.*?\\mcThirtyBEnfMatchedWireSignP.*?A0"),
+        (blk_30b, "30B_B0_vs_A0", r"B0.*?\\mcThirtyBPromptWireSignP.*?A0"),
+        (blk_30b, "30B_B1_vs_B0", r"B1.*?\\mcThirtyBEnfHWireSignP.*?B0"),
+    ]
+    for blk, label, pat in checks:
+        if not re.search(pat, blk):
+            raise ValueError(f"Missing or mismatched tab:llm macro binding for {label} in {tex_path}")
+    return {"checked_bindings": len(checks), "forbidden_full_macros": 0, "cross_model_swaps": 0}
+
+
 def check_tex_prose_hygiene(tex_path: Path) -> dict[str, Any]:
     txt = tex_path.read_text(encoding="utf-8")
     body = re.sub(r"(?<!\\)%.*$", "", txt, flags=re.M)
@@ -325,6 +355,11 @@ def main() -> int:
     run_cmd([sys.executable, "experiments/verify_bib.py", "--offline", "--tex", str(jtex), "--bib", str(jbib)])
     summary["journal_bib"] = "PASS"
     summary["journal_prose"] = check_tex_prose_hygiene(jtex)
+    summary["llm_table_macro_bindings"] = check_llm_table_macro_bindings(jtex)
+
+    stex = ROOT / "manuscript" / "journal_thms" / "supplemental_blind.tex"
+    if stex.exists():
+        summary["supplemental_prose"] = check_tex_prose_hygiene(stex)
 
     ctex = ROOT / "manuscript" / "conference_chi_uist_hri" / "main_blind.tex"
     cbib = ROOT / "manuscript" / "conference_chi_uist_hri" / "references.bib"
@@ -339,30 +374,39 @@ def main() -> int:
     pdf_checks = []
     for rel in [
         "manuscript/journal_thms/main_blind.pdf",
+        "manuscript/journal_thms/supplemental_blind.pdf",
         "manuscript/conference_chi_uist_hri/main_blind.pdf",
         "submission_ready/Journal_THMS_BLIND_SUBMISSION.pdf",
+        "submission_ready/Journal_THMS_SUPPLEMENTAL_MATERIAL_BLIND.pdf",
         "submission_ready/Conf_HRI_Phase2_Companion_BLIND.pdf",
     ]:
         fp = ROOT / rel
         if fp.exists():
             res = scan_pdf_generic_leaks(fp)
-            if "journal_thms" in rel or "Journal_THMS" in rel:
+            if "supplemental" in rel or "SUPPLEMENTAL" in rel:
+                assert res["pages"] <= 6, f"THMS Supplemental PDF exceeds 6 pages: {res['pages']}"
+            elif "journal_thms" in rel or "Journal_THMS" in rel:
                 assert res["pages"] <= 10, f"THMS PDF exceeds 10 pages: {res['pages']}"
             else:
                 assert res["pages"] <= 8, f"HRI PDF exceeds 8 pages: {res['pages']}"
             pdf_checks.append(res)
-    if args.strict and not (ROOT / "README_REPRODUCIBILITY.md").exists() and len(pdf_checks) < 4:
-        raise RuntimeError(f"Expected 4 built blind PDFs in repo strict mode, found {len(pdf_checks)}")
+    if args.strict and not (ROOT / "README_REPRODUCIBILITY.md").exists() and len(pdf_checks) < 6:
+        raise RuntimeError(f"Expected 6 built blind PDFs in repo strict mode, found {len(pdf_checks)}")
     summary["blind_pdfs"] = pdf_checks
 
-    for log_rel in ["manuscript/journal_thms/main_blind.log", "manuscript/conference_chi_uist_hri/main_blind.log"]:
+    for log_rel in [
+        "manuscript/journal_thms/main_blind.log",
+        "manuscript/journal_thms/supplemental_blind.log",
+        "manuscript/conference_chi_uist_hri/main_blind.log",
+    ]:
         lp = ROOT / log_rel
         if lp.exists():
             ltxt = lp.read_text(encoding="utf-8", errors="ignore")
             ov = len(re.findall(r"Overfull \\hbox", ltxt))
             warns = [l for l in ltxt.splitlines() if re.search(r"Warning|Undefined", l) and "infwarerr" not in l]
-            if ov > 0 or warns:
-                raise ValueError(f"Log hygiene failed for {log_rel}: overfull={ov}, warnings={warns[:3]}")
+            uf10k = len(re.findall(r"Underfull \\[hv]box \(badness 10000\)", ltxt)) if "journal_thms" in log_rel else 0
+            if ov > 0 or warns or uf10k > 0:
+                raise ValueError(f"Log hygiene failed for {log_rel}: overfull={ov}, underfull10k={uf10k}, warnings={warns[:3]}")
 
     if args.compile_tex:
         with tempfile.TemporaryDirectory(prefix="thms_build_") as td:
@@ -371,8 +415,10 @@ def main() -> int:
             fdir = td_p / "figures"
             jdir.mkdir()
             fdir.mkdir()
-            for fn in ["main_blind.tex", "generated_canonical_table.tex", "generated_metrics_macros.tex", "references.bib"]:
-                (jdir / fn).write_bytes((ROOT / "manuscript" / "journal_thms" / fn).read_bytes())
+            for fn in ["main_blind.tex", "supplemental_blind.tex", "generated_canonical_table.tex", "generated_metrics_macros.tex", "references.bib"]:
+                src_f = ROOT / "manuscript" / "journal_thms" / fn
+                if src_f.exists():
+                    (jdir / fn).write_bytes(src_f.read_bytes())
             for fig in (ROOT / "manuscript" / "figures").glob("jour_fig*.pdf"):
                 (fdir / fig.name).write_bytes(fig.read_bytes())
             run_cmd(["pdflatex", "-interaction=nonstopmode", "main_blind.tex"], cwd=jdir)
@@ -382,6 +428,7 @@ def main() -> int:
             run_cmd(["pdflatex", "-interaction=nonstopmode", "main_blind.tex"], cwd=jdir)
             ltxt = (jdir / "main_blind.log").read_text(encoding="utf-8", errors="ignore")
             assert len(re.findall(r"Overfull \\hbox", ltxt)) == 0, "Clean-room compile had Overfull!"
+            assert len(re.findall(r"Underfull \\[hv]box \(badness 10000\)", ltxt)) == 0, "Clean-room compile had Underfull 10000!"
             warns = [l for l in ltxt.splitlines() if re.search(r"Warning|Undefined", l) and "infwarerr" not in l]
             assert not warns, f"Clean-room compile had warnings: {warns[:3]}"
             import pymupdf
@@ -389,7 +436,19 @@ def main() -> int:
             assert len(built) <= 10, f"Clean-room PDF pages={len(built)} > 10"
             raw_leaks = GENERIC_LEAK_PAT.findall((jdir / "main_blind.pdf").read_bytes())
             assert not raw_leaks, f"Clean-room compiled PDF leaked: {raw_leaks}"
-            summary["cleanroom_compile"] = {"pages": len(built), "overfull": 0, "warnings": 0, "leaks": 0}
+            supp_pages = 0
+            if (jdir / "supplemental_blind.tex").exists():
+                run_cmd(["pdflatex", "-interaction=nonstopmode", "supplemental_blind.tex"], cwd=jdir)
+                run_cmd(["pdflatex", "-interaction=nonstopmode", "supplemental_blind.tex"], cwd=jdir)
+                stxt = (jdir / "supplemental_blind.log").read_text(encoding="utf-8", errors="ignore")
+                assert len(re.findall(r"Overfull \\hbox", stxt)) == 0, "Clean-room supplemental had Overfull!"
+                assert len(re.findall(r"Underfull \\[hv]box \(badness 10000\)", stxt)) == 0, "Clean-room supplemental had Underfull 10000!"
+                swarns = [l for l in stxt.splitlines() if re.search(r"Warning|Undefined", l) and "infwarerr" not in l]
+                assert not swarns, f"Clean-room supplemental had warnings: {swarns[:3]}"
+                sbuilt = pymupdf.open(jdir / "supplemental_blind.pdf")
+                supp_pages = len(sbuilt)
+                assert not GENERIC_LEAK_PAT.findall((jdir / "supplemental_blind.pdf").read_bytes()), "Clean-room supplemental leaked!"
+            summary["cleanroom_compile"] = {"pages": len(built), "supp_pages": supp_pages, "overfull": 0, "underfull10k": 0, "warnings": 0, "leaks": 0}
 
     print(json.dumps({"status": "ALL_CHECKS_PASSED_ZERO_EXEMPTIONS", "summary": summary}, indent=2))
     return 0
