@@ -1,8 +1,8 @@
 # Submission Readiness Checklist & Single-Submission Governance
 
-- **Primary Submission Artifact (IEEE THMS):** `submission_ready/Journal_THMS_BLIND_SUBMISSION.pdf` (`10` pages, `IEEEtran` two-column, `<= 10` page regular-paper limit, `0` Overfull `\hbox`/`\vbox`, `0` Underfull `10000`, `0` log/BibTeX warnings, `0` blind leaks, SHA-256 `85df6ef2c6c17a8f...`)
+- **Primary Submission Artifact (IEEE THMS):** `submission_ready/Journal_THMS_BLIND_SUBMISSION.pdf` (`10` pages, `IEEEtran` two-column, `<= 10` page regular-paper limit, `0` Overfull `\hbox`/`\vbox`, `0` Underfull `10000`, `0` log/BibTeX warnings, `0` blind leaks, SHA-256 `8db24710840d44b3...`)
 - **Standalone Supplemental Material (IEEE THMS):** `submission_ready/Journal_THMS_SUPPLEMENTAL_MATERIAL_BLIND.pdf` (`3` pages, Tables S1--S4 with all auto-generated statistical audit macros, `0` Overfull/Underfull `10000`, `0` warnings, `0` blind leaks, SHA-256 `8eee293565c5e2fe...`)
-- **Anonymized Reproducibility Archive (IEEE THMS):** `submission_ready/THMS_ANONYMIZED_REPRO_PACKAGE.zip` (`50` files, `679,669` bytes, SHA-256 `34f6002a3762d180...`, `0` exclusions in private blind-leak scan, clean-room `/tmp` replay + figure regeneration + fresh LaTeX compile **PASS**)
+- **Anonymized Reproducibility Archive (IEEE THMS):** `submission_ready/THMS_ANONYMIZED_REPRO_PACKAGE.zip` (`50` files, `679,162` bytes, SHA-256 `b93ef04fa9168292...`, `0` exclusions in private blind-leak scan, clean-room `/tmp` replay + figure regeneration + fresh LaTeX compile **PASS**)
 - **Secondary Companion Draft (Reserved for Phase-2 Post-IRB HRI Submission):** `submission_ready/Conf_HRI_Phase2_Companion_BLIND.pdf` (`6` pages, official `acmart` `[sigconf,review,anonymous]`, `0` Overfull `\hbox`, `0` log/BibTeX warnings, `0` blind leaks; `1` minor `acmart` vertical-box notice; **NOT submitted concurrently**)
 
 ---

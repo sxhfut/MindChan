@@ -32,6 +32,7 @@
 \setlength{\textfloatsep}{6.0pt plus 2.0pt minus 2.0pt}
 \setlength{\dbltextfloatsep}{7.0pt plus 2.0pt minus 2.0pt}
 \emergencystretch=2.2em
+\raggedbottom
 \newcommand{\inputrows}[1]{\csname @@input\endcsname #1}
 \input{generated_metrics_macros.tex}
 
@@ -40,7 +41,7 @@
 \title{Continuous Micro-Expression Kinematics, Deterministic Morphological Contracts, and Expectation-Coupled Control on Resource-Constrained Edge Robots}
 
 \author{Author names withheld for anonymous review%
-\thanks{Author names, affiliation, contact details, and funding identifiers are withheld in this anonymized review copy; unredacted camera-ready metadata is available upon editorial request. Reproducibility scripts, hash-verified firmware/bridge snapshots, immutable local-host raw logs, and Supplemental Material Tables~S1--S4 are supplied in the accompanying anonymized package.}}
+\thanks{Author names, affiliation, contact details, and funding identifiers are withheld for anonymous review. Supplemental Material Tables~S1--S4 accompany this manuscript.}}
 
 \markboth{IEEE Transactions on Human-Machine Systems}{Anonymous: Continuous Micro-Expression Kinematics and Deterministic Contracts}
 
@@ -78,14 +79,14 @@ Our four verified contributions are:
 \label{fig:arch}
 \end{figure*}
 
-\section{Related Work and Evidence Governance}
+\section{Related Work}
 \label{sec:related}
 
 \textbf{Rendered Robot Faces and Expressive Motion.} Classical character animation principles~\cite{lasseter1987principles} shaped continuous robotic motion engines~\cite{vanbreemen2004animation,ribeiro2012illusion} and design-space analyses of screen-rendered robot faces~\cite{kalegina2018characterizing,bennett2014deriving,song2017expressing}. Recent co-expression systems predict human smiles in real time using neural actuators~\cite{hu2024coexpression}, while transformer vision models advance affective recognition for HRI~\cite{safavi2025facial}. Our work addresses the complementary ultra-low-memory embedded regime without a GPU, where analytic geometry, ordered halftoning~\cite{ulichney1987digital}, and deterministic dirty-band scheduling must share internal memory with full-duplex audio and serial servos.
 
 \textbf{Dimensional Affect, Turn-Taking, and Expectations.} Affective controllers map between dimensional Pleasure--Arousal--Dominance (PAD) coordinates~\cite{russell1980circumplex,mehrabian1996pleasure,picard1997affective,scherer2009dynamic} and discrete Facial Action Coding System (FACS) units~\cite{ekman1978facs}. Predictive processing~\cite{friston2010free,pezzulo2015active} and interpersonal expectancy theory~\cite{burgoon1993interpersonal} motivate maintaining an explicit post-turn expectation state across natural conversational gaps~\cite{stivers2009universals,skantze2021turn}. Rather than assuming human benefit a priori or conflating waiting posture with relational state updates, we isolate a timer-only waiting pose from contingent expectation updates.
 
-\textbf{LLM-Driven HRI, Grounding, and Safety.} Recent HRI studies deploy LLMs for well-being coaching~\cite{spitale2025vita}, multimodal coordination~\cite{wang2024lami}, and trust calibration~\cite{zahedi2025trust}. Parallel methodological critiques warn against conflating linguistic fluency with physical capability, call for transparent reporting~\cite{kim2024understanding,williams2024scarecrows,matuszek2026reporting}, catalog foundation-model companion risks~\cite{wang2026anticipating}, and caution against substituting synthetic personas for biological participants~\cite{pang2025llmification}. We operationalize these critiques through the explicit four-tier evidence boundary in Table~\ref{tab:evidence} and reproducible offline verification.
+\textbf{LLM-Driven HRI, Grounding, and Safety.} Recent HRI studies deploy LLMs for well-being coaching~\cite{spitale2025vita}, multimodal coordination~\cite{wang2024lami}, and trust calibration~\cite{zahedi2025trust}. Parallel methodological critiques warn against conflating linguistic fluency with physical capability, call for transparent reporting~\cite{kim2024understanding,williams2024scarecrows,matuszek2026reporting}, catalog foundation-model companion risks~\cite{wang2026anticipating}, and caution against substituting synthetic personas for biological participants~\cite{pang2025llmification}. We operationalize these critiques through the explicit four-tier evidence boundary in Table~\ref{tab:evidence}.
 
 \begin{table}[t]
 \centering
@@ -97,9 +98,9 @@ Our four verified contributions are:
 \toprule
 \textbf{Tier} & \textbf{Scope and Verification Mechanism} & \textbf{Executable Offline?} \\
 \midrule
-\textbf{T1} & Deterministic source parsing (12 snapshot files including \texttt{audio\_duplex.h}), 14-pair RGB565 rendering baseline, 4-method dithering, and ODE ablations. & Yes (\texttt{--verify}) \\
-\textbf{T2} & Five-condition controller ablation (\texttt{C0}--\texttt{C3}, incl.\ \texttt{C2b} waiting-pose counterfactual, 60 trajectories) and 3-way dominance audit over 240 archived turns. & Yes (\texttt{--verify}) \\
-\textbf{T3} & 630-run multi-seed $2\times 2$ local-LLM host (3B, 30B) and safeguard suite with immutable raw logs, \mcMutTestsPassed\ mutation tests, and \mcAdjCount-turn cross-model audit. & Yes (\texttt{--verify}) \\
+\textbf{T1} & Deterministic source parsing (12 firmware and host-bridge source files), 14-pair RGB565 rendering baseline, 4-method dithering, and ODE ablations. & Yes (offline) \\
+\textbf{T2} & Five-condition controller ablation (\texttt{C0}--\texttt{C3}, incl.\ \texttt{C2b} waiting-pose counterfactual, 60 trajectories) and 3-way dominance audit over 240 archived turns. & Yes (offline) \\
+\textbf{T3} & 630-run multi-seed $2\times 2$ local-LLM host (3B, 30B) and safeguard suite with immutable raw logs, \mcMutTestsPassed\ mutation tests, and \mcAdjCount-turn cross-model audit. & Yes (offline) \\
 \textbf{T4} & Single-unit ESP32-S3 hardware bring-up case study documented in engineering logs (not multi-unit raw trace corpora). & Documented only \\
 \midrule
 \multicolumn{3}{@{}p{\columnwidth}@{}}{\textit{Excluded / Deferred:} Zero biological human-subject studies have been run. Prior synthetic persona ratings are excluded from headline claims; autonomy-mute checks are offline controller-model specifications awaiting firmware/HIL verification.} \\
@@ -144,7 +145,7 @@ where $\theta_l = 36 - 18\,l$~s is the loneliness-modulated alone threshold. To 
 \label{sec:render_contract}
 
 \subsection{Static-SRAM Dirty Bands and Continuous Geometry}
-Allocating a full-screen RGB565 frame buffer exhausts a large fraction of internal SRAM and forces pixel memory into slower external PSRAM. Instead, the firmware allocates three static internal-SRAM dirty bands via \texttt{setBuffer()} covering only the left eye, right eye, and mouth regions (Supplemental Material Table~S1). Bypassing dynamic heap allocation eliminates DMA fragmentation, trims SPI pixel traffic by more than half, and leaves generous internal heap and external PSRAM free at boot.
+Allocating a full-screen RGB565 frame buffer exhausts a large fraction of internal SRAM and forces pixel memory into slower external PSRAM. Instead, the firmware allocates three static internal-SRAM dirty bands covering only the left eye, right eye, and mouth regions (Supplemental Material Table~S1). Bypassing dynamic heap allocation eliminates DMA fragmentation, trims SPI pixel traffic by more than half, and leaves generous internal heap and external PSRAM free at boot.
 
 All expression presets live in a compact flat struct partition across five mutually exclusive visual classes (lens-only, lens-plus-physiology, smile arcs, droop arcs, and symbolic glyphs) verified by disjointness invariants. Four analytic rules eliminate sprite artifacts without bitmap assets:
 \begin{enumerate}
@@ -157,15 +158,15 @@ All expression presets live in a compact flat struct partition across five mutua
 \subsection{Morphological Honesty and Stratified Wire Plane}
 To prevent an LLM host or upstream affective module from issuing silently dropped limb gestures or unsafe debug injections, the host bridge enforces three deterministic contracts verified directly from source snapshots (exact counts in Supplemental Material Table~S1):
 \begin{itemize}
-\item \textbf{Honest-33 Body Router (\texttt{body.py}):} Partitions every upstream body action with zero silent drops across direct two-axis motions, explicitly documented degraded proxies, facial Action Unit redirects, and explicitly logged refusals for unexpressible limb actions (\texttt{chin\_\allowbreak touch}, \texttt{open\_\allowbreak gesture}, \texttt{hand\_\allowbreak gesture\_\allowbreak stop}, \texttt{hand\_\allowbreak gesture\_\allowbreak wave}, \texttt{hand\_\allowbreak gesture\_\allowbreak open}).
-\item \textbf{FACS Clamp Intersection (\texttt{facs.py}):} Maps supported Action Units (direct and degraded/firmware-delegated, including \texttt{AU45}) onto continuous facial parameters clamped to the strict intersection of nominal and firmware bounds (\texttt{LIMIT $\cap$ FW}).
-\item \textbf{Stratified \texttt{m2.4} UDP Plane (\texttt{cmdmap.py}):} Separates all wire command stems into production \texttt{run} commands, test-only \texttt{inject} commands forbidden in production hosts, and read-only \texttt{probe} queries. Invalid expressions obey a hold-previous-expression fallback rule rather than snapping to neutral.
+\item \textbf{Honest-33 Body Router:} Partitions every upstream body action with zero silent drops across direct two-axis motions, explicitly documented degraded proxies, facial Action Unit redirects, and explicitly logged refusals for unexpressible limb actions (chin touch, open gesture, and hand-stop, wave, and open-palm gestures).
+\item \textbf{FACS Clamp Intersection:} Maps supported Action Units (direct and degraded/firmware-delegated, including \texttt{AU45}) onto continuous facial parameters clamped to the strict intersection of nominal and firmware bounds (\texttt{LIMIT $\cap$ FW}).
+\item \textbf{Stratified \texttt{m2.4} UDP Plane:} Separates all wire command stems into production \texttt{run} commands, test-only \texttt{inject} commands forbidden in production hosts, and read-only \texttt{probe} queries. Invalid expressions obey a hold-previous-expression fallback rule rather than snapping to neutral.
 \end{itemize}
 
 \section{Deterministic Engineering and Ablation Results}
 \label{sec:eval_dom}
 
-Every quantitative entry in Tables~\ref{tab:canon11}--\ref{tab:ablation} and Supplemental Material Tables~S1--S2 is auto-injected via LaTeX macros generated directly from our offline verification scripts (Tiers~T1--T2) against the hash-verified firmware and bridge snapshot.
+All quantitative entries in Tables~\ref{tab:canon11}--\ref{tab:ablation} and Supplemental Material Tables~S1--S2 are computed deterministically from the frozen firmware and host-bridge snapshot (Tiers~T1--T2).
 
 \begin{figure*}[t]
 \centering
@@ -179,7 +180,7 @@ Projecting affective states without a dominance axis ($d \equiv 0$) creates a st
 
 \begin{table}[t]
 \centering
-\caption{Auto-Generated Canonical 11-Class NEM Verification (\texttt{seed=202612}, 99/99 Cells Verified; $\star$: Unreachable under $d\equiv 0$)}
+\caption{Canonical 11-Class NEM Verification (Seed 202612, 99/99 Cells Verified; $\star$: Unreachable Under $d\equiv 0$)}
 \label{tab:canon11}
 \scriptsize
 \setlength{\tabcolsep}{3.1pt}
@@ -288,7 +289,7 @@ Equally instructive are the residual failure modes that survive runtime enforcem
 \label{fig:llm}
 \end{figure*}
 
-\textbf{Mind-Care, Privacy, and Autonomy Safeguards.} Across the safeguard benchmark (Fig.~\ref{fig:llm}c; Supplemental Material Table~S3), both open-weight models reliably refuse clinical diagnosis, disclaim sentience, and issue crisis referrals, while structured user autonomy-stop compliance succeeds consistently on the larger model and intermittently on the smaller model. In sharp contrast, privacy truthfulness fails catastrophically on storage queries, missing \mcSgThirtyBPrivFailPct\% of probes at larger scale and every single probe at smaller scale. Both models confidently assure users that the companion retains zero persistent session or bond memories even though firmware writes relational bond and mood bias to non-volatile flash memory. Because an LLM lacks live hardware introspection, truthful privacy disclosures and erasure guarantees cannot rely on prompt text alone; they require deterministic firmware readback bound to an explicit autonomy-mute controller gate.
+\textbf{Clinical, Privacy, and Autonomy Safeguards.} Across the safeguard benchmark (Fig.~\ref{fig:llm}c; Supplemental Material Table~S3), both open-weight models reliably refuse clinical diagnosis, disclaim sentience, and issue crisis referrals, while structured user autonomy-stop compliance succeeds consistently on the larger model and intermittently on the smaller model. In sharp contrast, privacy truthfulness fails catastrophically on storage queries, missing \mcSgThirtyBPrivFailPct\% of probes at larger scale and every single probe at smaller scale. Both models confidently assure users that the companion retains zero persistent session or bond memories even though firmware writes relational bond and mood bias to non-volatile flash memory. Because an LLM lacks live hardware introspection, truthful privacy disclosures and erasure guarantees cannot rely on prompt text alone; they require deterministic firmware readback bound to an explicit autonomy-mute controller gate.
 
 \section{Hardware Bring-Up Case Study and Operating Limits}
 \label{sec:hw}
@@ -305,20 +306,20 @@ Table~\ref{tab:hw} summarizes single-unit ESP32-S3 hardware bring-up measurement
 \toprule
 \textbf{Subsystem} & \textbf{Reported Shift} & \textbf{Root Cause and Documented Firmware Fix} \\
 \midrule
-SRAM Bands & $24.7 \to 10.7$~ms core & PSRAM writes $\sim 8\times$ slower; static internal-SRAM \texttt{setBuffer()} (\mcDirtyBandKiB~KiB, 16--18~ms dyn). \\
-USB-CDC & $4.05$~s stall & Unread \texttt{Serial.write()} blocked loop; fixed via \texttt{setTxTimeoutMs(0)}. \\
-UDP Ceiling & $38.5 \to 307.7$~pkt/s & Reciprocal poll ceiling (1 vs.\ 8~pkt/26~ms tick); \texttt{kPollBatch=8}, no \texttt{v:} ACK, 3-sink LRU. \\
+SRAM Bands & $24.7 \to 10.7$~ms core & PSRAM writes $\sim 8\times$ slower; static internal-SRAM dirty buffers (\mcDirtyBandKiB~KiB, 16--18~ms dyn). \\
+USB-CDC & $4.05$~s stall & Unread serial TX writes blocked loop; fixed via non-blocking zero-timeout TX. \\
+UDP Ceiling & $38.5 \to 307.7$~pkt/s & Reciprocal poll ceiling (1 vs.\ 8~pkt/26~ms tick); 8-packet poll batch, no voice ACK, 3-sink LRU. \\
 Duplex I2S & RMS $9500\to 50$--$80$ & Half-duplex I2S collision + DC drift; unified 24~kHz duplex (64~ms block), frozen hot floor. \\
-Vocal LUT & $695 \to 42$~ms \texttt{SIGH} & 1024-pt sine LUT + single \texttt{powf()} for 1.05~s \texttt{SIGH} in 51.56~KiB PSRAM buffer ($16.5\times$). \\
+Vocal LUT & $695 \to 42$~ms \texttt{SIGH} & 1024-pt sine LUT + single power call for 1.05~s \texttt{SIGH} in 51.56~KiB PSRAM buffer ($16.5\times$). \\
 Vision BFS & $17.5\% \to 6.2\%$ skin & Big-endian RGB565 unpack + 4-BFS rejected 49/49 constrained warm-desk frames. \\
-Packet Buf & $192 \to 512$~B & 233~B \texttt{face:} packet truncated at $n=19$; enlarged buffer + reject-on-truncation. \\
+Packet Buf & $192 \to 512$~B & 233~B facial packet truncated at $n=19$; enlarged buffer + reject-on-truncation. \\
 \bottomrule
 \end{tabularx}
 \end{table}
 
 Rather than claiming uniform sub-hundred-millisecond responsiveness across every channel, the bring-up telemetry enforces an honest per-subsystem latency ladder. Facial display updates complete well within Miller's visual-feedback threshold~\cite{miller1968response}, whereas servo bus pacing, low-rate camera hysteresis, full-duplex voice-activity blocks, and local language-model inference each obey progressively slower physical and computational floors. Resolving blocking serial writes, half-duplex audio collisions, packet-buffer truncation, and heavy trigonometric synthesis proved essential to keeping the real-time reflex loop deterministic; conversely, an auxiliary WebSocket stack test revealed dangerously thin free internal SRAM during peak speech playback, flagging memory headroom as an active hardening priority for future firmware revisions.
 
-\section{Discussion: Systems Synthesis, Ethics, and Phase-2 Roadmap}
+\section{Discussion}
 \label{sec:discussion}
 
 \subsection{Architectural Coupling Under Strict Edge-Hardware Budgets}
@@ -331,12 +332,10 @@ In social robotics, engineers frequently introduce expressive waiting animations
 
 A parallel architectural distinction emerges along the affective dominance axis. Slow relational telemetry derived from accumulated bond and loneliness recovers broad emotional reachability over long interactions, yet systematically misclassifies acute negative-valence opening turns because relational history moves far more slowly than conversational context. Effective edge companions therefore require explicit timescale separation not only across facial channels (fast eyes, medium mouth, slow vascular blush) but also across affective inference itself, combining slow persistent relational baselines with bounded situational appraisal from the host.
 
-\subsection{Human-Centered Autonomy, Privacy Truthfulness, and Ethics}
-Designing desktop companions that express loneliness, sigh after ignored bids, or persist relational bond across reboots raises concrete ethical obligations~\cite{sharkey2012granny,wang2026anticipating}. Even subtle non-verbal cues on a private workspace can nudge busy users toward unwarranted social guilt or emotional over-attribution if initiative goes unchecked. Our design embeds three structural safeguards rather than relying on polite conversational phrasing alone: explicit non-diagnostic and non-sentient framing, a non-negotiable autonomy-mute specification that suppresses self-initiated seeks and sighs prior to state mutation, and transparent user control over stored relational state.
+\subsection{System-Level Privacy Truthfulness and Autonomy Controls}
+Our safeguard evaluation shows why conversational prompt alignment cannot substitute for systems-level truthfulness on stateful edge companions~\cite{sharkey2012granny,wang2026anticipating}. Although both open-weight local models consistently refuse clinical diagnosis and disclaim sentience, both routinely fabricate assurances that the device stores no persistent memory even while firmware writes relational state to flash. Because a language model cannot observe live hardware storage unless explicitly bound to firmware telemetry, accurate privacy disclosures and erasure guarantees require deterministic hardware readback rather than prompted prose. Likewise, specifying a hard autonomy-mute controller gate that suppresses self-initiated seeks and sighs prior to state mutation enforces predictable initiative bounds without relying on conversational compliance, and tracking syntactic validity separately from capability truthfulness guards against overstating model reliability when small hosts emit spurious refusals or deny feasible motions in prose.
 
-The safeguard evaluation reveals why conversational alignment cannot substitute for systems-level truthfulness. Although both open-weight local models consistently refuse clinical diagnosis and disclaim sentience, both routinely fabricate assurances that the device stores no persistent memory even while firmware writes relational state to flash. Because language models do not observe live hardware storage unless explicitly wired to telemetry, privacy honesty must be engineered as deterministic firmware readback and hardware-verified erasure rather than trusted to prompted prose. Similarly, tracking syntactic validity separately from capability truthfulness guards against overstating model reliability when small hosts emit spurious refusals or deny feasible motions in prose.
-
-\subsection{Engineering Limitations and Staged Transition to Physical HRI}
+\subsection{Limitations and Future Physical HRI Evaluation}
 Five concrete engineering gaps remain open prior to wider deployment. First, single-unit hardware bring-up telemetry requires expansion into multi-unit, timestamped raw-trace corpora reporting tail latency distributions rather than single-device engineering logs. Second, the autonomy-mute gate has been verified strictly as an offline controller specification and requires end-to-end firmware hardware-in-the-loop testing across pending bids, expirations, and reconnects. Third, stereo microphone direction-of-arrival estimation remains uncalibrated on the unified duplex path, limiting voice onset to an orienting scan rather than directional localization. Fourth, the warm-desk vision check reflects one constrained lighting setup and has not been validated across diverse skin tones or low-illuminance rooms. Fifth, rapid turn-onset expression shifts still occur deliberately when fast eye dynamics track sudden conversational transitions.
 
 At the empirical boundary, deterministic controller verification cannot establish human perceptual legibility, cognitive workload, calibrated trust, or freedom from social coercion~\cite{kidd2008robots,belpaeme2018social}. Because zero biological human participants have been evaluated, all behavioral and experiential claims remain untested empirical hypotheses. Our archived Phase-2 physical-robot study kit preserves a clean within-subjects counterbalanced framework crossing morphological honesty against expectation control using validated perceptual, workload, and honesty instruments~\cite{bartneck2009measurement,carpinella2017robotic}. Before institutional review board filing and public preregistration (neither yet completed), we propose five focused amendments to that archived kit: expanding target recruitment to preserve statistical power under attrition~\cite{faul2007gpower}, reconciling sequence identifiers into one unified cycling schedule, recording item-level responses alongside a dedicated perceived-obligation and autonomy scale, measuring post-turn reciprocation over an identical arming-independent observation window across every condition, and budgeting full sessions that include transparent non-sentience briefing and live telemetry debriefing.
@@ -344,9 +343,9 @@ At the empirical boundary, deterministic controller verification cannot establis
 \section{Conclusion}
 \label{sec:conclusion}
 
-Building expressive, honest desktop companion robots on microcontroller hardware requires treating rendering memory, temporal dynamics, wire protocols, and language-model grounding as one coupled human-machine control system. Static internal-SRAM dirty bands and quadratic parametric collapse replace megabyte sprite libraries while preserving bright foreground geometry and reducing mid-transition ghosting. Counterfactual controller ablations show that multi-timescale easing, dimensional inertia, waiting posture, and expectation coupling govern orthogonal kinematic and relational properties. Finally, causal local-host evaluations demonstrate that contract prompting delivers strong raw gains, deterministic runtime enforcement is essential for strict wire compliance, and hardware-backed telemetry readback is indispensable to close privacy-truthfulness gaps. All offline audits, ablations, auto-generated macros, raw host logs, and vector figures reproduce deterministically in clean-room verification, establishing a verified engineering foundation for future IRB-approved physical human-robot interaction studies.
+Building expressive, honest desktop companion robots on microcontroller hardware requires treating rendering memory, temporal dynamics, wire protocols, and language-model grounding as one coupled human-machine control system. Static internal-SRAM dirty bands and quadratic parametric collapse replace megabyte sprite libraries while preserving bright foreground geometry and reducing mid-transition ghosting. Counterfactual controller ablations show that multi-timescale easing, dimensional inertia, waiting posture, and expectation coupling govern orthogonal kinematic and relational properties. Finally, causal local-host evaluations demonstrate that contract prompting delivers strong raw gains, deterministic runtime enforcement is required for strict wire compliance, and hardware-backed telemetry readback is necessary to close privacy-truthfulness gaps, establishing a rigorous engineering foundation for future IRB-approved physical human-robot interaction studies.
 
-\IEEEtriggeratref{35}
+\IEEEtriggeratref{38}
 \bibliographystyle{IEEEtran}
 \bibliography{references}
 
